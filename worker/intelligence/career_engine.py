@@ -1322,7 +1322,9 @@ def build_roadmap(analysis: Optional[Dict[str, Any]], position: Optional[str], r
         return None
     role = analysis["role"]
     fw = framework_for(role)
-    assert fw is not None
+    if fw is None:
+        # Not an assert: asserts are stripped under `python -O`, and this must fail loudly either way.
+        raise RuntimeError("Expected framework to be initialized")
     recs = {r["skill"]: r for r in recommendations or []}
     rows = inventory if inventory is not None else [{**r, "sources": ["career"], "roleTier": r["tier"]} for r in analysis["skills"]]
     open_rows = [r for r in rows if r["state"] != "met"]

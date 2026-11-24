@@ -206,6 +206,9 @@ USER_AGENT = "ai-tathastu-worker/1.0 (+https://aitathastu.com)"
 
 
 def _post(url: str, headers: Dict[str, str], body: Dict[str, Any], timeout: float) -> Dict[str, Any]:
+    # Provider URLs are constants; refuse anything else so an API key is never sent over plain http or file://.
+    if not url.startswith("https://"):
+        raise ValueError("provider calls must use https://")
     req = urllib.request.Request(
         url,
         data=json.dumps(body).encode(),

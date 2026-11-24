@@ -25,7 +25,11 @@ TIMEOUT_S = 20  # a cold Vercel function + an SMTP round trip
 
 
 def _endpoint(path: str = "/api/internal/notify") -> str:
-    return os.environ.get("APP_URL", "https://www.aitathastu.com").rstrip("/") + path
+    base = os.environ.get("APP_URL", "https://www.aitathastu.com").rstrip("/")
+    # The internal secret travels in this request: https only, except a local development server.
+    if not (base.startswith("https://") or base.startswith(("http://localhost", "http://127.0.0.1"))):
+        raise ValueError("APP_URL must be https:// (or http://localhost in development)")
+    return base + path
 
 
 def _post(job_id: str, secret: str, path: str = "/api/internal/notify", body: dict | None = None) -> None:

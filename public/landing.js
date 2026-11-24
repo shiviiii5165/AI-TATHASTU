@@ -191,7 +191,9 @@ function initReferenceEcoConnections() {
       const cp2Y = endY;
 
       const d = `M ${startX} ${startY} C ${cp1X} ${cp1Y}, ${cp2X} ${cp2Y}, ${endX} ${endY}`;
-      const color = card.getAttribute('data-accent') || '#F59E0B';
+      // Only a hex colour reaches the SVG markup below (every other value there is a computed number).
+      const accent = card.getAttribute('data-accent') || '';
+      const color = /^#[0-9a-f]{3,8}$/i.test(accent) ? accent : '#F59E0B';
 
       pathsHtml += `<path d="${d}" stroke="${color}" stroke-width="4.5" stroke-opacity="0.18" fill="none" filter="url(#ecoGlow)"/>`;
       pathsHtml += `<path d="${d}" stroke="${color}" stroke-width="2.2" stroke-opacity="0.6" fill="none" />`;
@@ -934,7 +936,11 @@ function openModal(data) {
   if (iconWrap) iconWrap.textContent = data.icon || '✦';
 
   const eyebrowEl = document.getElementById('modalEyebrow');
-  if (eyebrowEl && data.eyebrow) eyebrowEl.innerHTML = '<b>✦</b> ' + data.eyebrow;
+  if (eyebrowEl && data.eyebrow) {
+    const mark = document.createElement('b');
+    mark.textContent = '✦';
+    eyebrowEl.replaceChildren(mark, document.createTextNode(' ' + data.eyebrow));
+  }
 
   const titleEl = document.getElementById('modalTitle');
   if (titleEl) titleEl.textContent = data.title;
@@ -945,13 +951,19 @@ function openModal(data) {
   const boxEl = document.getElementById('modalSimBox');
   if (boxEl) {
     if (data.features && Array.isArray(data.features)) {
-      boxEl.innerHTML = data.features.map(f => `
-        <div class="modal-feature-bullet">
-          <span class="bullet-icon">✓</span>
-          <span>${f}</span>
-        </div>
-      `).join('');
+      boxEl.replaceChildren(...data.features.map((f) => {
+        const row = document.createElement('div');
+        row.className = 'modal-feature-bullet';
+        const icon = document.createElement('span');
+        icon.className = 'bullet-icon';
+        icon.textContent = '✓';
+        const text = document.createElement('span');
+        text.textContent = String(f);
+        row.append(icon, text);
+        return row;
+      }));
     } else if (data.simHTML) {
+      // simHTML exists only as hard-coded string literals in this file (never URL or user input).
       boxEl.innerHTML = data.simHTML;
     }
   }
@@ -2310,10 +2322,13 @@ function initCountUpStatistics() {
               const match = text.match(/(\d+)/);
               if (match) {
                 const target = parseInt(match[1], 10);
-                const label = pill.querySelector('span') ? pill.querySelector('span').outerHTML : '';
+                const labelEl = pill.querySelector('span');
+                const label = labelEl ? labelEl.cloneNode(true) : null;
                 animateCounter({
                   set textContent(v) {
-                    pill.innerHTML = `${label} ${v}`;
+                    const count = document.createTextNode(' ' + v);
+                    if (label) pill.replaceChildren(label, count);
+                    else pill.replaceChildren(count);
                   }
                 }, 0, target, 1600);
               }

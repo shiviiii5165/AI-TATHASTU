@@ -36,6 +36,8 @@ jobs:
           --health-interval 5s --health-timeout 5s --health-retries 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false  # no job pushes; don't leave the token in .git/config
 
       - uses: actions/setup-node@v5
         with:
@@ -91,6 +93,8 @@ jobs:
         working-directory: worker
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false  # no job pushes; don't leave the token in .git/config
 
       - uses: actions/setup-python@v6
         with:

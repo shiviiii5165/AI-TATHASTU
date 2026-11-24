@@ -76,6 +76,8 @@
   "overrides": {
     "next-auth": {
       "nodemailer": "$nodemailer"
-    }
+    },
+    "canvas": "^3.2.3",
+    "vite": "^8.3.8"
   }
 }
