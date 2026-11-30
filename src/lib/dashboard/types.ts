@@ -417,7 +417,39 @@ export type ProfileViewDoc = {
     gaps: { skill: string; description: string; priority: string; action: string }[];
   };
   nextActions?: { num: number; title: string; desc: string; btnText: string; btnHref: string; category?: string }[];
+  /** Skills vs the JD-derived market profile, per target role (worker/intelligence/market_gap.py). Absent on older views. */
+  marketGap?: Record<string, MarketGap>;
   widgets: ScoredWidget[];
+};
+
+export type MarketGapSkill = {
+  skill: string;
+  share: string;
+  companyShare: number;
+  have: boolean;
+  via: "direct" | "implied" | null;
+  impliedBy?: string[];
+  underReview?: string;
+};
+export type MarketGapTrend = { skill: string; before: string; after: string; changePoints: number };
+export type MarketGapCell = { rows: number; companies: number; shown: boolean; earlyEstimate?: boolean; p25?: number; p50?: number; p75?: number };
+export type MarketGap = {
+  role: string;
+  roleLabel: string;
+  profileVersion: string;
+  basis: string;
+  required: { total: number; have: number; mustHave: MarketGapSkill[]; strongPreference: MarketGapSkill[] };
+  missing: MarketGapSkill[];
+  alsoHave: MarketGapSkill[];
+  premium: { have: string[]; top: { skill: string; odds: number }[]; note: string };
+  rising: { major: MarketGapTrend[]; watch: MarketGapTrend[] };
+  declining: MarketGapTrend[];
+  editorialNotes: string | null;
+  package: { role: MarketGapCell; pooledLevels: boolean; byExperience: Record<string, MarketGapCell> } | null;
+  companyFit: { type: string; label: string; fit: number; basis: string }[];
+  topToAdd: MarketGapSkill[];
+  notShown: string[];
+  notes: string[];
 };
 
 // Per-widget `data` payloads.

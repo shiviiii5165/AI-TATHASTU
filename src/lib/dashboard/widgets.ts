@@ -12,6 +12,7 @@ export type WidgetId =
   | "eris_readiness"
   | "job_matches"
   | "skill_gaps"
+  | "market_gap"
   | "github_activity"
   | "profile_completeness"
   // Faculty
@@ -85,6 +86,23 @@ export const widgets: WidgetDefinition[] = [
     empty: {
       title: "No gaps found",
       body: "Either your skills already cover your target role, or there isn't enough confirmed data to tell yet.",
+    },
+  },
+  {
+    id: "market_gap",
+    personas: ["student"],
+    module: "learn",
+    label: "What the market asks for",
+    requiredIntent: ["learn_ai_ml", "avasar_jobs"],
+    requiredData: ["skills"],
+    // Shown when the primary direction has a published market profile (built from deduplicated JDs).
+    eligibility: (view) => Boolean(view.goals.primaryRole && view.marketGap?.[view.goals.primaryRole]),
+    primaryAction: { label: "Start learning", href: "/learn" },
+    freshnessField: null,
+    size: "regular",
+    empty: {
+      title: "No market profile yet",
+      body: "We publish a market profile for a direction once enough job descriptions have been analysed for it.",
     },
   },
   {

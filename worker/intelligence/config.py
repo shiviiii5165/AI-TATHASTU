@@ -73,6 +73,11 @@ WIDGETS: List[WidgetDef] = [
         "skill_gaps", "learn", "Skills to develop", ["learn_ai_ml", "avasar_jobs"], ["skills"],
         affinity={"still_exploring": 0.7}, default_affinity=0.9,
     ),
+    # Skills vs the JD-derived market profile of the target role (intelligence/market_gap.py).
+    WidgetDef(
+        "market_gap", "learn", "What the market asks for", ["learn_ai_ml", "avasar_jobs"], ["skills"],
+        default_affinity=0.9,
+    ),
     WidgetDef(
         "github_activity", "profile", "Recent GitHub work", ["build_projects", "avasar_jobs"], [],
         freshness_source="github",

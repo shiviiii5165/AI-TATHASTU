@@ -1,0 +1,445 @@
+{
+ "role": "ml_engineer",
+ "roleLabel": "ML Engineer",
+ "profileVersion": "1.2",
+ "basis": "2,498 deduplicated JDs from 1,567 companies",
+ "required": {
+  "total": 10,
+  "have": 5,
+  "mustHave": [
+   {
+    "skill": "Machine Learning",
+    "companyShare": 0.952,
+    "share": "95%",
+    "have": true,
+    "via": "implied",
+    "impliedBy": [
+     "Deep Learning",
+     "PyTorch"
+    ]
+   },
+   {
+    "skill": "Python",
+    "companyShare": 0.6864,
+    "share": "69%",
+    "have": true,
+    "via": "direct"
+   }
+  ],
+  "strongPreference": [
+   {
+    "skill": "PyTorch",
+    "companyShare": 0.3428,
+    "share": "34%",
+    "have": true,
+    "via": "direct"
+   },
+   {
+    "skill": "Statistics",
+    "companyShare": 0.2922,
+    "share": "29%",
+    "have": false,
+    "via": null
+   },
+   {
+    "skill": "TensorFlow",
+    "companyShare": 0.2806,
+    "share": "28%",
+    "have": true,
+    "via": "direct"
+   },
+   {
+    "skill": "AWS",
+    "companyShare": 0.2684,
+    "share": "27%",
+    "have": false,
+    "via": null
+   },
+   {
+    "skill": "Deep Learning",
+    "companyShare": 0.2657,
+    "share": "27%",
+    "have": true,
+    "via": "direct"
+   },
+   {
+    "skill": "SQL",
+    "companyShare": 0.2404,
+    "share": "24%",
+    "have": false,
+    "via": null
+   },
+   {
+    "skill": "Large Language Models",
+    "companyShare": 0.2183,
+    "share": "22%",
+    "have": false,
+    "via": null
+   },
+   {
+    "skill": "Model Deployment",
+    "companyShare": 0.2064,
+    "share": "21%",
+    "have": false,
+    "via": null
+   }
+  ]
+ },
+ "missing": [
+  {
+   "skill": "Statistics",
+   "companyShare": 0.2922,
+   "share": "29%",
+   "have": false,
+   "via": null
+  },
+  {
+   "skill": "AWS",
+   "companyShare": 0.2684,
+   "share": "27%",
+   "have": false,
+   "via": null
+  },
+  {
+   "skill": "SQL",
+   "companyShare": 0.2404,
+   "share": "24%",
+   "have": false,
+   "via": null
+  },
+  {
+   "skill": "Large Language Models",
+   "companyShare": 0.2183,
+   "share": "22%",
+   "have": false,
+   "via": null
+  },
+  {
+   "skill": "Model Deployment",
+   "companyShare": 0.2064,
+   "share": "21%",
+   "have": false,
+   "via": null
+  }
+ ],
+ "alsoHave": [
+  {
+   "skill": "Docker",
+   "companyShare": 0.1481,
+   "share": "15%",
+   "have": true,
+   "via": "direct"
+  }
+ ],
+ "premium": {
+  "have": [],
+  "top": [
+   {
+    "skill": "Motion Planning",
+    "odds": 7.5
+   },
+   {
+    "skill": "JAX",
+    "odds": 6.9
+   },
+   {
+    "skill": "Vision-Language Models",
+    "odds": 4.6
+   },
+   {
+    "skill": "Graph Neural Networks",
+    "odds": 3.4
+   },
+   {
+    "skill": "Triton Inference Server",
+    "odds": 3.2
+   },
+   {
+    "skill": "LLM Evaluation",
+    "odds": 3.1
+   },
+   {
+    "skill": "C++",
+    "odds": 3.1
+   },
+   {
+    "skill": "Embeddings",
+    "odds": 3.0
+   }
+  ],
+  "note": "Demanded by top global and top-tier India product companies. Higher India pay is NOT proven."
+ },
+ "rising": {
+  "major": [
+   {
+    "skill": "Large Language Models",
+    "before": "10%",
+    "after": "34%",
+    "changePoints": 24
+   },
+   {
+    "skill": "AI Agents",
+    "before": "1%",
+    "after": "19%",
+    "changePoints": 18
+   },
+   {
+    "skill": "Generative AI",
+    "before": "4%",
+    "after": "18%",
+    "changePoints": 14
+   },
+   {
+    "skill": "Model Deployment",
+    "before": "12%",
+    "after": "23%",
+    "changePoints": 12
+   },
+   {
+    "skill": "Model Evaluation",
+    "before": "5%",
+    "after": "15%",
+    "changePoints": 10
+   }
+  ],
+  "watch": [
+   {
+    "skill": "Fine-tuning",
+    "before": "6%",
+    "after": "15%",
+    "changePoints": 9
+   },
+   {
+    "skill": "Observability",
+    "before": "2%",
+    "after": "10%",
+    "changePoints": 9
+   },
+   {
+    "skill": "MLOps",
+    "before": "10%",
+    "after": "18%",
+    "changePoints": 8
+   },
+   {
+    "skill": "JAX",
+    "before": "0%",
+    "after": "8%",
+    "changePoints": 8
+   },
+   {
+    "skill": "Data Pipelines",
+    "before": "13%",
+    "after": "21%",
+    "changePoints": 8
+   },
+   {
+    "skill": "Retrieval-Augmented Generation",
+    "before": "1%",
+    "after": "8%",
+    "changePoints": 7
+   },
+   {
+    "skill": "Distributed Training",
+    "before": "1%",
+    "after": "8%",
+    "changePoints": 7
+   },
+   {
+    "skill": "Feature Engineering",
+    "before": "7%",
+    "after": "14%",
+    "changePoints": 7
+   },
+   {
+    "skill": "Inference Optimization",
+    "before": "1%",
+    "after": "8%",
+    "changePoints": 6
+   },
+   {
+    "skill": "C++",
+    "before": "11%",
+    "after": "18%",
+    "changePoints": 6
+   },
+   {
+    "skill": "On-device ML",
+    "before": "3%",
+    "after": "9%",
+    "changePoints": 6
+   },
+   {
+    "skill": "Experimental Design",
+    "before": "3%",
+    "after": "9%",
+    "changePoints": 6
+   },
+   {
+    "skill": "Embeddings",
+    "before": "1%",
+    "after": "7%",
+    "changePoints": 6
+   },
+   {
+    "skill": "Model Monitoring",
+    "before": "2%",
+    "after": "7%",
+    "changePoints": 5
+   }
+  ]
+ },
+ "declining": [
+  {
+   "skill": "Keras",
+   "before": "9%",
+   "after": "2%",
+   "changePoints": -7
+  },
+  {
+   "skill": "Natural Language Processing",
+   "before": "21%",
+   "after": "14%",
+   "changePoints": -7
+  },
+  {
+   "skill": "Data Structures and Algorithms",
+   "before": "10%",
+   "after": "5%",
+   "changePoints": -5
+  },
+  {
+   "skill": "Docker",
+   "before": "15%",
+   "after": "10%",
+   "changePoints": -5
+  },
+  {
+   "skill": "Computer Vision",
+   "before": "14%",
+   "after": "10%",
+   "changePoints": -5
+  },
+  {
+   "skill": "OpenCV",
+   "before": "4%",
+   "after": "0%",
+   "changePoints": -4
+  },
+  {
+   "skill": "Flask",
+   "before": "4%",
+   "after": "1%",
+   "changePoints": -4
+  },
+  {
+   "skill": "scikit-learn",
+   "before": "15%",
+   "after": "12%",
+   "changePoints": -3
+  },
+  {
+   "skill": "NumPy",
+   "before": "8%",
+   "after": "6%",
+   "changePoints": -2
+  },
+  {
+   "skill": "Django",
+   "before": "2%",
+   "after": "0%",
+   "changePoints": -2
+  }
+ ],
+ "editorialNotes": null,
+ "package": {
+  "role": {
+   "rows": 95,
+   "companies": 76,
+   "shown": true,
+   "earlyEstimate": false,
+   "p25": 11.2,
+   "p50": 19.0,
+   "p75": 27.2
+  },
+  "pooledLevels": true,
+  "byExperience": {
+   "0-2 yrs": {
+    "rows": 20,
+    "companies": 19,
+    "shown": true,
+    "earlyEstimate": true,
+    "p25": 7.5,
+    "p50": 10.5,
+    "p75": 17.6
+   },
+   "3-5 yrs": {
+    "rows": 47,
+    "companies": 44,
+    "shown": true,
+    "earlyEstimate": false,
+    "p25": 10.9,
+    "p50": 18.0,
+    "p75": 22.5
+   },
+   "6+ yrs": {
+    "rows": 28,
+    "companies": 24,
+    "shown": false,
+    "earlyEstimate": false
+   }
+  }
+ },
+ "companyFit": [
+  {
+   "type": "tier1",
+   "label": "Product — Tier 1 (big tech / frontier labs / top India product)",
+   "fit": 0.535,
+   "basis": "top 15 skills of 434 JDs"
+  },
+  {
+   "type": "tier2",
+   "label": "Product — Tier 2 (AI-first / funded product)",
+   "fit": 0.52,
+   "basis": "top 15 skills of 55 JDs"
+  },
+  {
+   "type": "tier3",
+   "label": "IT services & consulting",
+   "fit": 0.398,
+   "basis": "top 15 skills of 24 JDs"
+  }
+ ],
+ "topToAdd": [
+  {
+   "skill": "Statistics",
+   "companyShare": 0.2922,
+   "share": "29%",
+   "have": false,
+   "via": null
+  },
+  {
+   "skill": "AWS",
+   "companyShare": 0.2684,
+   "share": "27%",
+   "have": false,
+   "via": null
+  },
+  {
+   "skill": "SQL",
+   "companyShare": 0.2404,
+   "share": "24%",
+   "have": false,
+   "via": null
+  }
+ ],
+ "notShown": [
+  "Package uplift per skill: not shown (too few salary JDs).",
+  "Tier-level package: disabled (data insufficient)."
+ ],
+ "notes": [
+  "Shares overlap where a child skill implies its parent (e.g. Feature Engineering -> Data Preparation, DeepSpeed -> Distributed Training). Do not sum shares as independent.",
+  "Premium = top global and top-tier India product-company demand; higher India pay NOT proven.",
+  "Feature Engineering under review: DeBERTa validation pending."
+ ]
+}

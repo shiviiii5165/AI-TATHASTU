@@ -28,7 +28,7 @@ from typing import Any, Dict, List, Optional
 import psycopg2.extras
 
 from db import EXTERNAL_AI_FULL_SCOPE_SINCE, enqueue_compute_matches, fetch_all, fetch_one, has_consent, jsonb
-from intelligence import career_engine, eris, history, projects, skills, widgets
+from intelligence import career_engine, eris, history, market_gap, projects, skills, widgets
 import ai_budget
 from intelligence.collaboration import build_collaboration_embedding, embedding_fingerprint, save_collaboration_embedding
 from intelligence.config import persona_intents
@@ -353,6 +353,9 @@ def process_compute_intelligence(conn: Any, job: Job) -> None:
     completeness = round(sum(c["done"] for c in checks) / len(checks), 2)
     gaps = primary_eris["breakdown"]["gaps"] if primary_eris else []
     recent = sorted((r for r in repos if r["last_commit_at"]), key=lambda r: r["last_commit_at"], reverse=True)[:5]
+    # Skills vs the JD-derived market profile per target role (deterministic; any source counts, no evidence gating).
+    market = market_gap.for_roles(roles, [s["name"] for s in intelligence["skills"]])
+    primary_market = market.get(roles[0]) if roles else None
     widget_list = widgets.score_widgets(
         priorities=persona_intents(persona, state),
         role=roles[0] if roles else None,
@@ -365,6 +368,7 @@ def process_compute_intelligence(conn: Any, job: Job) -> None:
             "skill_gaps": bool(gaps),
             "github_activity": github is not None,
             "profile_completeness": completeness < 1,
+            "market_gap": primary_market is not None,
         },
         data={
             "eris_readiness": {"role": primary_role_with_eris, "score": primary_eris["score"], "gaps": gaps}
@@ -382,6 +386,7 @@ def process_compute_intelligence(conn: Any, job: Job) -> None:
                 "lastSyncAt": github["last_sync_at"].isoformat() if github and github["last_sync_at"] else None,
             } if recent else None,
             "profile_completeness": {"percent": round(completeness * 100), "checks": checks},
+            "market_gap": {"role": roles[0]} if primary_market else None,
             # job_matches, project_ideas, collaboration, mentors, research: their
             # module integrations (Phase 4) supply data; until then they render "empty".
         },
@@ -427,6 +432,8 @@ def process_compute_intelligence(conn: Any, job: Job) -> None:
                   "roleOther": state["career_role_other"], "priorities": state["priorities"] or []},
         "skills": skill_summary[:50],
         "intelligence": intelligence,
+        # Skills vs the JD-derived market profile per target role (deterministic; any source counts).
+        "marketGap": market,
         "skillGapsAndPaths": gaps_and_paths,
         "nextActions": next_actions,
         "embeddingFingerprint": fingerprint if embedding_is_dense else None,

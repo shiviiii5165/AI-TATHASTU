@@ -12,6 +12,7 @@ import { ErisWidget } from "@/components/dashboard/widgets/eris-widget";
 import { GithubWidget, type GithubWidgetData } from "@/components/dashboard/widgets/github-widget";
 import { priorityLabel, roleLabel } from "@/components/dashboard/widgets/labels";
 import { CompletenessWidget, JobMatchesWidget } from "@/components/dashboard/widgets/simple-widgets";
+import { MarketGapWidget } from "@/components/dashboard/widgets/market-gap-widget";
 import { MatchesWidget } from "@/components/dashboard/widgets/matches-widget";
 import { PreviewWidget } from "@/components/dashboard/widgets/preview-widget";
 import { SkillGapsWidget } from "@/components/dashboard/widgets/skill-gaps-widget";
@@ -257,6 +258,10 @@ function WidgetBody({
       return <ErisWidget intelligence={view.intelligence} primaryRole={view.goals.primaryRole} submissions={submissions} />;
     case "skill_gaps":
       return <SkillGapsWidget intelligence={view.intelligence} primaryRole={view.goals.primaryRole} submissions={submissions} />;
+    case "market_gap": {
+      const gap = view.goals.primaryRole ? view.marketGap?.[view.goals.primaryRole] : undefined;
+      return gap ? <MarketGapWidget gap={gap} /> : <WidgetEmpty def={widget.def} />;
+    }
     case "github_activity":
       return <GithubWidget data={rows.github} now={now} />;
     case "profile_completeness":

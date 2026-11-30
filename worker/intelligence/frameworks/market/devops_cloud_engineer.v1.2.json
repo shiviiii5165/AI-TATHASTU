@@ -1,0 +1,5003 @@
+{
+ "role": "devops_cloud_engineer",
+ "roleGroup": "DevOps / Cloud Engineer",
+ "roleLabel": "DevOps / Cloud Engineer",
+ "offered": true,
+ "version": "1.2",
+ "generatedAt": "2026-11-30T19:52:45+00:00",
+ "extractor": "phase1/extract.py v1.1 (dictionary)",
+ "notes": [
+  "Shares overlap where a child skill implies its parent (e.g. Feature Engineering -> Data Preparation, DeepSpeed -> Distributed Training). Do not sum shares as independent.",
+  "Premium = top global and top-tier India product-company demand; higher India pay NOT proven.",
+  "Feature Engineering under review: DeBERTa validation pending."
+ ],
+ "editorialNotes": null,
+ "basis": {
+  "jdsDeduped": 8354,
+  "jdsProfile": 8169,
+  "companies": 2808
+ },
+ "coverage": {
+  ">=1": 0.9808,
+  ">=3": 0.9125,
+  ">=5": 0.7696,
+  ">=10": 0.2547,
+  "jds": 8169,
+  "zero_skill": 157,
+  "zero_share": 0.0192,
+  "lt3_share": 0.0875,
+  "median_skills": 7.0,
+  "fail_zero": false,
+  "fail_thin": false
+ },
+ "sanityGate": {
+  "rule": {
+   "id": "devops_cloud_engineer",
+   "label": "DevOps / Cloud Engineer",
+   "offered": true,
+   "all_top10": [
+    "Docker",
+    "Kubernetes",
+    "CI/CD"
+   ],
+   "any_top10": [
+    [
+     "AWS",
+     "Azure",
+     "Google Cloud"
+    ]
+   ],
+   "all_top20": [
+    "Linux",
+    "Terraform"
+   ]
+  },
+  "top10": [
+   "CI/CD",
+   "AWS",
+   "Kubernetes",
+   "Docker",
+   "Linux",
+   "Python",
+   "Terraform",
+   "Git",
+   "Bash",
+   "Azure"
+  ],
+  "failures": [],
+  "passed": true
+ },
+ "skills": [
+  {
+   "skill": "CI/CD",
+   "band": "core",
+   "parent": null,
+   "companyShare": 0.6705,
+   "companyCi": [
+    0.6558,
+    0.6867
+   ],
+   "jdShare": 0.7067,
+   "jds": 5773,
+   "companies": 2089,
+   "before": 0.7303,
+   "after": 0.4524,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": 0.18,
+   "underReview": null
+  },
+  {
+   "skill": "AWS",
+   "band": "core",
+   "parent": null,
+   "companyShare": 0.6472,
+   "companyCi": [
+    0.6304,
+    0.663
+   ],
+   "jdShare": 0.6527,
+   "jds": 5332,
+   "companies": 2052,
+   "before": 0.6574,
+   "after": 0.6023,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": 1.22,
+   "underReview": null
+  },
+  {
+   "skill": "Kubernetes",
+   "band": "core",
+   "parent": null,
+   "companyShare": 0.5918,
+   "companyCi": [
+    0.5758,
+    0.6079
+   ],
+   "jdShare": 0.5992,
+   "jds": 4895,
+   "companies": 1925,
+   "before": 0.6092,
+   "after": 0.4914,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": 0.39,
+   "underReview": null
+  },
+  {
+   "skill": "Docker",
+   "band": "core",
+   "parent": null,
+   "companyShare": 0.5302,
+   "companyCi": [
+    0.513,
+    0.5465
+   ],
+   "jdShare": 0.5238,
+   "jds": 4279,
+   "companies": 1795,
+   "before": 0.5478,
+   "after": 0.2651,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": 0.19,
+   "underReview": null
+  },
+  {
+   "skill": "Linux",
+   "band": "secondary",
+   "parent": null,
+   "companyShare": 0.4816,
+   "companyCi": [
+    0.4649,
+    0.4975
+   ],
+   "jdShare": 0.4946,
+   "jds": 4040,
+   "companies": 1665,
+   "before": 0.5151,
+   "after": 0.2738,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": 0.28,
+   "underReview": null
+  },
+  {
+   "skill": "Python",
+   "band": "secondary",
+   "parent": null,
+   "companyShare": 0.4651,
+   "companyCi": [
+    0.4488,
+    0.4819
+   ],
+   "jdShare": 0.4808,
+   "jds": 3928,
+   "companies": 1630,
+   "before": 0.4828,
+   "after": 0.4597,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": 0.92,
+   "underReview": null
+  },
+  {
+   "skill": "Terraform",
+   "band": "secondary",
+   "parent": null,
+   "companyShare": 0.4547,
+   "companyCi": [
+    0.4387,
+    0.4719
+   ],
+   "jdShare": 0.4887,
+   "jds": 3992,
+   "companies": 1574,
+   "before": 0.4944,
+   "after": 0.4265,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": 0.29,
+   "underReview": null
+  },
+  {
+   "skill": "Git",
+   "band": "secondary",
+   "parent": null,
+   "companyShare": 0.3611,
+   "companyCi": [
+    0.3449,
+    0.3768
+   ],
+   "jdShare": 0.3441,
+   "jds": 2811,
+   "companies": 1343,
+   "before": 0.348,
+   "after": 0.3026,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": 0.4,
+   "underReview": null
+  },
+  {
+   "skill": "Bash",
+   "band": "secondary",
+   "parent": null,
+   "companyShare": 0.3348,
+   "companyCi": [
+    0.3195,
+    0.3502
+   ],
+   "jdShare": 0.3521,
+   "jds": 2876,
+   "companies": 1271,
+   "before": 0.3666,
+   "after": 0.196,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": 0.23,
+   "underReview": null
+  },
+  {
+   "skill": "Azure",
+   "band": "secondary",
+   "parent": null,
+   "companyShare": 0.2945,
+   "companyCi": [
+    0.28,
+    0.3095
+   ],
+   "jdShare": 0.3302,
+   "jds": 2697,
+   "companies": 1138,
+   "before": 0.3324,
+   "after": 0.3055,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": 0.36,
+   "underReview": null
+  },
+  {
+   "skill": "Observability",
+   "band": "secondary",
+   "parent": null,
+   "companyShare": 0.2887,
+   "companyCi": [
+    0.2736,
+    0.3037
+   ],
+   "jdShare": 0.268,
+   "jds": 2189,
+   "companies": 1122,
+   "before": 0.2594,
+   "after": 0.3602,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": 1.17,
+   "underReview": null
+  },
+  {
+   "skill": "Google Cloud",
+   "band": "secondary",
+   "parent": null,
+   "companyShare": 0.2656,
+   "companyCi": [
+    0.2511,
+    0.28
+   ],
+   "jdShare": 0.2377,
+   "jds": 1942,
+   "companies": 1044,
+   "before": 0.2351,
+   "after": 0.2666,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": 0.65,
+   "underReview": null
+  },
+  {
+   "skill": "PostgreSQL",
+   "band": "niche",
+   "parent": null,
+   "companyShare": 0.189,
+   "companyCi": [
+    0.1768,
+    0.2024
+   ],
+   "jdShare": 0.162,
+   "jds": 1323,
+   "companies": 792,
+   "before": 0.1675,
+   "after": 0.1023,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": 0.32,
+   "underReview": null
+  },
+  {
+   "skill": "MySQL",
+   "band": "niche",
+   "parent": null,
+   "companyShare": 0.1579,
+   "companyCi": [
+    0.1455,
+    0.1707
+   ],
+   "jdShare": 0.1345,
+   "jds": 1099,
+   "companies": 662,
+   "before": 0.1425,
+   "after": 0.049,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "SQL",
+   "band": "niche",
+   "parent": null,
+   "companyShare": 0.1445,
+   "companyCi": [
+    0.1325,
+    0.1567
+   ],
+   "jdShare": 0.1458,
+   "jds": 1191,
+   "companies": 649,
+   "before": 0.1502,
+   "after": 0.098,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": 0.52,
+   "underReview": null
+  },
+  {
+   "skill": "Go",
+   "band": "niche",
+   "parent": null,
+   "companyShare": 0.1227,
+   "companyCi": [
+    0.1117,
+    0.1338
+   ],
+   "jdShare": 0.1137,
+   "jds": 929,
+   "companies": 568,
+   "before": 0.1039,
+   "after": 0.219,
+   "emerging": true,
+   "declining": false,
+   "premium": true,
+   "premiumOdds": 2.89,
+   "underReview": null
+  },
+  {
+   "skill": "Redis",
+   "band": "niche",
+   "parent": null,
+   "companyShare": 0.1214,
+   "companyCi": [
+    0.1109,
+    0.1324
+   ],
+   "jdShare": 0.1042,
+   "jds": 851,
+   "companies": 540,
+   "before": 0.109,
+   "after": 0.0519,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "MongoDB",
+   "band": "niche",
+   "parent": null,
+   "companyShare": 0.1192,
+   "companyCi": [
+    0.1088,
+    0.1303
+   ],
+   "jdShare": 0.0998,
+   "jds": 815,
+   "companies": 530,
+   "before": 0.1053,
+   "after": 0.0403,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": 0.47,
+   "underReview": null
+  },
+  {
+   "skill": "Java",
+   "band": "niche",
+   "parent": null,
+   "companyShare": 0.1182,
+   "companyCi": [
+    0.1072,
+    0.1286
+   ],
+   "jdShare": 0.1458,
+   "jds": 1191,
+   "companies": 575,
+   "before": 0.1456,
+   "after": 0.1484,
+   "emerging": false,
+   "declining": false,
+   "premium": true,
+   "premiumOdds": 2.25,
+   "underReview": null
+  },
+  {
+   "skill": "Elasticsearch",
+   "band": "niche",
+   "parent": null,
+   "companyShare": 0.0901,
+   "companyCi": [
+    0.0814,
+    0.0999
+   ],
+   "jdShare": 0.0859,
+   "jds": 702,
+   "companies": 439,
+   "before": 0.0906,
+   "after": 0.036,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Apache Kafka",
+   "band": "niche",
+   "parent": null,
+   "companyShare": 0.0843,
+   "companyCi": [
+    0.0756,
+    0.0932
+   ],
+   "jdShare": 0.0907,
+   "jds": 741,
+   "companies": 415,
+   "before": 0.0936,
+   "after": 0.0591,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": 0.9,
+   "underReview": null
+  },
+  {
+   "skill": "Node.js",
+   "band": "niche",
+   "parent": null,
+   "companyShare": 0.0825,
+   "companyCi": [
+    0.0729,
+    0.0922
+   ],
+   "jdShare": 0.0679,
+   "jds": 555,
+   "companies": 394,
+   "before": 0.0726,
+   "after": 0.0173,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Software Testing",
+   "band": "niche",
+   "parent": null,
+   "companyShare": 0.0577,
+   "companyCi": [
+    0.0506,
+    0.0653
+   ],
+   "jdShare": 0.0697,
+   "jds": 569,
+   "companies": 315,
+   "before": 0.0692,
+   "after": 0.0749,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": 1.14,
+   "underReview": null
+  },
+  {
+   "skill": "JavaScript",
+   "band": "niche",
+   "parent": null,
+   "companyShare": 0.0516,
+   "companyCi": [
+    0.0442,
+    0.059
+   ],
+   "jdShare": 0.0496,
+   "jds": 405,
+   "companies": 276,
+   "before": 0.0504,
+   "after": 0.0403,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Machine Learning",
+   "band": "niche",
+   "parent": null,
+   "companyShare": 0.0502,
+   "companyCi": [
+    0.0432,
+    0.0576
+   ],
+   "jdShare": 0.047,
+   "jds": 384,
+   "companies": 251,
+   "before": 0.042,
+   "after": 0.1009,
+   "emerging": true,
+   "declining": false,
+   "premium": true,
+   "premiumOdds": 4.04,
+   "underReview": null
+  },
+  {
+   "skill": "Control Systems",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0426,
+   "companyCi": [
+    0.036,
+    0.0492
+   ],
+   "jdShare": 0.0474,
+   "jds": 387,
+   "companies": 220,
+   "before": 0.0495,
+   "after": 0.0245,
+   "emerging": false,
+   "declining": true,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "TypeScript",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0412,
+   "companyCi": [
+    0.0345,
+    0.0479
+   ],
+   "jdShare": 0.0332,
+   "jds": 271,
+   "companies": 203,
+   "before": 0.0292,
+   "after": 0.0764,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": 1.9,
+   "underReview": null
+  },
+  {
+   "skill": "React",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0384,
+   "companyCi": [
+    0.0322,
+    0.0447
+   ],
+   "jdShare": 0.0378,
+   "jds": 309,
+   "companies": 219,
+   "before": 0.0388,
+   "after": 0.0274,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Data Pipelines",
+   "band": "rare",
+   "parent": "Data Engineering",
+   "companyShare": 0.0347,
+   "companyCi": [
+    0.0287,
+    0.0413
+   ],
+   "jdShare": 0.0282,
+   "jds": 230,
+   "companies": 169,
+   "before": 0.0218,
+   "after": 0.0965,
+   "emerging": true,
+   "declining": false,
+   "premium": true,
+   "premiumOdds": 2.67,
+   "underReview": null
+  },
+  {
+   "skill": "C#",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0291,
+   "companyCi": [
+    0.0239,
+    0.0347
+   ],
+   "jdShare": 0.0362,
+   "jds": 296,
+   "companies": 176,
+   "before": 0.0355,
+   "after": 0.0447,
+   "emerging": false,
+   "declining": false,
+   "premium": true,
+   "premiumOdds": 2.99,
+   "underReview": null
+  },
+  {
+   "skill": "C++",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0289,
+   "companyCi": [
+    0.0234,
+    0.0344
+   ],
+   "jdShare": 0.0307,
+   "jds": 251,
+   "companies": 159,
+   "before": 0.0242,
+   "after": 0.1009,
+   "emerging": true,
+   "declining": false,
+   "premium": true,
+   "premiumOdds": 11.91,
+   "underReview": null
+  },
+  {
+   "skill": "REST APIs",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0244,
+   "companyCi": [
+    0.0194,
+    0.0293
+   ],
+   "jdShare": 0.0261,
+   "jds": 213,
+   "companies": 147,
+   "before": 0.0242,
+   "after": 0.0461,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Apache Spark",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0219,
+   "companyCi": [
+    0.0176,
+    0.0268
+   ],
+   "jdShare": 0.0225,
+   "jds": 184,
+   "companies": 132,
+   "before": 0.0215,
+   "after": 0.0331,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Rust",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0163,
+   "companyCi": [
+    0.0122,
+    0.0206
+   ],
+   "jdShare": 0.0129,
+   "jds": 105,
+   "companies": 75,
+   "before": 0.0078,
+   "after": 0.0677,
+   "emerging": true,
+   "declining": false,
+   "premium": true,
+   "premiumOdds": 17.74,
+   "underReview": null
+  },
+  {
+   "skill": "Apache Airflow",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0157,
+   "companyCi": [
+    0.0117,
+    0.0199
+   ],
+   "jdShare": 0.016,
+   "jds": 131,
+   "companies": 101,
+   "before": 0.015,
+   "after": 0.0274,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "AI Agents",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0154,
+   "companyCi": [
+    0.0112,
+    0.0201
+   ],
+   "jdShare": 0.0098,
+   "jds": 80,
+   "companies": 54,
+   "before": 0.0004,
+   "after": 0.111,
+   "emerging": true,
+   "declining": false,
+   "premium": true,
+   "premiumOdds": 35.75,
+   "underReview": null
+  },
+  {
+   "skill": "Large Language Models",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0146,
+   "companyCi": [
+    0.0106,
+    0.0191
+   ],
+   "jdShare": 0.0095,
+   "jds": 78,
+   "companies": 62,
+   "before": 0.0007,
+   "after": 0.1052,
+   "emerging": true,
+   "declining": false,
+   "premium": true,
+   "premiumOdds": 14.84,
+   "underReview": null
+  },
+  {
+   "skill": "C",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0117,
+   "companyCi": [
+    0.0083,
+    0.0152
+   ],
+   "jdShare": 0.0122,
+   "jds": 100,
+   "companies": 69,
+   "before": 0.0112,
+   "after": 0.0231,
+   "emerging": false,
+   "declining": false,
+   "premium": true,
+   "premiumOdds": 4.72,
+   "underReview": null
+  },
+  {
+   "skill": "Scala",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0106,
+   "companyCi": [
+    0.0073,
+    0.014
+   ],
+   "jdShare": 0.0129,
+   "jds": 105,
+   "companies": 69,
+   "before": 0.0132,
+   "after": 0.0086,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Django",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0106,
+   "companyCi": [
+    0.0073,
+    0.0141
+   ],
+   "jdShare": 0.0076,
+   "jds": 62,
+   "companies": 58,
+   "before": 0.008,
+   "after": 0.0029,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "MLOps",
+   "band": "rare",
+   "parent": "ML Operations",
+   "companyShare": 0.0086,
+   "companyCi": [
+    0.0058,
+    0.0117
+   ],
+   "jdShare": 0.0073,
+   "jds": 60,
+   "companies": 46,
+   "before": 0.0066,
+   "after": 0.0159,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Time Series Analysis",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0085,
+   "companyCi": [
+    0.0058,
+    0.0117
+   ],
+   "jdShare": 0.0081,
+   "jds": 66,
+   "companies": 55,
+   "before": 0.0066,
+   "after": 0.0245,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Kotlin",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0084,
+   "companyCi": [
+    0.0054,
+    0.0117
+   ],
+   "jdShare": 0.0071,
+   "jds": 58,
+   "companies": 49,
+   "before": 0.007,
+   "after": 0.0086,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "GraphQL",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0082,
+   "companyCi": [
+    0.0054,
+    0.0112
+   ],
+   "jdShare": 0.0066,
+   "jds": 54,
+   "companies": 49,
+   "before": 0.0067,
+   "after": 0.0058,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "CSS",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0079,
+   "companyCi": [
+    0.0051,
+    0.0109
+   ],
+   "jdShare": 0.0054,
+   "jds": 44,
+   "companies": 42,
+   "before": 0.0055,
+   "after": 0.0043,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "HTML",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0077,
+   "companyCi": [
+    0.0049,
+    0.0107
+   ],
+   "jdShare": 0.0058,
+   "jds": 47,
+   "companies": 43,
+   "before": 0.0062,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Data Structures and Algorithms",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0063,
+   "companyCi": [
+    0.0039,
+    0.009
+   ],
+   "jdShare": 0.0067,
+   "jds": 55,
+   "companies": 43,
+   "before": 0.0058,
+   "after": 0.0173,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Generative AI",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0062,
+   "companyCi": [
+    0.0037,
+    0.009
+   ],
+   "jdShare": 0.0044,
+   "jds": 36,
+   "companies": 26,
+   "before": 0.0004,
+   "after": 0.0476,
+   "emerging": false,
+   "declining": false,
+   "premium": true,
+   "premiumOdds": 24.86,
+   "underReview": null
+  },
+  {
+   "skill": "Deep Learning",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0057,
+   "companyCi": [
+    0.0033,
+    0.0081
+   ],
+   "jdShare": 0.0048,
+   "jds": 39,
+   "companies": 32,
+   "before": 0.0048,
+   "after": 0.0043,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Statistics",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0057,
+   "companyCi": [
+    0.0034,
+    0.0083
+   ],
+   "jdShare": 0.0058,
+   "jds": 47,
+   "companies": 40,
+   "before": 0.0051,
+   "after": 0.013,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Power BI",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0052,
+   "companyCi": [
+    0.003,
+    0.0078
+   ],
+   "jdShare": 0.0044,
+   "jds": 36,
+   "companies": 31,
+   "before": 0.0033,
+   "after": 0.0159,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Flask",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0049,
+   "companyCi": [
+    0.0027,
+    0.0072
+   ],
+   "jdShare": 0.004,
+   "jds": 33,
+   "companies": 30,
+   "before": 0.0041,
+   "after": 0.0029,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Fine-tuning",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0043,
+   "companyCi": [
+    0.0022,
+    0.0068
+   ],
+   "jdShare": 0.0034,
+   "jds": 28,
+   "companies": 21,
+   "before": 0.0035,
+   "after": 0.0029,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Tableau",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0042,
+   "companyCi": [
+    0.0021,
+    0.0065
+   ],
+   "jdShare": 0.0032,
+   "jds": 26,
+   "companies": 24,
+   "before": 0.0027,
+   "after": 0.0086,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "R",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0041,
+   "companyCi": [
+    0.002,
+    0.0068
+   ],
+   "jdShare": 0.0016,
+   "jds": 13,
+   "companies": 13,
+   "before": 0.0005,
+   "after": 0.013,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Neo4j",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0037,
+   "companyCi": [
+    0.0018,
+    0.0059
+   ],
+   "jdShare": 0.0031,
+   "jds": 25,
+   "companies": 22,
+   "before": 0.0027,
+   "after": 0.0072,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Kubeflow",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0034,
+   "companyCi": [
+    0.0015,
+    0.0055
+   ],
+   "jdShare": 0.0034,
+   "jds": 28,
+   "companies": 23,
+   "before": 0.0029,
+   "after": 0.0086,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "dbt",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0033,
+   "companyCi": [
+    0.0014,
+    0.0057
+   ],
+   "jdShare": 0.0013,
+   "jds": 11,
+   "companies": 11,
+   "before": 0.0005,
+   "after": 0.0101,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Model Deployment",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0031,
+   "companyCi": [
+    0.0015,
+    0.0049
+   ],
+   "jdShare": 0.0029,
+   "jds": 24,
+   "companies": 21,
+   "before": 0.0023,
+   "after": 0.0101,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Next.js",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0031,
+   "companyCi": [
+    0.0013,
+    0.0053
+   ],
+   "jdShare": 0.002,
+   "jds": 16,
+   "companies": 13,
+   "before": 0.0021,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Computer Vision",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.003,
+   "companyCi": [
+    0.0014,
+    0.005
+   ],
+   "jdShare": 0.0033,
+   "jds": 27,
+   "companies": 19,
+   "before": 0.0027,
+   "after": 0.0101,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Data Preparation",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.003,
+   "companyCi": [
+    0.0012,
+    0.0051
+   ],
+   "jdShare": 0.002,
+   "jds": 16,
+   "companies": 13,
+   "before": 0.0011,
+   "after": 0.0115,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Swift",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0028,
+   "companyCi": [
+    0.0012,
+    0.0047
+   ],
+   "jdShare": 0.0028,
+   "jds": 23,
+   "companies": 18,
+   "before": 0.0021,
+   "after": 0.0101,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Natural Language Processing",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0028,
+   "companyCi": [
+    0.0012,
+    0.0047
+   ],
+   "jdShare": 0.0024,
+   "jds": 20,
+   "companies": 17,
+   "before": 0.0021,
+   "after": 0.0058,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "MLflow",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0028,
+   "companyCi": [
+    0.0011,
+    0.0048
+   ],
+   "jdShare": 0.0021,
+   "jds": 17,
+   "companies": 14,
+   "before": 0.0015,
+   "after": 0.0086,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Jupyter Notebook",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0028,
+   "companyCi": [
+    0.0012,
+    0.0049
+   ],
+   "jdShare": 0.0018,
+   "jds": 15,
+   "companies": 13,
+   "before": 0.0016,
+   "after": 0.0043,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Embeddings",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0028,
+   "companyCi": [
+    0.0012,
+    0.0049
+   ],
+   "jdShare": 0.0017,
+   "jds": 14,
+   "companies": 14,
+   "before": 0.0007,
+   "after": 0.013,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "FastAPI",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0026,
+   "companyCi": [
+    0.001,
+    0.0045
+   ],
+   "jdShare": 0.0016,
+   "jds": 13,
+   "companies": 12,
+   "before": 0.0013,
+   "after": 0.0043,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Data Visualization",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0025,
+   "companyCi": [
+    0.0009,
+    0.0043
+   ],
+   "jdShare": 0.0034,
+   "jds": 28,
+   "companies": 19,
+   "before": 0.0035,
+   "after": 0.0029,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "On-device ML",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0024,
+   "companyCi": [
+    0.0008,
+    0.0043
+   ],
+   "jdShare": 0.0018,
+   "jds": 15,
+   "companies": 8,
+   "before": 0.0005,
+   "after": 0.0159,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "TensorFlow",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0022,
+   "companyCi": [
+    0.0009,
+    0.0037
+   ],
+   "jdShare": 0.0022,
+   "jds": 18,
+   "companies": 16,
+   "before": 0.0021,
+   "after": 0.0029,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Pandas",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0022,
+   "companyCi": [
+    0.0007,
+    0.0041
+   ],
+   "jdShare": 0.0016,
+   "jds": 13,
+   "companies": 11,
+   "before": 0.0013,
+   "after": 0.0043,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "ROS",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0018,
+   "companyCi": [
+    0.0005,
+    0.0035
+   ],
+   "jdShare": 0.001,
+   "jds": 8,
+   "companies": 8,
+   "before": 0.0007,
+   "after": 0.0043,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "AI Safety",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0016,
+   "companyCi": [
+    0.0004,
+    0.0032
+   ],
+   "jdShare": 0.001,
+   "jds": 8,
+   "companies": 6,
+   "before": 0.0,
+   "after": 0.0115,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "CUDA",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0016,
+   "companyCi": [
+    0.0004,
+    0.0031
+   ],
+   "jdShare": 0.0007,
+   "jds": 6,
+   "companies": 6,
+   "before": 0.0001,
+   "after": 0.0072,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Knowledge Graphs",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0015,
+   "companyCi": [
+    0.0004,
+    0.0029
+   ],
+   "jdShare": 0.0009,
+   "jds": 7,
+   "companies": 5,
+   "before": 0.0,
+   "after": 0.0101,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Retrieval-Augmented Generation",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0015,
+   "companyCi": [
+    0.0004,
+    0.0029
+   ],
+   "jdShare": 0.0007,
+   "jds": 6,
+   "companies": 5,
+   "before": 0.0,
+   "after": 0.0086,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "PyTorch",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0014,
+   "companyCi": [
+    0.0004,
+    0.0027
+   ],
+   "jdShare": 0.0018,
+   "jds": 15,
+   "companies": 10,
+   "before": 0.0012,
+   "after": 0.0086,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Speech Recognition",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0014,
+   "companyCi": [
+    0.0004,
+    0.0027
+   ],
+   "jdShare": 0.0016,
+   "jds": 13,
+   "companies": 10,
+   "before": 0.0016,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Keras",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0012,
+   "companyCi": [
+    0.0002,
+    0.0025
+   ],
+   "jdShare": 0.001,
+   "jds": 8,
+   "companies": 6,
+   "before": 0.0009,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "A/B Testing",
+   "band": "rare",
+   "parent": "Experimental Design",
+   "companyShare": 0.0012,
+   "companyCi": [
+    0.0002,
+    0.0024
+   ],
+   "jdShare": 0.001,
+   "jds": 8,
+   "companies": 7,
+   "before": 0.0009,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Vector Databases",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.001,
+   "companyCi": [
+    0.0002,
+    0.0023
+   ],
+   "jdShare": 0.0007,
+   "jds": 6,
+   "companies": 5,
+   "before": 0.0,
+   "after": 0.0086,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Model Monitoring",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.001,
+   "companyCi": [
+    0.0001,
+    0.0023
+   ],
+   "jdShare": 0.0006,
+   "jds": 5,
+   "companies": 5,
+   "before": 0.0001,
+   "after": 0.0058,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Experimental Design",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.001,
+   "companyCi": [
+    0.0001,
+    0.0023
+   ],
+   "jdShare": 0.0007,
+   "jds": 6,
+   "companies": 6,
+   "before": 0.0007,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Prompt Engineering",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0009,
+   "companyCi": [
+    0.0001,
+    0.0021
+   ],
+   "jdShare": 0.001,
+   "jds": 8,
+   "companies": 6,
+   "before": 0.0,
+   "after": 0.0115,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Recommender Systems",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0009,
+   "companyCi": [
+    0.0,
+    0.0021
+   ],
+   "jdShare": 0.0004,
+   "jds": 3,
+   "companies": 3,
+   "before": 0.0003,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "NumPy",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0008,
+   "companyCi": [
+    0.0,
+    0.002
+   ],
+   "jdShare": 0.0006,
+   "jds": 5,
+   "companies": 4,
+   "before": 0.0005,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "MATLAB",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0007,
+   "companyCi": [
+    0.0,
+    0.0018
+   ],
+   "jdShare": 0.0007,
+   "jds": 6,
+   "companies": 5,
+   "before": 0.0005,
+   "after": 0.0029,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Reinforcement Learning",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0007,
+   "companyCi": [
+    0.0,
+    0.0018
+   ],
+   "jdShare": 0.0004,
+   "jds": 3,
+   "companies": 2,
+   "before": 0.0001,
+   "after": 0.0029,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Model Evaluation",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0007,
+   "companyCi": [
+    0.0,
+    0.0017
+   ],
+   "jdShare": 0.0006,
+   "jds": 5,
+   "companies": 5,
+   "before": 0.0007,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "LangChain",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0006,
+   "companyCi": [
+    0.0,
+    0.0015
+   ],
+   "jdShare": 0.0005,
+   "jds": 4,
+   "companies": 3,
+   "before": 0.0,
+   "after": 0.0058,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Simulation",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0006,
+   "companyCi": [
+    0.0,
+    0.0015
+   ],
+   "jdShare": 0.0004,
+   "jds": 3,
+   "companies": 3,
+   "before": 0.0003,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "vLLM",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0004,
+   "companyCi": [
+    0.0,
+    0.0014
+   ],
+   "jdShare": 0.0004,
+   "jds": 3,
+   "companies": 3,
+   "before": 0.0,
+   "after": 0.0043,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Julia",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0004,
+   "companyCi": [
+    0.0,
+    0.0009
+   ],
+   "jdShare": 0.0006,
+   "jds": 5,
+   "companies": 4,
+   "before": 0.0005,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "LLM Application Security",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0004,
+   "companyCi": [
+    0.0,
+    0.0012
+   ],
+   "jdShare": 0.0002,
+   "jds": 2,
+   "companies": 2,
+   "before": 0.0,
+   "after": 0.0029,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "LLM Evaluation",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0004,
+   "companyCi": [
+    0.0,
+    0.0014
+   ],
+   "jdShare": 0.0002,
+   "jds": 2,
+   "companies": 2,
+   "before": 0.0,
+   "after": 0.0029,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Robot Localization",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0004,
+   "companyCi": [
+    0.0,
+    0.0014
+   ],
+   "jdShare": 0.0005,
+   "jds": 4,
+   "companies": 2,
+   "before": 0.0001,
+   "after": 0.0043,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "scikit-learn",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0004,
+   "companyCi": [
+    0.0,
+    0.0011
+   ],
+   "jdShare": 0.0001,
+   "jds": 1,
+   "companies": 1,
+   "before": 0.0001,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Streamlit",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0004,
+   "companyCi": [
+    0.0,
+    0.0011
+   ],
+   "jdShare": 0.0001,
+   "jds": 1,
+   "companies": 1,
+   "before": 0.0,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Transformers (architecture)",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0004,
+   "companyCi": [
+    0.0,
+    0.0011
+   ],
+   "jdShare": 0.0002,
+   "jds": 2,
+   "companies": 1,
+   "before": 0.0003,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Plotly",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0004,
+   "companyCi": [
+    0.0,
+    0.0011
+   ],
+   "jdShare": 0.0001,
+   "jds": 1,
+   "companies": 1,
+   "before": 0.0001,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "TensorRT",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0004,
+   "companyCi": [
+    0.0,
+    0.0014
+   ],
+   "jdShare": 0.0001,
+   "jds": 1,
+   "companies": 1,
+   "before": 0.0,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "LLMOps",
+   "band": "rare",
+   "parent": "MLOps",
+   "companyShare": 0.0004,
+   "companyCi": [
+    0.0,
+    0.0011
+   ],
+   "jdShare": 0.0001,
+   "jds": 1,
+   "companies": 1,
+   "before": 0.0,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Experiment Tracking",
+   "band": "rare",
+   "parent": "MLOps",
+   "companyShare": 0.0004,
+   "companyCi": [
+    0.0,
+    0.0011
+   ],
+   "jdShare": 0.0001,
+   "jds": 1,
+   "companies": 1,
+   "before": 0.0,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "OpenCV",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0003,
+   "companyCi": [
+    0.0,
+    0.0007
+   ],
+   "jdShare": 0.0006,
+   "jds": 5,
+   "companies": 4,
+   "before": 0.0007,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Probability",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0002,
+   "companyCi": [
+    0.0,
+    0.0005
+   ],
+   "jdShare": 0.001,
+   "jds": 8,
+   "companies": 4,
+   "before": 0.0011,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Inference Optimization",
+   "band": "rare",
+   "parent": "Model Deployment",
+   "companyShare": 0.0002,
+   "companyCi": [
+    0.0,
+    0.0005
+   ],
+   "jdShare": 0.0002,
+   "jds": 2,
+   "companies": 2,
+   "before": 0.0,
+   "after": 0.0029,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Feature Engineering",
+   "band": "rare",
+   "parent": "Data Preparation",
+   "companyShare": 0.0002,
+   "companyCi": [
+    0.0,
+    0.0004
+   ],
+   "jdShare": 0.001,
+   "jds": 8,
+   "companies": 5,
+   "before": 0.0011,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": "DeBERTa validation pending (dictionary recall unverified)"
+  },
+  {
+   "skill": "LlamaIndex",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0001,
+   "companyCi": [
+    0.0,
+    0.0004
+   ],
+   "jdShare": 0.0002,
+   "jds": 2,
+   "companies": 1,
+   "before": 0.0,
+   "after": 0.0029,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "JAX",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0001,
+   "companyCi": [
+    0.0,
+    0.0003
+   ],
+   "jdShare": 0.0002,
+   "jds": 2,
+   "companies": 2,
+   "before": 0.0003,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Convolutional Neural Networks",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0001,
+   "companyCi": [
+    0.0,
+    0.0003
+   ],
+   "jdShare": 0.0004,
+   "jds": 3,
+   "companies": 3,
+   "before": 0.0004,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "SciPy",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0001,
+   "companyCi": [
+    0.0,
+    0.0003
+   ],
+   "jdShare": 0.0001,
+   "jds": 1,
+   "companies": 1,
+   "before": 0.0001,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Matplotlib",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0001,
+   "companyCi": [
+    0.0,
+    0.0003
+   ],
+   "jdShare": 0.0001,
+   "jds": 1,
+   "companies": 1,
+   "before": 0.0001,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Triton Inference Server",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0001,
+   "companyCi": [
+    0.0,
+    0.0002
+   ],
+   "jdShare": 0.0002,
+   "jds": 2,
+   "companies": 2,
+   "before": 0.0,
+   "after": 0.0029,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Text-to-Speech",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0001,
+   "companyCi": [
+    0.0,
+    0.0002
+   ],
+   "jdShare": 0.0002,
+   "jds": 2,
+   "companies": 2,
+   "before": 0.0001,
+   "after": 0.0014,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Distributed Training",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0,
+   "companyCi": [
+    0.0,
+    0.0001
+   ],
+   "jdShare": 0.0002,
+   "jds": 2,
+   "companies": 1,
+   "before": 0.0,
+   "after": 0.0029,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Recurrent Neural Networks",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0,
+   "companyCi": [
+    0.0,
+    0.0
+   ],
+   "jdShare": 0.0002,
+   "jds": 2,
+   "companies": 2,
+   "before": 0.0003,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Model Registry",
+   "band": "rare",
+   "parent": "MLOps",
+   "companyShare": 0.0,
+   "companyCi": [
+    0.0,
+    0.0
+   ],
+   "jdShare": 0.0002,
+   "jds": 2,
+   "companies": 1,
+   "before": 0.0003,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "Audio Signal Processing",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0,
+   "companyCi": [
+    0.0,
+    0.0
+   ],
+   "jdShare": 0.0001,
+   "jds": 1,
+   "companies": 1,
+   "before": 0.0001,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  },
+  {
+   "skill": "LightGBM",
+   "band": "rare",
+   "parent": null,
+   "companyShare": 0.0,
+   "companyCi": [
+    0.0,
+    0.0
+   ],
+   "jdShare": 0.0001,
+   "jds": 1,
+   "companies": 1,
+   "before": 0.0001,
+   "after": 0.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "underReview": null
+  }
+ ],
+ "package": {
+  "role": {
+   "rows": 17,
+   "companies": 17,
+   "shown": false,
+   "earlyEstimate": false
+  },
+  "pooledLevels": true,
+  "byExperience": {
+   "0-2 yrs": {
+    "rows": 4,
+    "companies": 4,
+    "shown": false,
+    "earlyEstimate": false
+   },
+   "3-5 yrs": {
+    "rows": 8,
+    "companies": 8,
+    "shown": false,
+    "earlyEstimate": false
+   },
+   "6+ yrs": {
+    "rows": 5,
+    "companies": 5,
+    "shown": false,
+    "earlyEstimate": false
+   }
+  }
+ },
+ "companyTypes": [
+  {
+   "type": "enterprise_gcc",
+   "label": "Enterprise / GCC",
+   "jds": 3,
+   "fullTextJds": 1,
+   "companies": 1,
+   "salary": {
+    "rows": 1,
+    "companies": 1,
+    "shown": false,
+    "earlyEstimate": false
+   },
+   "topSkills": [
+    {
+     "skill": "C#",
+     "share": 1.0,
+     "display": "1/1 JDs"
+    },
+    {
+     "skill": "Java",
+     "share": 1.0,
+     "display": "1/1 JDs"
+    },
+    {
+     "skill": "AI Safety",
+     "share": 0.0,
+     "display": "0/1 JDs"
+    },
+    {
+     "skill": "A/B Testing",
+     "share": 0.0,
+     "display": "0/1 JDs"
+    },
+    {
+     "skill": "Apache Airflow",
+     "share": 0.0,
+     "display": "0/1 JDs"
+    },
+    {
+     "skill": "Apache Kafka",
+     "share": 0.0,
+     "display": "0/1 JDs"
+    },
+    {
+     "skill": "Apache Spark",
+     "share": 0.0,
+     "display": "0/1 JDs"
+    },
+    {
+     "skill": "AI Agents",
+     "share": 0.0,
+     "display": "0/1 JDs"
+    },
+    {
+     "skill": "Audio Signal Processing",
+     "share": 0.0,
+     "display": "0/1 JDs"
+    },
+    {
+     "skill": "Azure",
+     "share": 0.0,
+     "display": "0/1 JDs"
+    },
+    {
+     "skill": "Bash",
+     "share": 0.0,
+     "display": "0/1 JDs"
+    },
+    {
+     "skill": "C",
+     "share": 0.0,
+     "display": "0/1 JDs"
+    },
+    {
+     "skill": "C++",
+     "share": 0.0,
+     "display": "0/1 JDs"
+    },
+    {
+     "skill": "CI/CD",
+     "share": 0.0,
+     "display": "0/1 JDs"
+    },
+    {
+     "skill": "CSS",
+     "share": 0.0,
+     "display": "0/1 JDs"
+    }
+   ]
+  },
+  {
+   "type": "tier1",
+   "label": "Product — Tier 1 (big tech / frontier labs / top India product)",
+   "jds": 201,
+   "fullTextJds": 197,
+   "companies": 77,
+   "salary": {
+    "rows": 0,
+    "companies": 0,
+    "shown": false,
+    "earlyEstimate": false
+   },
+   "topSkills": [
+    {
+     "skill": "AWS",
+     "share": 0.721,
+     "display": "72% (CI 65%–78%, 142/197)"
+    },
+    {
+     "skill": "Python",
+     "share": 0.462,
+     "display": "46% (CI 39%–53%, 91/197)"
+    },
+    {
+     "skill": "Kubernetes",
+     "share": 0.355,
+     "display": "36% (CI 29%–42%, 70/197)"
+    },
+    {
+     "skill": "CI/CD",
+     "share": 0.305,
+     "display": "30% (CI 24%–37%, 60/197)"
+    },
+    {
+     "skill": "Java",
+     "share": 0.294,
+     "display": "29% (CI 24%–36%, 58/197)"
+    },
+    {
+     "skill": "Observability",
+     "share": 0.284,
+     "display": "28% (CI 23%–35%, 56/197)"
+    },
+    {
+     "skill": "C++",
+     "share": 0.254,
+     "display": "25% (CI 20%–32%, 50/197)"
+    },
+    {
+     "skill": "Go",
+     "share": 0.254,
+     "display": "25% (CI 20%–32%, 50/197)"
+    },
+    {
+     "skill": "Linux",
+     "share": 0.218,
+     "display": "22% (CI 17%–28%, 43/197)"
+    },
+    {
+     "skill": "Terraform",
+     "share": 0.193,
+     "display": "19% (CI 14%–25%, 38/197)"
+    },
+    {
+     "skill": "Docker",
+     "share": 0.178,
+     "display": "18% (CI 13%–24%, 35/197)"
+    },
+    {
+     "skill": "Git",
+     "share": 0.173,
+     "display": "17% (CI 13%–23%, 34/197)"
+    },
+    {
+     "skill": "Google Cloud",
+     "share": 0.147,
+     "display": "15% (CI 10%–20%, 29/197)"
+    },
+    {
+     "skill": "AI Agents",
+     "share": 0.147,
+     "display": "15% (CI 10%–20%, 29/197)"
+    },
+    {
+     "skill": "Rust",
+     "share": 0.142,
+     "display": "14% (CI 10%–20%, 28/197)"
+    }
+   ]
+  },
+  {
+   "type": "tier2",
+   "label": "Product — Tier 2 (AI-first / funded product)",
+   "jds": 27,
+   "fullTextJds": 27,
+   "companies": 14,
+   "salary": {
+    "rows": 0,
+    "companies": 0,
+    "shown": false,
+    "earlyEstimate": false
+   },
+   "topSkills": [
+    {
+     "skill": "Kubernetes",
+     "share": 0.556,
+     "display": "56% (CI 37%–72%, 15/27)"
+    },
+    {
+     "skill": "AWS",
+     "share": 0.519,
+     "display": "52% (CI 34%–69%, 14/27)"
+    },
+    {
+     "skill": "Observability",
+     "share": 0.481,
+     "display": "48% (CI 31%–66%, 13/27)"
+    },
+    {
+     "skill": "AI Agents",
+     "share": 0.444,
+     "display": "44% (CI 28%–63%, 12/27)"
+    },
+    {
+     "skill": "Terraform",
+     "share": 0.444,
+     "display": "44% (CI 28%–63%, 12/27)"
+    },
+    {
+     "skill": "Python",
+     "share": 0.407,
+     "display": "41% (CI 25%–59%, 11/27)"
+    },
+    {
+     "skill": "Go",
+     "share": 0.37,
+     "display": "37% (CI 22%–56%, 10/27)"
+    },
+    {
+     "skill": "CI/CD",
+     "share": 0.37,
+     "display": "37% (CI 22%–56%, 10/27)"
+    },
+    {
+     "skill": "Machine Learning",
+     "share": 0.37,
+     "display": "37% (CI 22%–56%, 10/27)"
+    },
+    {
+     "skill": "Google Cloud",
+     "share": 0.296,
+     "display": "30% (CI 16%–48%, 8/27)"
+    },
+    {
+     "skill": "Azure",
+     "share": 0.296,
+     "display": "30% (CI 16%–48%, 8/27)"
+    },
+    {
+     "skill": "On-device ML",
+     "share": 0.259,
+     "display": "26% (CI 13%–45%, 7/27)"
+    },
+    {
+     "skill": "Linux",
+     "share": 0.222,
+     "display": "22% (CI 11%–41%, 6/27)"
+    },
+    {
+     "skill": "Git",
+     "share": 0.222,
+     "display": "22% (CI 11%–41%, 6/27)"
+    },
+    {
+     "skill": "Docker",
+     "share": 0.148,
+     "display": "15% (CI 6%–32%, 4/27)"
+    }
+   ]
+  },
+  {
+   "type": "tier3",
+   "label": "IT services & consulting",
+   "jds": 228,
+   "fullTextJds": 200,
+   "companies": 21,
+   "salary": {
+    "rows": 1,
+    "companies": 1,
+    "shown": false,
+    "earlyEstimate": false
+   },
+   "topSkills": [
+    {
+     "skill": "CI/CD",
+     "share": 0.73,
+     "display": "73% (CI 66%–79%, 146/200)"
+    },
+    {
+     "skill": "AWS",
+     "share": 0.62,
+     "display": "62% (CI 55%–68%, 124/200)"
+    },
+    {
+     "skill": "Terraform",
+     "share": 0.59,
+     "display": "59% (CI 52%–66%, 118/200)"
+    },
+    {
+     "skill": "Kubernetes",
+     "share": 0.55,
+     "display": "55% (CI 48%–62%, 110/200)"
+    },
+    {
+     "skill": "Azure",
+     "share": 0.515,
+     "display": "52% (CI 45%–58%, 103/200)"
+    },
+    {
+     "skill": "Docker",
+     "share": 0.455,
+     "display": "46% (CI 39%–52%, 91/200)"
+    },
+    {
+     "skill": "Linux",
+     "share": 0.42,
+     "display": "42% (CI 35%–49%, 84/200)"
+    },
+    {
+     "skill": "Python",
+     "share": 0.385,
+     "display": "38% (CI 32%–45%, 77/200)"
+    },
+    {
+     "skill": "Bash",
+     "share": 0.275,
+     "display": "28% (CI 22%–34%, 55/200)"
+    },
+    {
+     "skill": "Google Cloud",
+     "share": 0.255,
+     "display": "26% (CI 20%–32%, 51/200)"
+    },
+    {
+     "skill": "Git",
+     "share": 0.25,
+     "display": "25% (CI 20%–31%, 50/200)"
+    },
+    {
+     "skill": "Java",
+     "share": 0.195,
+     "display": "20% (CI 15%–26%, 39/200)"
+    },
+    {
+     "skill": "Observability",
+     "share": 0.155,
+     "display": "16% (CI 11%–21%, 31/200)"
+    },
+    {
+     "skill": "SQL",
+     "share": 0.135,
+     "display": "14% (CI 9%–19%, 27/200)"
+    },
+    {
+     "skill": "Software Testing",
+     "share": 0.095,
+     "display": "10% (CI 6%–14%, 19/200)"
+    }
+   ]
+  }
+ ],
+ "companies": [
+  {
+   "company": "GlobalLogic",
+   "jds": 388,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 73% (CI 68%–77%, 282/388); Docker 61% (CI 56%–65%, 235/388); AWS 60% (CI 55%–65%, 233/388); Kubernetes 58% (CI 53%–63%, 226/388); Python 55% (CI 50%–60%, 215/388); Linux 50% (CI 45%–55%, 194/388); Bash 46% (CI 41%–51%, 179/388); Terraform 42% (CI 37%–47%, 163/388); Azure 37% (CI 33%–42%, 145/388); Git 31% (CI 27%–36%, 121/388); Java 17% (CI 13%–21%, 65/388); Observability 16% (CI 13%–20%, 63/388); Google Cloud 14% (CI 11%–18%, 55/388); Software Testing 14% (CI 11%–17%, 53/388); SQL 13% (CI 10%–17%, 52/388)"
+  },
+  {
+   "company": "Luxoft",
+   "jds": 281,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 79% (CI 74%–83%, 222/281); Docker 63% (CI 57%–68%, 177/281); Linux 63% (CI 57%–68%, 176/281); Kubernetes 58% (CI 52%–64%, 163/281); Python 56% (CI 50%–62%, 157/281); AWS 43% (CI 37%–49%, 121/281); Bash 43% (CI 37%–49%, 121/281); Git 41% (CI 35%–47%, 115/281); Azure 37% (CI 32%–43%, 105/281); Java 32% (CI 27%–38%, 91/281); Terraform 30% (CI 25%–35%, 83/281); Apache Kafka 17% (CI 13%–22%, 49/281); Observability 16% (CI 12%–21%, 45/281); Software Testing 14% (CI 11%–19%, 40/281); SQL 12% (CI 9%–17%, 35/281)"
+  },
+  {
+   "company": "DataArt",
+   "jds": 147,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 71% (CI 63%–77%, 104/147); CI/CD 68% (CI 60%–75%, 100/147); Terraform 57% (CI 49%–65%, 84/147); Kubernetes 52% (CI 44%–60%, 77/147); Docker 37% (CI 30%–45%, 55/147); Azure 37% (CI 29%–45%, 54/147); Linux 33% (CI 26%–41%, 49/147); Git 27% (CI 21%–35%, 40/147); Python 27% (CI 20%–34%, 39/147); Java 25% (CI 19%–33%, 37/147); Bash 24% (CI 18%–32%, 36/147); SQL 18% (CI 12%–25%, 26/147); Google Cloud 17% (CI 12%–24%, 25/147); PostgreSQL 16% (CI 11%–22%, 23/147); Observability 13% (CI 8%–19%, 19/147)"
+  },
+  {
+   "company": "Ciklum",
+   "jds": 122,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 84% (CI 76%–89%, 102/122); AWS 76% (CI 68%–83%, 93/122); Linux 65% (CI 56%–73%, 79/122); Terraform 62% (CI 53%–70%, 76/122); Kubernetes 61% (CI 53%–70%, 75/122); Python 61% (CI 53%–70%, 75/122); Docker 56% (CI 47%–64%, 68/122); Bash 50% (CI 41%–59%, 61/122); Observability 35% (CI 27%–44%, 43/122); Azure 30% (CI 23%–39%, 37/122); Git 29% (CI 21%–37%, 35/122); SQL 21% (CI 15%–29%, 26/122); Google Cloud 16% (CI 10%–23%, 19/122); Go 12% (CI 8%–19%, 15/122); PostgreSQL 12% (CI 8%–19%, 15/122)"
+  },
+  {
+   "company": "Intellias",
+   "jds": 115,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 80% (CI 72%–86%, 92/115); AWS 65% (CI 56%–73%, 75/115); Python 60% (CI 51%–68%, 69/115); Terraform 53% (CI 44%–62%, 61/115); Kubernetes 50% (CI 41%–59%, 58/115); Docker 50% (CI 41%–59%, 57/115); Azure 43% (CI 34%–52%, 49/115); Linux 41% (CI 32%–50%, 47/115); Git 35% (CI 27%–44%, 40/115); Bash 30% (CI 23%–39%, 35/115); Observability 29% (CI 21%–38%, 33/115); SQL 19% (CI 13%–27%, 22/115); Go 18% (CI 12%–26%, 21/115); Java 15% (CI 9%–22%, 17/115); PostgreSQL 14% (CI 9%–21%, 16/115)"
+  },
+  {
+   "company": "Grid Dynamics",
+   "jds": 103,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 77% (CI 68%–84%, 79/103); Kubernetes 58% (CI 49%–67%, 60/103); Terraform 58% (CI 49%–67%, 60/103); Python 58% (CI 49%–67%, 60/103); AWS 48% (CI 38%–57%, 49/103); Linux 44% (CI 35%–53%, 45/103); Google Cloud 39% (CI 30%–48%, 40/103); Azure 33% (CI 25%–43%, 34/103); Bash 33% (CI 25%–43%, 34/103); Git 31% (CI 23%–41%, 32/103); Observability 30% (CI 22%–40%, 31/103); Java 29% (CI 21%–39%, 30/103); Docker 26% (CI 19%–35%, 27/103); Go 13% (CI 8%–20%, 13/103); Machine Learning 13% (CI 8%–20%, 13/103)"
+  },
+  {
+   "company": "SoftServe",
+   "jds": 93,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 80% (CI 70%–87%, 74/93); AWS 69% (CI 59%–77%, 64/93); Terraform 69% (CI 59%–77%, 64/93); Kubernetes 62% (CI 52%–72%, 58/93); Python 61% (CI 51%–71%, 57/93); Docker 53% (CI 43%–63%, 49/93); Azure 51% (CI 41%–60%, 47/93); Linux 48% (CI 38%–58%, 45/93); Bash 41% (CI 31%–51%, 38/93); Git 32% (CI 24%–42%, 30/93); Google Cloud 23% (CI 15%–32%, 21/93); Go 18% (CI 12%–27%, 17/93); Observability 17% (CI 11%–26%, 16/93); PostgreSQL 17% (CI 11%–26%, 16/93); SQL 16% (CI 10%–25%, 15/93)"
+  },
+  {
+   "company": "EPAM",
+   "jds": 78,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 79% (CI 69%–87%, 62/78); Terraform 65% (CI 54%–75%, 51/78); AWS 60% (CI 49%–70%, 47/78); Kubernetes 59% (CI 48%–69%, 46/78); Docker 55% (CI 44%–66%, 43/78); Linux 49% (CI 38%–60%, 38/78); Azure 45% (CI 34%–56%, 35/78); Python 37% (CI 27%–48%, 29/78); Bash 28% (CI 19%–39%, 22/78); Git 26% (CI 17%–36%, 20/78); Java 26% (CI 17%–36%, 20/78); Google Cloud 22% (CI 14%–32%, 17/78); Observability 19% (CI 12%–29%, 15/78); Elasticsearch 15% (CI 9%–25%, 12/78); Apache Kafka 14% (CI 8%–24%, 11/78)"
+  },
+  {
+   "company": "N-iX",
+   "jds": 68,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Terraform 72% (CI 60%–81%, 49/68); CI/CD 71% (CI 59%–80%, 48/68); Docker 66% (CI 54%–76%, 45/68); AWS 66% (CI 54%–76%, 45/68); Kubernetes 62% (CI 50%–72%, 42/68); Linux 53% (CI 41%–64%, 36/68); Python 53% (CI 41%–64%, 36/68); Azure 38% (CI 28%–50%, 26/68); Bash 37% (CI 26%–49%, 25/68); Git 31% (CI 21%–43%, 21/68); Observability 22% (CI 14%–33%, 15/68); SQL 19% (CI 12%–30%, 13/68); Redis 13% (CI 7%–23%, 9/68); MySQL 13% (CI 7%–23%, 9/68); Elasticsearch 10% (CI 5%–20%, 7/68)"
+  },
+  {
+   "company": "EPAM Systems",
+   "jds": 58,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 74% (CI 62%–84%, 43/58); AWS 71% (CI 58%–81%, 41/58); Terraform 66% (CI 53%–76%, 38/58); Azure 59% (CI 46%–70%, 34/58); Kubernetes 53% (CI 41%–66%, 31/58); Python 50% (CI 38%–62%, 29/58); Docker 41% (CI 30%–54%, 24/58); Linux 40% (CI 28%–53%, 23/58); Google Cloud 36% (CI 25%–49%, 21/58); Bash 29% (CI 19%–42%, 17/58); Observability 21% (CI 12%–33%, 12/58); Git 19% (CI 11%–31%, 11/58); Java 12% (CI 6%–23%, 7/58); Elasticsearch 9% (CI 4%–19%, 5/58); Go 9% (CI 4%–19%, 5/58)"
+  },
+  {
+   "company": "Exadel",
+   "jds": 49,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 73% (CI 60%–84%, 36/49); CI/CD 71% (CI 58%–82%, 35/49); Kubernetes 61% (CI 47%–74%, 30/49); Python 43% (CI 30%–57%, 21/49); Terraform 41% (CI 28%–55%, 20/49); Linux 35% (CI 23%–49%, 17/49); Azure 35% (CI 23%–49%, 17/49); Docker 31% (CI 20%–45%, 15/49); Java 31% (CI 20%–45%, 15/49); MySQL 20% (CI 11%–34%, 10/49); Machine Learning 18% (CI 10%–31%, 9/49); Observability 18% (CI 10%–31%, 9/49); JavaScript 18% (CI 10%–31%, 9/49); Git 18% (CI 10%–31%, 9/49); Elasticsearch 18% (CI 10%–31%, 9/49)"
+  },
+  {
+   "company": "Sigma Software",
+   "jds": 45,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 91% (CI 79%–96%, 41/45); AWS 82% (CI 69%–91%, 37/45); Linux 67% (CI 52%–79%, 30/45); Docker 64% (CI 50%–77%, 29/45); Terraform 62% (CI 48%–75%, 28/45); Bash 58% (CI 43%–71%, 26/45); Kubernetes 58% (CI 43%–71%, 26/45); Python 56% (CI 41%–69%, 25/45); SQL 44% (CI 31%–59%, 20/45); MySQL 36% (CI 23%–50%, 16/45); Redis 36% (CI 23%–50%, 16/45); PostgreSQL 36% (CI 23%–50%, 16/45); Azure 36% (CI 23%–50%, 16/45); Observability 33% (CI 21%–48%, 15/45); Java 29% (CI 18%–43%, 13/45)"
+  },
+  {
+   "company": "SD Solutions",
+   "jds": 44,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 89% (CI 76%–95%, 39/44); CI/CD 89% (CI 76%–95%, 39/44); Kubernetes 80% (CI 65%–89%, 35/44); Linux 68% (CI 53%–80%, 30/44); Docker 66% (CI 51%–78%, 29/44); Python 64% (CI 49%–76%, 28/44); Terraform 59% (CI 44%–72%, 26/44); Azure 55% (CI 40%–68%, 24/44); Bash 50% (CI 36%–64%, 22/44); Observability 41% (CI 28%–56%, 18/44); Git 41% (CI 28%–56%, 18/44); Google Cloud 39% (CI 26%–53%, 17/44); Machine Learning 25% (CI 15%–39%, 11/44); Go 16% (CI 8%–29%, 7/44); Redis 14% (CI 6%–27%, 6/44)"
+  },
+  {
+   "company": "Lohika",
+   "jds": 44,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 80% (CI 65%–89%, 35/44); Kubernetes 75% (CI 61%–85%, 33/44); Terraform 75% (CI 61%–85%, 33/44); AWS 68% (CI 53%–80%, 30/44); Python 66% (CI 51%–78%, 29/44); Docker 66% (CI 51%–78%, 29/44); Git 41% (CI 28%–56%, 18/44); Bash 39% (CI 26%–53%, 17/44); Azure 36% (CI 24%–51%, 16/44); Linux 34% (CI 22%–49%, 15/44); Observability 25% (CI 15%–39%, 11/44); Software Testing 25% (CI 15%–39%, 11/44); Java 23% (CI 13%–37%, 10/44); Google Cloud 20% (CI 11%–35%, 9/44); PostgreSQL 18% (CI 10%–32%, 8/44)"
+  },
+  {
+   "company": "Innovecs",
+   "jds": 37,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 81% (CI 66%–91%, 30/37); AWS 78% (CI 63%–89%, 29/37); Kubernetes 70% (CI 54%–83%, 26/37); Linux 68% (CI 51%–80%, 25/37); Python 54% (CI 38%–69%, 20/37); Bash 54% (CI 38%–69%, 20/37); Terraform 51% (CI 36%–67%, 19/37); Docker 43% (CI 29%–59%, 16/37); Observability 35% (CI 22%–51%, 13/37); Git 32% (CI 20%–49%, 12/37); Google Cloud 30% (CI 17%–46%, 11/37); MySQL 24% (CI 13%–40%, 9/37); Azure 24% (CI 13%–40%, 9/37); SQL 22% (CI 11%–37%, 8/37); MongoDB 19% (CI 9%–34%, 7/37)"
+  },
+  {
+   "company": "Adaptiq",
+   "jds": 37,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 86% (CI 72%–94%, 32/37); Kubernetes 84% (CI 69%–92%, 31/37); CI/CD 73% (CI 57%–85%, 27/37); Docker 57% (CI 41%–71%, 21/37); Google Cloud 57% (CI 41%–71%, 21/37); Python 54% (CI 38%–69%, 20/37); Terraform 51% (CI 36%–67%, 19/37); Bash 51% (CI 36%–67%, 19/37); Redis 46% (CI 31%–62%, 17/37); Linux 43% (CI 29%–59%, 16/37); Observability 43% (CI 29%–59%, 16/37); Git 38% (CI 24%–54%, 14/37); Apache Kafka 35% (CI 22%–51%, 13/37); Java 24% (CI 13%–40%, 9/37); Machine Learning 24% (CI 13%–40%, 9/37)"
+  },
+  {
+   "company": "Infopulse",
+   "jds": 36,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 81% (CI 65%–90%, 29/36); Linux 58% (CI 42%–73%, 21/36); Python 53% (CI 37%–68%, 19/36); Kubernetes 47% (CI 32%–63%, 17/36); Bash 44% (CI 30%–60%, 16/36); Docker 42% (CI 27%–58%, 15/36); Terraform 39% (CI 25%–55%, 14/36); AWS 33% (CI 20%–50%, 12/36); Azure 33% (CI 20%–50%, 12/36); Git 25% (CI 14%–41%, 9/36); Observability 19% (CI 10%–35%, 7/36); SQL 19% (CI 10%–35%, 7/36); PostgreSQL 14% (CI 6%–29%, 5/36); Java 14% (CI 6%–29%, 5/36); Elasticsearch 11% (CI 4%–25%, 4/36)"
+  },
+  {
+   "company": "GeeksForLess",
+   "jds": 29,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 69% (CI 51%–83%, 20/29); Kubernetes 66% (CI 47%–80%, 19/29); CI/CD 62% (CI 44%–77%, 18/29); Linux 52% (CI 34%–69%, 15/29); Docker 38% (CI 23%–56%, 11/29); Git 31% (CI 17%–49%, 9/29); PostgreSQL 24% (CI 12%–42%, 7/29); Azure 24% (CI 12%–42%, 7/29); Terraform 24% (CI 12%–42%, 7/29); Python 21% (CI 10%–38%, 6/29); SQL 21% (CI 10%–38%, 6/29); MySQL 17% (CI 8%–35%, 5/29); Google Cloud 14% (CI 5%–31%, 4/29); Bash 10% (CI 4%–26%, 3/29); Control Systems 7% (CI 2%–22%, 2/29)"
+  },
+  {
+   "company": "ITExpert",
+   "jds": 27,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 85% (CI 68%–94%, 23/27); Kubernetes 59% (CI 41%–75%, 16/27); Terraform 48% (CI 31%–66%, 13/27); Python 37% (CI 22%–56%, 10/27); Bash 30% (CI 16%–48%, 8/27); Linux 19% (CI 8%–37%, 5/27); Git 19% (CI 8%–37%, 5/27); Azure 15% (CI 6%–32%, 4/27); CI/CD 15% (CI 6%–32%, 4/27); Google Cloud 15% (CI 6%–32%, 4/27); Elasticsearch 11% (CI 4%–28%, 3/27); MySQL 11% (CI 4%–28%, 3/27); Observability 11% (CI 4%–28%, 3/27); Apache Kafka 11% (CI 4%–28%, 3/27); Apache Airflow 7% (CI 2%–23%, 2/27)"
+  },
+  {
+   "company": "ALTEN",
+   "jds": 26,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 81% (CI 62%–91%, 21/26); Git 81% (CI 62%–91%, 21/26); Terraform 81% (CI 62%–91%, 21/26); Kubernetes 65% (CI 46%–81%, 17/26); Python 58% (CI 39%–74%, 15/26); Google Cloud 50% (CI 32%–68%, 13/26); Docker 50% (CI 32%–68%, 13/26); Azure 50% (CI 32%–68%, 13/26); Bash 50% (CI 32%–68%, 13/26); Observability 35% (CI 19%–54%, 9/26); Linux 35% (CI 19%–54%, 9/26); AWS 31% (CI 17%–50%, 8/26); Go 19% (CI 9%–38%, 5/26); SQL 12% (CI 4%–29%, 3/26); Large Language Models 12% (CI 4%–29%, 3/26)"
+  },
+  {
+   "company": "Freelance",
+   "jds": 25,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 88% (CI 70%–96%, 22/25); AWS 64% (CI 45%–80%, 16/25); Terraform 60% (CI 41%–77%, 15/25); Kubernetes 56% (CI 37%–73%, 14/25); Python 56% (CI 37%–73%, 14/25); Docker 52% (CI 33%–70%, 13/25); Linux 40% (CI 23%–59%, 10/25); Azure 36% (CI 20%–55%, 9/25); Bash 36% (CI 20%–55%, 9/25); Git 32% (CI 17%–52%, 8/25); Observability 24% (CI 11%–43%, 6/25); Java 24% (CI 11%–43%, 6/25); Google Cloud 20% (CI 9%–39%, 5/25); SQL 20% (CI 9%–39%, 5/25); Redis 16% (CI 6%–35%, 4/25)"
+  },
+  {
+   "company": "ELEKS",
+   "jds": 24,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 71% (CI 51%–85%, 17/24); Docker 62% (CI 43%–79%, 15/24); Kubernetes 62% (CI 43%–79%, 15/24); Azure 54% (CI 35%–72%, 13/24); Linux 54% (CI 35%–72%, 13/24); AWS 29% (CI 15%–49%, 7/24); Terraform 29% (CI 15%–49%, 7/24); Git 25% (CI 12%–45%, 6/24); Python 25% (CI 12%–45%, 6/24); Observability 21% (CI 9%–40%, 5/24); Bash 21% (CI 9%–40%, 5/24); Redis 17% (CI 7%–36%, 4/24); MongoDB 17% (CI 7%–36%, 4/24); MySQL 12% (CI 4%–31%, 3/24); Power BI 8% (CI 2%–26%, 2/24)"
+  },
+  {
+   "company": "Avenga",
+   "jds": 24,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 88% (CI 69%–96%, 21/24); Terraform 79% (CI 60%–91%, 19/24); AWS 75% (CI 55%–88%, 18/24); Git 67% (CI 47%–82%, 16/24); Docker 62% (CI 43%–79%, 15/24); Bash 58% (CI 39%–76%, 14/24); Linux 50% (CI 31%–69%, 12/24); Kubernetes 42% (CI 24%–61%, 10/24); Azure 42% (CI 24%–61%, 10/24); Python 42% (CI 24%–61%, 10/24); Observability 29% (CI 15%–49%, 7/24); Node.js 12% (CI 4%–31%, 3/24); Elasticsearch 12% (CI 4%–31%, 3/24); Google Cloud 12% (CI 4%–31%, 3/24); SQL 8% (CI 2%–26%, 2/24)"
+  },
+  {
+   "company": "Alcor",
+   "jds": 24,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 88% (CI 69%–96%, 21/24); CI/CD 71% (CI 51%–85%, 17/24); Python 67% (CI 47%–82%, 16/24); Kubernetes 62% (CI 43%–79%, 15/24); Terraform 62% (CI 43%–79%, 15/24); Docker 58% (CI 39%–76%, 14/24); Linux 54% (CI 35%–72%, 13/24); Google Cloud 46% (CI 28%–65%, 11/24); MySQL 38% (CI 21%–57%, 9/24); Bash 38% (CI 21%–57%, 9/24); Observability 33% (CI 18%–53%, 8/24); PostgreSQL 33% (CI 18%–53%, 8/24); Azure 33% (CI 18%–53%, 8/24); MongoDB 29% (CI 15%–49%, 7/24); Git 21% (CI 9%–40%, 5/24)"
+  },
+  {
+   "company": "Skelia",
+   "jds": 23,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 70% (CI 49%–84%, 16/23); Git 70% (CI 49%–84%, 16/23); CI/CD 61% (CI 41%–78%, 14/23); Terraform 61% (CI 41%–78%, 14/23); Docker 48% (CI 29%–67%, 11/23); Python 39% (CI 22%–59%, 9/23); Azure 35% (CI 19%–55%, 8/23); Kubernetes 35% (CI 19%–55%, 8/23); Observability 30% (CI 16%–51%, 7/23); SQL 30% (CI 16%–51%, 7/23); Go 30% (CI 16%–51%, 7/23); Java 22% (CI 10%–42%, 5/23); Google Cloud 13% (CI 5%–32%, 3/23); Linux 13% (CI 5%–32%, 3/23); TypeScript 13% (CI 5%–32%, 3/23)"
+  },
+  {
+   "company": "Argument",
+   "jds": 22,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 73% (CI 52%–87%, 16/22); Kubernetes 73% (CI 52%–87%, 16/22); CI/CD 68% (CI 47%–84%, 15/22); Linux 68% (CI 47%–84%, 15/22); Python 55% (CI 35%–73%, 12/22); Terraform 55% (CI 35%–73%, 12/22); Azure 55% (CI 35%–73%, 12/22); Docker 50% (CI 31%–69%, 11/22); Google Cloud 50% (CI 31%–69%, 11/22); Bash 45% (CI 27%–65%, 10/22); Observability 36% (CI 20%–57%, 8/22); Git 36% (CI 20%–57%, 8/22); Elasticsearch 18% (CI 7%–39%, 4/22); SQL 18% (CI 7%–39%, 4/22); PostgreSQL 18% (CI 7%–39%, 4/22)"
+  },
+  {
+   "company": "Akvelon",
+   "jds": 22,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 68% (CI 47%–84%, 15/22); Kubernetes 59% (CI 39%–77%, 13/22); Terraform 59% (CI 39%–77%, 13/22); Google Cloud 50% (CI 31%–69%, 11/22); AWS 50% (CI 31%–69%, 11/22); Azure 45% (CI 27%–65%, 10/22); Git 45% (CI 27%–65%, 10/22); Python 41% (CI 23%–61%, 9/22); Docker 32% (CI 16%–53%, 7/22); Bash 32% (CI 16%–53%, 7/22); Apache Kafka 27% (CI 13%–48%, 6/22); Java 27% (CI 13%–48%, 6/22); Linux 23% (CI 10%–43%, 5/22); Observability 23% (CI 10%–43%, 5/22); MySQL 23% (CI 10%–43%, 5/22)"
+  },
+  {
+   "company": "PSR",
+   "jds": 22,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 77% (CI 57%–90%, 17/22); Linux 73% (CI 52%–87%, 16/22); Kubernetes 68% (CI 47%–84%, 15/22); AWS 64% (CI 43%–80%, 14/22); Docker 59% (CI 39%–77%, 13/22); Python 45% (CI 27%–65%, 10/22); Terraform 45% (CI 27%–65%, 10/22); Google Cloud 32% (CI 16%–53%, 7/22); Git 32% (CI 16%–53%, 7/22); PostgreSQL 27% (CI 13%–48%, 6/22); Observability 18% (CI 7%–39%, 4/22); MongoDB 18% (CI 7%–39%, 4/22); Azure 18% (CI 7%–39%, 4/22); MySQL 18% (CI 7%–39%, 4/22); Apache Kafka 18% (CI 7%–39%, 4/22)"
+  },
+  {
+   "company": "Bosch Group",
+   "jds": 22,
+   "location": "Global (has India postings)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 91% (CI 72%–97%, 20/22); Docker 73% (CI 52%–87%, 16/22); Azure 64% (CI 43%–80%, 14/22); Kubernetes 59% (CI 39%–77%, 13/22); Terraform 59% (CI 39%–77%, 13/22); Linux 55% (CI 35%–73%, 12/22); Git 50% (CI 31%–69%, 11/22); Python 45% (CI 27%–65%, 10/22); Observability 41% (CI 23%–61%, 9/22); AWS 36% (CI 20%–57%, 8/22); Bash 36% (CI 20%–57%, 8/22); Software Testing 14% (CI 5%–33%, 3/22); Java 14% (CI 5%–33%, 3/22); REST APIs 14% (CI 5%–33%, 3/22); TypeScript 14% (CI 5%–33%, 3/22)"
+  },
+  {
+   "company": "Simplify",
+   "jds": 22,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 73% (CI 52%–87%, 16/22); AWS 59% (CI 39%–77%, 13/22); Terraform 55% (CI 35%–73%, 12/22); Kubernetes 50% (CI 31%–69%, 11/22); Git 45% (CI 27%–65%, 10/22); Docker 45% (CI 27%–65%, 10/22); Azure 36% (CI 20%–57%, 8/22); Python 32% (CI 16%–53%, 7/22); Bash 27% (CI 13%–48%, 6/22); Redis 27% (CI 13%–48%, 6/22); Elasticsearch 23% (CI 10%–43%, 5/22); Observability 23% (CI 10%–43%, 5/22); MySQL 23% (CI 10%–43%, 5/22); Google Cloud 23% (CI 10%–43%, 5/22); SQL 18% (CI 7%–39%, 4/22)"
+  },
+  {
+   "company": "Unicsoft",
+   "jds": 22,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 68% (CI 47%–84%, 15/22); AWS 55% (CI 35%–73%, 12/22); Kubernetes 55% (CI 35%–73%, 12/22); Terraform 55% (CI 35%–73%, 12/22); Git 41% (CI 23%–61%, 9/22); Azure 41% (CI 23%–61%, 9/22); Python 41% (CI 23%–61%, 9/22); Docker 36% (CI 20%–57%, 8/22); Google Cloud 27% (CI 13%–48%, 6/22); Observability 23% (CI 10%–43%, 5/22); Linux 23% (CI 10%–43%, 5/22); Bash 18% (CI 7%–39%, 4/22); Apache Spark 14% (CI 5%–33%, 3/22); Java 14% (CI 5%–33%, 3/22); MongoDB 14% (CI 5%–33%, 3/22)"
+  },
+  {
+   "company": "Perfectial",
+   "jds": 21,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Terraform 67% (CI 45%–83%, 14/21); Kubernetes 62% (CI 41%–79%, 13/21); Docker 57% (CI 37%–76%, 12/21); CI/CD 57% (CI 37%–76%, 12/21); Linux 52% (CI 32%–72%, 11/21); AWS 52% (CI 32%–72%, 11/21); Python 48% (CI 28%–68%, 10/21); Azure 38% (CI 21%–59%, 8/21); Google Cloud 38% (CI 21%–59%, 8/21); Bash 33% (CI 17%–55%, 7/21); Redis 19% (CI 8%–40%, 4/21); Apache Spark 19% (CI 8%–40%, 4/21); Elasticsearch 14% (CI 5%–35%, 3/21); MongoDB 14% (CI 5%–35%, 3/21); MySQL 14% (CI 5%–35%, 3/21)"
+  },
+  {
+   "company": "Proxet",
+   "jds": 20,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 90% (CI 70%–97%, 18/20); Terraform 90% (CI 70%–97%, 18/20); AWS 65% (CI 43%–82%, 13/20); Kubernetes 60% (CI 39%–78%, 12/20); Linux 35% (CI 18%–57%, 7/20); Bash 35% (CI 18%–57%, 7/20); Python 30% (CI 15%–52%, 6/20); Apache Spark 25% (CI 11%–47%, 5/20); Redis 25% (CI 11%–47%, 5/20); Apache Airflow 25% (CI 11%–47%, 5/20); Data Pipelines 20% (CI 8%–42%, 4/20); SQL 20% (CI 8%–42%, 4/20); Google Cloud 20% (CI 8%–42%, 4/20); Azure 20% (CI 8%–42%, 4/20); PostgreSQL 15% (CI 5%–36%, 3/20)"
+  },
+  {
+   "company": "MoveUp",
+   "jds": 20,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 75% (CI 53%–89%, 15/20); Kubernetes 65% (CI 43%–82%, 13/20); Docker 55% (CI 34%–74%, 11/20); CI/CD 55% (CI 34%–74%, 11/20); Terraform 45% (CI 26%–66%, 9/20); Azure 40% (CI 22%–61%, 8/20); Python 40% (CI 22%–61%, 8/20); Observability 35% (CI 18%–57%, 7/20); Git 30% (CI 15%–52%, 6/20); Linux 25% (CI 11%–47%, 5/20); Node.js 25% (CI 11%–47%, 5/20); Google Cloud 20% (CI 8%–42%, 4/20); Elasticsearch 15% (CI 5%–36%, 3/20); Java 15% (CI 5%–36%, 3/20); Go 15% (CI 5%–36%, 3/20)"
+  },
+  {
+   "company": "Dev.Pro",
+   "jds": 20,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 100% (CI 84%–100%, 20/20); Linux 80% (CI 58%–92%, 16/20); Terraform 80% (CI 58%–92%, 16/20); AWS 75% (CI 53%–89%, 15/20); Docker 70% (CI 48%–85%, 14/20); Kubernetes 60% (CI 39%–78%, 12/20); Bash 40% (CI 22%–61%, 8/20); Google Cloud 40% (CI 22%–61%, 8/20); Git 35% (CI 18%–57%, 7/20); Python 35% (CI 18%–57%, 7/20); Observability 30% (CI 15%–52%, 6/20); Azure 25% (CI 11%–47%, 5/20); MongoDB 20% (CI 8%–42%, 4/20); PostgreSQL 10% (CI 3%–30%, 2/20); SQL 10% (CI 3%–30%, 2/20)"
+  },
+  {
+   "company": "Star",
+   "jds": 20,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 95% (CI 76%–99%, 19/20); Docker 95% (CI 76%–99%, 19/20); Terraform 95% (CI 76%–99%, 19/20); Observability 95% (CI 76%–99%, 19/20); Linux 90% (CI 70%–97%, 18/20); Python 90% (CI 70%–97%, 18/20); Bash 90% (CI 70%–97%, 18/20); AWS 85% (CI 64%–95%, 17/20); MySQL 85% (CI 64%–95%, 17/20); PostgreSQL 80% (CI 58%–92%, 16/20); Azure 65% (CI 43%–82%, 13/20); Kubernetes 60% (CI 39%–78%, 12/20); MongoDB 55% (CI 34%–74%, 11/20); Redis 55% (CI 34%–74%, 11/20); Google Cloud 55% (CI 34%–74%, 11/20)"
+  },
+  {
+   "company": "Svitla Systems",
+   "jds": 20,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 65% (CI 43%–82%, 13/20); AWS 55% (CI 34%–74%, 11/20); Linux 55% (CI 34%–74%, 11/20); Kubernetes 50% (CI 30%–70%, 10/20); Terraform 50% (CI 30%–70%, 10/20); Docker 45% (CI 26%–66%, 9/20); Python 40% (CI 22%–61%, 8/20); Azure 35% (CI 18%–57%, 7/20); Bash 20% (CI 8%–42%, 4/20); Git 20% (CI 8%–42%, 4/20); Java 10% (CI 3%–30%, 2/20); React 10% (CI 3%–30%, 2/20); Observability 10% (CI 3%–30%, 2/20); Google Cloud 10% (CI 3%–30%, 2/20); SQL 10% (CI 3%–30%, 2/20)"
+  },
+  {
+   "company": "Globallogic",
+   "jds": 20,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 75% (CI 53%–89%, 15/20); Kubernetes 70% (CI 48%–85%, 14/20); AWS 65% (CI 43%–82%, 13/20); Python 65% (CI 43%–82%, 13/20); Docker 60% (CI 39%–78%, 12/20); Bash 55% (CI 34%–74%, 11/20); Linux 45% (CI 26%–66%, 9/20); Git 35% (CI 18%–57%, 7/20); Terraform 30% (CI 15%–52%, 6/20); Software Testing 25% (CI 11%–47%, 5/20); Azure 25% (CI 11%–47%, 5/20); SQL 25% (CI 11%–47%, 5/20); Java 20% (CI 8%–42%, 4/20); Google Cloud 20% (CI 8%–42%, 4/20); Node.js 15% (CI 5%–36%, 3/20)"
+  },
+  {
+   "company": "ITernal Group",
+   "jds": 19,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Azure 11/19 JDs; CI/CD 10/19 JDs; Kubernetes 10/19 JDs; AWS 9/19 JDs; Python 8/19 JDs; Linux 7/19 JDs; Terraform 7/19 JDs; Docker 6/19 JDs; SQL 5/19 JDs; Java 5/19 JDs; Software Testing 4/19 JDs; Observability 4/19 JDs; Google Cloud 4/19 JDs; Bash 4/19 JDs; C# 3/19 JDs"
+  },
+  {
+   "company": "Digicode",
+   "jds": 19,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 16/19 JDs; AWS 13/19 JDs; Docker 13/19 JDs; Kubernetes 12/19 JDs; Linux 12/19 JDs; Azure 10/19 JDs; Python 6/19 JDs; Google Cloud 5/19 JDs; Observability 5/19 JDs; Terraform 4/19 JDs; Bash 4/19 JDs; Git 3/19 JDs; Java 3/19 JDs; Software Testing 2/19 JDs; MySQL 2/19 JDs"
+  },
+  {
+   "company": "Playtech",
+   "jds": 19,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 19/19 JDs; AWS 17/19 JDs; Observability 15/19 JDs; Linux 15/19 JDs; Terraform 15/19 JDs; Python 14/19 JDs; Kubernetes 13/19 JDs; Bash 12/19 JDs; Docker 10/19 JDs; Google Cloud 10/19 JDs; MongoDB 7/19 JDs; Redis 4/19 JDs; Apache Kafka 4/19 JDs; SQL 4/19 JDs; Git 3/19 JDs"
+  },
+  {
+   "company": "Artkai",
+   "jds": 19,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 14/19 JDs; Docker 13/19 JDs; Kubernetes 12/19 JDs; AWS 12/19 JDs; Azure 8/19 JDs; Python 8/19 JDs; Terraform 7/19 JDs; Git 6/19 JDs; Linux 6/19 JDs; Node.js 5/19 JDs; Google Cloud 3/19 JDs; Bash 3/19 JDs; Observability 2/19 JDs; React 2/19 JDs; Elasticsearch 1/19 JDs"
+  },
+  {
+   "company": "JetSoftPro",
+   "jds": 19,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 12/19 JDs; Kubernetes 11/19 JDs; Python 10/19 JDs; CI/CD 9/19 JDs; Linux 8/19 JDs; Docker 8/19 JDs; Azure 6/19 JDs; Bash 6/19 JDs; Terraform 5/19 JDs; JavaScript 4/19 JDs; Google Cloud 3/19 JDs; Git 3/19 JDs; Observability 3/19 JDs; C++ 3/19 JDs; Java 3/19 JDs"
+  },
+  {
+   "company": "MWDN",
+   "jds": 18,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Linux 16/18 JDs; AWS 15/18 JDs; Kubernetes 14/18 JDs; CI/CD 14/18 JDs; Terraform 13/18 JDs; Python 11/18 JDs; Bash 9/18 JDs; Docker 8/18 JDs; Git 7/18 JDs; Google Cloud 5/18 JDs; Go 4/18 JDs; Azure 4/18 JDs; Data Pipelines 3/18 JDs; MySQL 2/18 JDs; JavaScript 2/18 JDs"
+  },
+  {
+   "company": "Mobilunity",
+   "jds": 18,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 13/18 JDs; CI/CD 11/18 JDs; Bash 9/18 JDs; Kubernetes 9/18 JDs; Python 9/18 JDs; Docker 8/18 JDs; Azure 8/18 JDs; Google Cloud 7/18 JDs; Terraform 7/18 JDs; Git 7/18 JDs; Go 5/18 JDs; Java 4/18 JDs; Linux 4/18 JDs; Observability 4/18 JDs; SQL 4/18 JDs"
+  },
+  {
+   "company": "Daxx",
+   "jds": 18,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 15/18 JDs; Docker 14/18 JDs; AWS 12/18 JDs; Python 12/18 JDs; Terraform 12/18 JDs; CI/CD 11/18 JDs; Azure 9/18 JDs; Git 8/18 JDs; Linux 5/18 JDs; MongoDB 5/18 JDs; Machine Learning 5/18 JDs; Observability 5/18 JDs; PostgreSQL 4/18 JDs; Redis 4/18 JDs; Go 4/18 JDs"
+  },
+  {
+   "company": "Provectus",
+   "jds": 17,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 17/17 JDs; AWS 16/17 JDs; Linux 10/17 JDs; Control Systems 9/17 JDs; Python 8/17 JDs; Terraform 8/17 JDs; Kubernetes 8/17 JDs; Docker 7/17 JDs; Bash 6/17 JDs; Observability 4/17 JDs; MySQL 4/17 JDs; SQL 4/17 JDs; Azure 4/17 JDs; Machine Learning 3/17 JDs; PostgreSQL 3/17 JDs"
+  },
+  {
+   "company": "Amazon Web Services, Inc.",
+   "jds": 17,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 17/17 JDs; CI/CD 11/17 JDs; Java 10/17 JDs; Python 10/17 JDs; Kubernetes 7/17 JDs; Bash 5/17 JDs; C++ 5/17 JDs; Go 5/17 JDs; Large Language Models 5/17 JDs; Swift 5/17 JDs; Machine Learning 4/17 JDs; Docker 4/17 JDs; Apache Spark 3/17 JDs; Apache Kafka 3/17 JDs; Kubeflow 2/17 JDs"
+  },
+  {
+   "company": "Parimatch Tech",
+   "jds": 17,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Kubernetes 14/17 JDs; Linux 14/17 JDs; Observability 14/17 JDs; AWS 13/17 JDs; Terraform 13/17 JDs; Git 10/17 JDs; CI/CD 10/17 JDs; Apache Kafka 8/17 JDs; PostgreSQL 8/17 JDs; Bash 7/17 JDs; Python 7/17 JDs; Redis 6/17 JDs; Docker 5/17 JDs; MongoDB 4/17 JDs; Control Systems 4/17 JDs"
+  },
+  {
+   "company": "N-IX",
+   "jds": 17,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 15/17 JDs; Docker 12/17 JDs; Kubernetes 12/17 JDs; Git 9/17 JDs; Terraform 9/17 JDs; AWS 8/17 JDs; Linux 8/17 JDs; Python 8/17 JDs; Bash 6/17 JDs; Observability 4/17 JDs; Azure 4/17 JDs; Go 3/17 JDs; C++ 2/17 JDs; Apache Kafka 2/17 JDs; Google Cloud 2/17 JDs"
+  },
+  {
+   "company": "Epam",
+   "jds": 17,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 13/17 JDs; Azure 11/17 JDs; AWS 9/17 JDs; Kubernetes 9/17 JDs; Docker 8/17 JDs; Terraform 8/17 JDs; Linux 7/17 JDs; Python 6/17 JDs; Bash 5/17 JDs; Git 5/17 JDs; Java 4/17 JDs; Google Cloud 4/17 JDs; Software Testing 3/17 JDs; SQL 3/17 JDs; REST APIs 2/17 JDs"
+  },
+  {
+   "company": "Newxel",
+   "jds": 16,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Linux 15/16 JDs; Docker 14/16 JDs; AWS 13/16 JDs; CI/CD 12/16 JDs; Python 12/16 JDs; Terraform 10/16 JDs; Kubernetes 10/16 JDs; Bash 10/16 JDs; Observability 6/16 JDs; Java 6/16 JDs; Google Cloud 6/16 JDs; MySQL 6/16 JDs; Time Series Analysis 5/16 JDs; MongoDB 4/16 JDs; Azure 4/16 JDs"
+  },
+  {
+   "company": "Amazon.com Services LLC",
+   "jds": 16,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 12/16 JDs; C# 7/16 JDs; C++ 7/16 JDs; Java 7/16 JDs; Generative AI 5/16 JDs; Python 5/16 JDs; Linux 4/16 JDs; Rust 4/16 JDs; Machine Learning 3/16 JDs; Git 3/16 JDs; TypeScript 3/16 JDs; SQL 3/16 JDs; Go 2/16 JDs; CI/CD 2/16 JDs; Control Systems 2/16 JDs"
+  },
+  {
+   "company": "A-listware",
+   "jds": 16,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 15/16 JDs; CI/CD 12/16 JDs; Python 11/16 JDs; Kubernetes 10/16 JDs; Linux 9/16 JDs; Docker 9/16 JDs; Terraform 8/16 JDs; Azure 6/16 JDs; Go 4/16 JDs; Git 4/16 JDs; Observability 3/16 JDs; Google Cloud 3/16 JDs; Elasticsearch 2/16 JDs; Java 2/16 JDs; SQL 2/16 JDs"
+  },
+  {
+   "company": "Storypoint",
+   "jds": 16,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Kubernetes 14/16 JDs; CI/CD 13/16 JDs; Python 13/16 JDs; AWS 12/16 JDs; Terraform 12/16 JDs; Observability 10/16 JDs; Linux 9/16 JDs; Azure 9/16 JDs; Docker 8/16 JDs; Elasticsearch 6/16 JDs; Apache Kafka 6/16 JDs; MySQL 6/16 JDs; Node.js 4/16 JDs; Google Cloud 4/16 JDs; PostgreSQL 3/16 JDs"
+  },
+  {
+   "company": "DataJob",
+   "jds": 16,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 11/16 JDs; AWS 8/16 JDs; Python 8/16 JDs; Linux 7/16 JDs; Docker 6/16 JDs; Terraform 5/16 JDs; Kubernetes 5/16 JDs; Java 5/16 JDs; Observability 4/16 JDs; Azure 4/16 JDs; Software Testing 4/16 JDs; Go 3/16 JDs; Git 3/16 JDs; Bash 2/16 JDs; JavaScript 2/16 JDs"
+  },
+  {
+   "company": "NCube",
+   "jds": 16,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 13/16 JDs; Kubernetes 13/16 JDs; AWS 11/16 JDs; Docker 10/16 JDs; Terraform 10/16 JDs; Python 8/16 JDs; Git 7/16 JDs; Linux 6/16 JDs; Observability 5/16 JDs; Google Cloud 4/16 JDs; Bash 4/16 JDs; JavaScript 4/16 JDs; Azure 3/16 JDs; Apache Kafka 3/16 JDs; TypeScript 3/16 JDs"
+  },
+  {
+   "company": "Devtorium",
+   "jds": 15,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 15/15 JDs; Bash 13/15 JDs; SQL 12/15 JDs; Kubernetes 11/15 JDs; Docker 11/15 JDs; AWS 10/15 JDs; Python 10/15 JDs; Azure 10/15 JDs; Terraform 8/15 JDs; Control Systems 7/15 JDs; Git 7/15 JDs; Linux 4/15 JDs; MySQL 3/15 JDs; Go 2/15 JDs; Redis 2/15 JDs"
+  },
+  {
+   "company": "IdeaSoft",
+   "jds": 15,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Kubernetes 13/15 JDs; CI/CD 12/15 JDs; Docker 12/15 JDs; AWS 11/15 JDs; Git 10/15 JDs; Python 10/15 JDs; Linux 9/15 JDs; Bash 8/15 JDs; Terraform 8/15 JDs; Observability 7/15 JDs; MySQL 6/15 JDs; MongoDB 5/15 JDs; Google Cloud 5/15 JDs; Azure 3/15 JDs; Control Systems 3/15 JDs"
+  },
+  {
+   "company": "SoloWay Technologies",
+   "jds": 15,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 10/15 JDs; Kubernetes 9/15 JDs; Azure 8/15 JDs; CI/CD 7/15 JDs; Docker 7/15 JDs; Terraform 6/15 JDs; Bash 5/15 JDs; Git 5/15 JDs; Linux 5/15 JDs; Python 3/15 JDs; Google Cloud 3/15 JDs; Go 2/15 JDs; REST APIs 2/15 JDs; TypeScript 2/15 JDs; Apache Kafka 1/15 JDs"
+  },
+  {
+   "company": "Synergetica",
+   "jds": 15,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 9/15 JDs; Linux 9/15 JDs; CI/CD 7/15 JDs; AWS 7/15 JDs; Python 7/15 JDs; Terraform 5/15 JDs; Docker 5/15 JDs; Azure 5/15 JDs; Google Cloud 4/15 JDs; Git 4/15 JDs; Elasticsearch 4/15 JDs; SQL 4/15 JDs; Observability 4/15 JDs; Bash 4/15 JDs; Node.js 3/15 JDs"
+  },
+  {
+   "company": "A-HR",
+   "jds": 14,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 10/14 JDs; Kubernetes 10/14 JDs; AWS 9/14 JDs; Terraform 9/14 JDs; Python 8/14 JDs; Google Cloud 6/14 JDs; Docker 6/14 JDs; Azure 6/14 JDs; Observability 6/14 JDs; Linux 5/14 JDs; Git 5/14 JDs; PostgreSQL 5/14 JDs; Bash 5/14 JDs; Go 4/14 JDs; SQL 4/14 JDs"
+  },
+  {
+   "company": "Team Work Spirit",
+   "jds": 14,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 12/14 JDs; CI/CD 11/14 JDs; Kubernetes 10/14 JDs; Terraform 8/14 JDs; Python 7/14 JDs; Bash 7/14 JDs; MySQL 6/14 JDs; Linux 5/14 JDs; MongoDB 4/14 JDs; PostgreSQL 4/14 JDs; Docker 3/14 JDs; Azure 3/14 JDs; Java 2/14 JDs; Observability 2/14 JDs; Google Cloud 2/14 JDs"
+  },
+  {
+   "company": "CNA International IT",
+   "jds": 14,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 10/14 JDs; AWS 8/14 JDs; Docker 8/14 JDs; Linux 8/14 JDs; Observability 5/14 JDs; Kubernetes 5/14 JDs; Git 3/14 JDs; Java 3/14 JDs; Python 3/14 JDs; PostgreSQL 3/14 JDs; Azure 3/14 JDs; Redis 3/14 JDs; C# 3/14 JDs; Flask 2/14 JDs; MySQL 2/14 JDs"
+  },
+  {
+   "company": "TechHunt",
+   "jds": 14,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 9/14 JDs; Kubernetes 8/14 JDs; AWS 7/14 JDs; Python 7/14 JDs; Observability 6/14 JDs; Docker 6/14 JDs; Azure 5/14 JDs; Git 5/14 JDs; Bash 5/14 JDs; Terraform 5/14 JDs; Linux 4/14 JDs; PostgreSQL 3/14 JDs; Software Testing 2/14 JDs; React 2/14 JDs; MySQL 2/14 JDs"
+  },
+  {
+   "company": "Alpacked",
+   "jds": 14,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Kubernetes 13/14 JDs; AWS 11/14 JDs; Docker 9/14 JDs; Python 8/14 JDs; Terraform 7/14 JDs; CI/CD 7/14 JDs; Azure 6/14 JDs; Go 6/14 JDs; Git 4/14 JDs; Google Cloud 4/14 JDs; Bash 3/14 JDs; Observability 3/14 JDs; Apache Kafka 1/14 JDs; C# 1/14 JDs; Java 1/14 JDs"
+  },
+  {
+   "company": "Customertimes",
+   "jds": 14,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 12/14 JDs; Kubernetes 11/14 JDs; AWS 9/14 JDs; Docker 8/14 JDs; Terraform 8/14 JDs; Git 5/14 JDs; Observability 5/14 JDs; Azure 4/14 JDs; Linux 4/14 JDs; PostgreSQL 4/14 JDs; Python 4/14 JDs; Software Testing 3/14 JDs; Go 3/14 JDs; Java 3/14 JDs; Control Systems 2/14 JDs"
+  },
+  {
+   "company": "Zoolatech",
+   "jds": 14,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 10/14 JDs; AWS 9/14 JDs; Terraform 9/14 JDs; Apache Kafka 8/14 JDs; Kubernetes 8/14 JDs; Git 7/14 JDs; Azure 7/14 JDs; Docker 5/14 JDs; Observability 5/14 JDs; Python 4/14 JDs; Google Cloud 3/14 JDs; REST APIs 3/14 JDs; Linux 3/14 JDs; Apache Airflow 3/14 JDs; Elasticsearch 2/14 JDs"
+  },
+  {
+   "company": "Integrio Systems",
+   "jds": 14,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 10/14 JDs; Python 10/14 JDs; CI/CD 9/14 JDs; Docker 8/14 JDs; Terraform 7/14 JDs; Bash 6/14 JDs; Kubernetes 6/14 JDs; Go 5/14 JDs; Azure 5/14 JDs; Linux 5/14 JDs; Rust 4/14 JDs; React 2/14 JDs; Git 2/14 JDs; Google Cloud 2/14 JDs; SQL 2/14 JDs"
+  },
+  {
+   "company": "Capital Recruiters",
+   "jds": 14,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 13/14 JDs; Linux 13/14 JDs; CI/CD 12/14 JDs; Bash 10/14 JDs; Docker 10/14 JDs; Python 9/14 JDs; Kubernetes 7/14 JDs; Terraform 7/14 JDs; MySQL 4/14 JDs; Google Cloud 4/14 JDs; Control Systems 2/14 JDs; Redis 2/14 JDs; Git 2/14 JDs; Go 2/14 JDs; Azure 2/14 JDs"
+  },
+  {
+   "company": "Smart Solutions",
+   "jds": 13,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 10/13 JDs; AWS 8/13 JDs; Kubernetes 7/13 JDs; Linux 7/13 JDs; PostgreSQL 7/13 JDs; Terraform 6/13 JDs; Docker 6/13 JDs; Azure 6/13 JDs; Git 5/13 JDs; Observability 3/13 JDs; Google Cloud 3/13 JDs; Python 3/13 JDs; Bash 3/13 JDs; React 2/13 JDs; Redis 2/13 JDs"
+  },
+  {
+   "company": "Softserve",
+   "jds": 13,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Terraform 10/13 JDs; CI/CD 9/13 JDs; Kubernetes 9/13 JDs; AWS 8/13 JDs; Python 7/13 JDs; Azure 7/13 JDs; Docker 5/13 JDs; Google Cloud 5/13 JDs; Go 4/13 JDs; MongoDB 3/13 JDs; Machine Learning 3/13 JDs; SQL 3/13 JDs; Bash 3/13 JDs; Git 2/13 JDs; PostgreSQL 2/13 JDs"
+  },
+  {
+   "company": "KaaIoT",
+   "jds": 13,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Python 11/13 JDs; Kubernetes 10/13 JDs; Linux 9/13 JDs; Docker 9/13 JDs; Terraform 8/13 JDs; CI/CD 7/13 JDs; Java 6/13 JDs; Bash 6/13 JDs; AWS 4/13 JDs; Go 4/13 JDs; Observability 3/13 JDs; TypeScript 3/13 JDs; PostgreSQL 3/13 JDs; Azure 3/13 JDs; Apache Spark 2/13 JDs"
+  },
+  {
+   "company": "Particles Global",
+   "jds": 13,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 11/13 JDs; CI/CD 9/13 JDs; Docker 8/13 JDs; Azure 7/13 JDs; Google Cloud 7/13 JDs; Linux 7/13 JDs; Observability 7/13 JDs; Git 6/13 JDs; Redis 4/13 JDs; Python 4/13 JDs; AWS 4/13 JDs; Terraform 4/13 JDs; MySQL 3/13 JDs; Bash 3/13 JDs; Software Testing 2/13 JDs"
+  },
+  {
+   "company": "Art2Hire",
+   "jds": 13,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 13/13 JDs; Docker 8/13 JDs; Linux 8/13 JDs; Kubernetes 7/13 JDs; Python 7/13 JDs; AWS 7/13 JDs; Terraform 6/13 JDs; Bash 5/13 JDs; Observability 4/13 JDs; Google Cloud 4/13 JDs; Azure 4/13 JDs; PostgreSQL 4/13 JDs; Elasticsearch 3/13 JDs; React 3/13 JDs; MongoDB 3/13 JDs"
+  },
+  {
+   "company": "Sonerim",
+   "jds": 13,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Python 11/13 JDs; AWS 10/13 JDs; CI/CD 9/13 JDs; Bash 8/13 JDs; Kubernetes 8/13 JDs; Docker 7/13 JDs; Linux 5/13 JDs; Java 4/13 JDs; Azure 4/13 JDs; Terraform 4/13 JDs; Apache Kafka 4/13 JDs; Git 3/13 JDs; MongoDB 3/13 JDs; Observability 3/13 JDs; MySQL 3/13 JDs"
+  },
+  {
+   "company": "Boosty Labs",
+   "jds": 12,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 10/12 JDs; CI/CD 8/12 JDs; Docker 8/12 JDs; Kubernetes 7/12 JDs; Linux 7/12 JDs; Python 6/12 JDs; Terraform 6/12 JDs; Bash 5/12 JDs; Google Cloud 5/12 JDs; TypeScript 4/12 JDs; Git 4/12 JDs; Observability 3/12 JDs; Go 3/12 JDs; Azure 3/12 JDs; Rust 3/12 JDs"
+  },
+  {
+   "company": "Sunvery",
+   "jds": 12,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Python 11/12 JDs; Kubernetes 9/12 JDs; Linux 9/12 JDs; Docker 9/12 JDs; Bash 8/12 JDs; AWS 7/12 JDs; CI/CD 7/12 JDs; Go 3/12 JDs; Software Testing 3/12 JDs; PostgreSQL 3/12 JDs; Google Cloud 3/12 JDs; Terraform 3/12 JDs; Azure 3/12 JDs; C# 2/12 JDs; Elasticsearch 2/12 JDs"
+  },
+  {
+   "company": "Amazon Data Services, Inc.",
+   "jds": 12,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 12/12 JDs; Java 6/12 JDs; Python 6/12 JDs; C++ 4/12 JDs; Linux 4/12 JDs; C# 4/12 JDs; Go 3/12 JDs; Bash 3/12 JDs; Rust 3/12 JDs; Data Structures and Algorithms 1/12 JDs; CI/CD 1/12 JDs; Software Testing 1/12 JDs; SQL 1/12 JDs; AI Agents 1/12 JDs"
+  },
+  {
+   "company": "JOIDY",
+   "jds": 12,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 9/12 JDs; Kubernetes 9/12 JDs; Terraform 9/12 JDs; Docker 6/12 JDs; Google Cloud 6/12 JDs; Git 6/12 JDs; Azure 5/12 JDs; AWS 5/12 JDs; Linux 4/12 JDs; Redis 4/12 JDs; MySQL 3/12 JDs; MongoDB 3/12 JDs; Elasticsearch 2/12 JDs; PostgreSQL 2/12 JDs; Python 2/12 JDs"
+  },
+  {
+   "company": "Onseo",
+   "jds": 12,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 11/12 JDs; AWS 10/12 JDs; Python 9/12 JDs; Google Cloud 8/12 JDs; Kubernetes 7/12 JDs; Docker 6/12 JDs; Linux 6/12 JDs; Git 6/12 JDs; Bash 5/12 JDs; Terraform 5/12 JDs; Azure 3/12 JDs; Statistics 2/12 JDs; Computer Vision 1/12 JDs; Apache Kafka 1/12 JDs; Elasticsearch 1/12 JDs"
+  },
+  {
+   "company": "United Software",
+   "jds": 12,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 9/12 JDs; Python 8/12 JDs; Terraform 7/12 JDs; AWS 7/12 JDs; Docker 6/12 JDs; Kubernetes 5/12 JDs; Git 5/12 JDs; Bash 5/12 JDs; Linux 5/12 JDs; Google Cloud 4/12 JDs; Azure 4/12 JDs; JavaScript 2/12 JDs; C 1/12 JDs; C++ 1/12 JDs; Java 1/12 JDs"
+  },
+  {
+   "company": "Trinetix",
+   "jds": 12,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Azure 11/12 JDs; CI/CD 9/12 JDs; AWS 8/12 JDs; SQL 5/12 JDs; Python 4/12 JDs; Terraform 4/12 JDs; Bash 4/12 JDs; Kubernetes 3/12 JDs; Probability 2/12 JDs; C# 2/12 JDs; Docker 2/12 JDs; Linux 1/12 JDs; Google Cloud 1/12 JDs; Go 1/12 JDs; MongoDB 1/12 JDs"
+  },
+  {
+   "company": "TechMagic",
+   "jds": 12,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 10/12 JDs; AWS 9/12 JDs; Linux 8/12 JDs; Bash 7/12 JDs; Python 6/12 JDs; TypeScript 5/12 JDs; Kubernetes 5/12 JDs; Google Cloud 4/12 JDs; Terraform 4/12 JDs; JavaScript 4/12 JDs; Docker 4/12 JDs; PostgreSQL 3/12 JDs; Git 3/12 JDs; Node.js 3/12 JDs; Redis 3/12 JDs"
+  },
+  {
+   "company": "AgileEngine",
+   "jds": 12,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 9/12 JDs; Kubernetes 9/12 JDs; Docker 7/12 JDs; CI/CD 7/12 JDs; Terraform 6/12 JDs; Observability 5/12 JDs; Git 4/12 JDs; Linux 4/12 JDs; Python 3/12 JDs; Google Cloud 3/12 JDs; Azure 2/12 JDs; JavaScript 1/12 JDs; Data Pipelines 1/12 JDs; Data Structures and Algorithms 1/12 JDs; Data Visualization 1/12 JDs"
+  },
+  {
+   "company": "Recruit-Alliance",
+   "jds": 12,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 10/12 JDs; Kubernetes 8/12 JDs; Bash 7/12 JDs; AWS 7/12 JDs; Python 7/12 JDs; Docker 6/12 JDs; Git 6/12 JDs; Azure 5/12 JDs; Linux 5/12 JDs; Terraform 4/12 JDs; Java 4/12 JDs; C# 3/12 JDs; Observability 3/12 JDs; Control Systems 3/12 JDs; Google Cloud 3/12 JDs"
+  },
+  {
+   "company": "FreySoft",
+   "jds": 12,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 11/12 JDs; CI/CD 10/12 JDs; Terraform 10/12 JDs; Python 9/12 JDs; Azure 7/12 JDs; Kubernetes 7/12 JDs; Linux 5/12 JDs; Java 4/12 JDs; Bash 4/12 JDs; JavaScript 4/12 JDs; Go 3/12 JDs; SQL 3/12 JDs; MongoDB 3/12 JDs; Git 3/12 JDs; Apache Kafka 2/12 JDs"
+  },
+  {
+   "company": "Symphony Solutions",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 7/11 JDs; Linux 5/11 JDs; Terraform 5/11 JDs; AWS 4/11 JDs; Docker 4/11 JDs; Python 4/11 JDs; Azure 4/11 JDs; Bash 4/11 JDs; Go 3/11 JDs; MySQL 2/11 JDs; Software Testing 2/11 JDs; SQL 2/11 JDs; MongoDB 2/11 JDs; Redis 2/11 JDs; C# 2/11 JDs"
+  },
+  {
+   "company": "Yael Acceptic",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Kubernetes 10/11 JDs; AWS 9/11 JDs; CI/CD 9/11 JDs; Docker 8/11 JDs; Google Cloud 7/11 JDs; Linux 7/11 JDs; Bash 5/11 JDs; Azure 5/11 JDs; Terraform 5/11 JDs; Python 4/11 JDs; MongoDB 3/11 JDs; Redis 3/11 JDs; Speech Recognition 3/11 JDs; MySQL 3/11 JDs; Git 3/11 JDs"
+  },
+  {
+   "company": "TimelyCode",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 11/11 JDs; CI/CD 9/11 JDs; Docker 7/11 JDs; Linux 6/11 JDs; Python 6/11 JDs; Terraform 6/11 JDs; Kubernetes 5/11 JDs; Bash 3/11 JDs; Observability 3/11 JDs; Git 2/11 JDs; Azure 2/11 JDs; SQL 1/11 JDs; Google Cloud 1/11 JDs; Apache Kafka 1/11 JDs; Elasticsearch 1/11 JDs"
+  },
+  {
+   "company": "WorkNest Technologies",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 10/11 JDs; CI/CD 8/11 JDs; Kubernetes 7/11 JDs; Google Cloud 5/11 JDs; SQL 5/11 JDs; Docker 4/11 JDs; Terraform 4/11 JDs; Bash 3/11 JDs; Python 3/11 JDs; Linux 3/11 JDs; Observability 3/11 JDs; PostgreSQL 3/11 JDs; Git 2/11 JDs; Go 2/11 JDs; Azure 2/11 JDs"
+  },
+  {
+   "company": "Levi9",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 10/11 JDs; CI/CD 9/11 JDs; Docker 9/11 JDs; Java 7/11 JDs; Kubernetes 6/11 JDs; Python 6/11 JDs; Linux 5/11 JDs; Azure 5/11 JDs; Google Cloud 4/11 JDs; Terraform 4/11 JDs; Bash 4/11 JDs; Git 2/11 JDs; Software Testing 2/11 JDs; Django 1/11 JDs; Elasticsearch 1/11 JDs"
+  },
+  {
+   "company": "GeeksForLess Inc.",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 7/11 JDs; CI/CD 6/11 JDs; Docker 6/11 JDs; Kubernetes 5/11 JDs; Python 4/11 JDs; Linux 4/11 JDs; Azure 3/11 JDs; SQL 3/11 JDs; Git 2/11 JDs; Java 2/11 JDs; JavaScript 1/11 JDs; MongoDB 1/11 JDs; Machine Learning 1/11 JDs; Google Cloud 1/11 JDs; Go 1/11 JDs"
+  },
+  {
+   "company": "Oxagile",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 10/11 JDs; Bash 9/11 JDs; CI/CD 9/11 JDs; Docker 7/11 JDs; Kubernetes 7/11 JDs; Linux 7/11 JDs; Python 7/11 JDs; Git 6/11 JDs; Terraform 5/11 JDs; Observability 5/11 JDs; Google Cloud 5/11 JDs; Apache Kafka 5/11 JDs; Software Testing 3/11 JDs; Apache Spark 2/11 JDs; Machine Learning 2/11 JDs"
+  },
+  {
+   "company": "Miratech",
+   "jds": 11,
+   "location": "Global (has India postings)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 9/11 JDs; Python 7/11 JDs; Kubernetes 6/11 JDs; CI/CD 6/11 JDs; Linux 6/11 JDs; Terraform 6/11 JDs; REST APIs 4/11 JDs; Google Cloud 4/11 JDs; Docker 3/11 JDs; Git 3/11 JDs; Go 3/11 JDs; Azure 2/11 JDs; Bash 2/11 JDs; Java 1/11 JDs; MySQL 1/11 JDs"
+  },
+  {
+   "company": "Qubit Labs",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 9/11 JDs; Linux 8/11 JDs; Docker 7/11 JDs; AWS 7/11 JDs; Python 7/11 JDs; CI/CD 7/11 JDs; Observability 6/11 JDs; Bash 5/11 JDs; Terraform 4/11 JDs; Git 4/11 JDs; Google Cloud 3/11 JDs; Elasticsearch 3/11 JDs; Control Systems 2/11 JDs; Java 2/11 JDs; Go 2/11 JDs"
+  },
+  {
+   "company": "TEAM International",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Linux 10/11 JDs; AWS 9/11 JDs; CI/CD 9/11 JDs; Git 8/11 JDs; Python 7/11 JDs; Bash 7/11 JDs; Kubernetes 5/11 JDs; Control Systems 5/11 JDs; Terraform 5/11 JDs; MySQL 4/11 JDs; Azure 4/11 JDs; Docker 3/11 JDs; MongoDB 2/11 JDs; Redis 2/11 JDs; SQL 2/11 JDs"
+  },
+  {
+   "company": "Amazon Development Center U.S., Inc.",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 10/11 JDs; AI Agents 5/11 JDs; C++ 5/11 JDs; C# 5/11 JDs; Java 5/11 JDs; Linux 4/11 JDs; Generative AI 3/11 JDs; Machine Learning 2/11 JDs; Observability 2/11 JDs; Python 2/11 JDs; Rust 2/11 JDs; Large Language Models 1/11 JDs; Go 1/11 JDs; Terraform 1/11 JDs; CI/CD 1/11 JDs"
+  },
+  {
+   "company": "CHI Software",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 11/11 JDs; AWS 9/11 JDs; Linux 8/11 JDs; Azure 7/11 JDs; Kubernetes 7/11 JDs; Bash 7/11 JDs; Docker 6/11 JDs; Google Cloud 6/11 JDs; Python 6/11 JDs; Git 6/11 JDs; C# 4/11 JDs; Java 4/11 JDs; SQL 4/11 JDs; Terraform 3/11 JDs; JavaScript 2/11 JDs"
+  },
+  {
+   "company": "PLVision",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Python 8/11 JDs; Linux 8/11 JDs; CI/CD 7/11 JDs; Bash 7/11 JDs; Docker 7/11 JDs; C++ 4/11 JDs; Git 4/11 JDs; C 4/11 JDs; Software Testing 4/11 JDs; Terraform 1/11 JDs; AWS 1/11 JDs"
+  },
+  {
+   "company": "A-LISTWARE",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 9/11 JDs; CI/CD 9/11 JDs; Kubernetes 9/11 JDs; Docker 6/11 JDs; Terraform 6/11 JDs; Linux 5/11 JDs; Python 5/11 JDs; Bash 3/11 JDs; Azure 3/11 JDs; Apache Kafka 3/11 JDs; MySQL 2/11 JDs; Redis 2/11 JDs; Git 2/11 JDs; Elasticsearch 1/11 JDs; Google Cloud 1/11 JDs"
+  },
+  {
+   "company": "UPPeople",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 11/11 JDs; Kubernetes 8/11 JDs; CI/CD 7/11 JDs; Bash 6/11 JDs; Linux 6/11 JDs; Terraform 5/11 JDs; Docker 4/11 JDs; PostgreSQL 4/11 JDs; Observability 4/11 JDs; Git 3/11 JDs; Python 3/11 JDs; Redis 3/11 JDs; Azure 3/11 JDs; C++ 2/11 JDs; Java 2/11 JDs"
+  },
+  {
+   "company": "Intetics",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 8/11 JDs; Docker 7/11 JDs; Linux 7/11 JDs; AWS 6/11 JDs; CI/CD 6/11 JDs; Go 5/11 JDs; Terraform 5/11 JDs; Google Cloud 4/11 JDs; Elasticsearch 4/11 JDs; PostgreSQL 4/11 JDs; Python 3/11 JDs; MySQL 3/11 JDs; Bash 3/11 JDs; Azure 2/11 JDs; Git 2/11 JDs"
+  },
+  {
+   "company": "Raiffeisen Bank",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 11/11 JDs; AWS 9/11 JDs; Kubernetes 9/11 JDs; Linux 8/11 JDs; Terraform 7/11 JDs; Git 7/11 JDs; Control Systems 6/11 JDs; Java 6/11 JDs; Observability 6/11 JDs; PostgreSQL 5/11 JDs; Apache Kafka 5/11 JDs; SQL 4/11 JDs; Docker 3/11 JDs; Python 3/11 JDs; Redis 3/11 JDs"
+  },
+  {
+   "company": "Ralabs",
+   "jds": 11,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 11/11 JDs; Linux 10/11 JDs; CI/CD 9/11 JDs; Docker 8/11 JDs; Kubernetes 7/11 JDs; Bash 5/11 JDs; Terraform 4/11 JDs; Azure 4/11 JDs; Python 1/11 JDs; SQL 1/11 JDs; Apache Kafka 1/11 JDs; Google Cloud 1/11 JDs"
+  },
+  {
+   "company": "YozmaTech",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 10/10 JDs; CI/CD 10/10 JDs; Kubernetes 9/10 JDs; Linux 8/10 JDs; Python 8/10 JDs; Terraform 7/10 JDs; Docker 6/10 JDs; Bash 6/10 JDs; Google Cloud 6/10 JDs; Observability 5/10 JDs; Git 4/10 JDs; SQL 3/10 JDs; MongoDB 3/10 JDs; Node.js 2/10 JDs; JavaScript 2/10 JDs"
+  },
+  {
+   "company": "Techstack",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Python 10/10 JDs; CI/CD 8/10 JDs; Linux 8/10 JDs; AWS 7/10 JDs; Java 7/10 JDs; Terraform 7/10 JDs; Docker 7/10 JDs; Kubernetes 4/10 JDs; Node.js 4/10 JDs; JavaScript 4/10 JDs; Bash 4/10 JDs; PostgreSQL 4/10 JDs; Software Testing 3/10 JDs; Go 3/10 JDs; Google Cloud 2/10 JDs"
+  },
+  {
+   "company": "TietoEVRY",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 7/10 JDs; Docker 7/10 JDs; Kubernetes 7/10 JDs; Linux 7/10 JDs; Python 6/10 JDs; SQL 5/10 JDs; Bash 5/10 JDs; Go 3/10 JDs; PostgreSQL 3/10 JDs; Git 3/10 JDs; AWS 3/10 JDs; Azure 3/10 JDs; Google Cloud 2/10 JDs; Java 2/10 JDs; Terraform 2/10 JDs"
+  },
+  {
+   "company": "Toughbyte",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 7/10 JDs; Terraform 6/10 JDs; Go 4/10 JDs; AWS 4/10 JDs; Google Cloud 4/10 JDs; Azure 4/10 JDs; Bash 3/10 JDs; Docker 3/10 JDs; Observability 3/10 JDs; CI/CD 3/10 JDs; Linux 2/10 JDs; Python 2/10 JDs; C 1/10 JDs; Elasticsearch 1/10 JDs; PostgreSQL 1/10 JDs"
+  },
+  {
+   "company": "Triangu",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 10/10 JDs; AWS 6/10 JDs; Terraform 5/10 JDs; Python 5/10 JDs; Git 4/10 JDs; Docker 4/10 JDs; Bash 3/10 JDs; Kubernetes 3/10 JDs; Linux 3/10 JDs; SQL 3/10 JDs; React 2/10 JDs; Observability 2/10 JDs; Google Cloud 2/10 JDs; Node.js 2/10 JDs; Azure 2/10 JDs"
+  },
+  {
+   "company": "UNi-OPS",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 8/10 JDs; Kubernetes 6/10 JDs; Python 6/10 JDs; Linux 6/10 JDs; Terraform 6/10 JDs; CI/CD 5/10 JDs; Docker 3/10 JDs; Bash 3/10 JDs; Observability 3/10 JDs; Go 2/10 JDs; Java 2/10 JDs; MongoDB 2/10 JDs; JavaScript 2/10 JDs; Google Cloud 2/10 JDs; Git 2/10 JDs"
+  },
+  {
+   "company": "Newfire Global Partners",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Kubernetes 10/10 JDs; AWS 9/10 JDs; Docker 9/10 JDs; CI/CD 9/10 JDs; Python 9/10 JDs; Linux 8/10 JDs; Terraform 8/10 JDs; Observability 5/10 JDs; Git 4/10 JDs; PostgreSQL 4/10 JDs; Bash 3/10 JDs; Azure 3/10 JDs; Machine Learning 2/10 JDs; Data Structures and Algorithms 1/10 JDs; Go 1/10 JDs"
+  },
+  {
+   "company": "Unit City",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Kubernetes 10/10 JDs; AWS 8/10 JDs; CI/CD 8/10 JDs; Docker 6/10 JDs; Python 6/10 JDs; Linux 6/10 JDs; Bash 4/10 JDs; Observability 4/10 JDs; React 4/10 JDs; Terraform 4/10 JDs; TypeScript 3/10 JDs; PostgreSQL 3/10 JDs; Elasticsearch 2/10 JDs; Java 2/10 JDs; Data Visualization 2/10 JDs"
+  },
+  {
+   "company": "Forte Group",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Docker 8/10 JDs; CI/CD 7/10 JDs; Kubernetes 6/10 JDs; Linux 6/10 JDs; Software Testing 6/10 JDs; Azure 5/10 JDs; Elasticsearch 5/10 JDs; SQL 4/10 JDs; Observability 4/10 JDs; Terraform 4/10 JDs; PostgreSQL 3/10 JDs; Python 3/10 JDs; C# 3/10 JDs; Bash 3/10 JDs; AWS 3/10 JDs"
+  },
+  {
+   "company": "AltexSoft",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 8/10 JDs; Kubernetes 8/10 JDs; Terraform 8/10 JDs; CI/CD 7/10 JDs; Observability 6/10 JDs; Docker 6/10 JDs; Azure 5/10 JDs; MySQL 5/10 JDs; Git 4/10 JDs; Linux 3/10 JDs; Bash 3/10 JDs; SQL 3/10 JDs; MongoDB 2/10 JDs; PostgreSQL 2/10 JDs; Python 2/10 JDs"
+  },
+  {
+   "company": "Brillio",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Azure 7/10 JDs; AWS 6/10 JDs; Data Pipelines 5/10 JDs; Terraform 5/10 JDs; Kubernetes 3/10 JDs; CI/CD 3/10 JDs; Python 3/10 JDs; Docker 2/10 JDs; Linux 2/10 JDs; Observability 2/10 JDs; Git 2/10 JDs; Control Systems 1/10 JDs; Generative AI 1/10 JDs; Apache Kafka 1/10 JDs; Apache Spark 1/10 JDs"
+  },
+  {
+   "company": "Brightgrove",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 8/10 JDs; Kubernetes 7/10 JDs; Docker 6/10 JDs; CI/CD 5/10 JDs; Google Cloud 5/10 JDs; Python 5/10 JDs; Terraform 5/10 JDs; Observability 4/10 JDs; Linux 4/10 JDs; Git 3/10 JDs; Azure 3/10 JDs; Bash 3/10 JDs; Java 3/10 JDs; REST APIs 2/10 JDs; Software Testing 2/10 JDs"
+  },
+  {
+   "company": "AllSTARSIT",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 10/10 JDs; CI/CD 9/10 JDs; Python 9/10 JDs; Linux 7/10 JDs; Kubernetes 6/10 JDs; Terraform 6/10 JDs; Docker 6/10 JDs; Bash 5/10 JDs; Google Cloud 5/10 JDs; Azure 4/10 JDs; Observability 3/10 JDs; Git 3/10 JDs; Data Preparation 2/10 JDs; Apache Kafka 2/10 JDs; Elasticsearch 2/10 JDs"
+  },
+  {
+   "company": "REW Technology",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Bash 7/10 JDs; CI/CD 6/10 JDs; Docker 6/10 JDs; Git 5/10 JDs; Linux 5/10 JDs; Kubernetes 4/10 JDs; Terraform 4/10 JDs; AWS 3/10 JDs; MongoDB 3/10 JDs; PostgreSQL 3/10 JDs; Apache Kafka 3/10 JDs; REST APIs 2/10 JDs; Python 2/10 JDs; Observability 1/10 JDs; Software Testing 1/10 JDs"
+  },
+  {
+   "company": "Valtech",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 10/10 JDs; AWS 9/10 JDs; Terraform 9/10 JDs; Java 8/10 JDs; Azure 6/10 JDs; Git 5/10 JDs; Linux 5/10 JDs; Kubernetes 5/10 JDs; Google Cloud 4/10 JDs; Control Systems 4/10 JDs; Bash 4/10 JDs; C# 4/10 JDs; REST APIs 4/10 JDs; Node.js 3/10 JDs; Apache Kafka 3/10 JDs"
+  },
+  {
+   "company": "Sigma Software Group",
+   "jds": 10,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 9/10 JDs; Kubernetes 6/10 JDs; Bash 5/10 JDs; AWS 5/10 JDs; Docker 5/10 JDs; Linux 5/10 JDs; Terraform 5/10 JDs; Python 4/10 JDs; SQL 3/10 JDs; Git 3/10 JDs; Azure 3/10 JDs; MySQL 2/10 JDs; Java 2/10 JDs; C# 2/10 JDs; Software Testing 2/10 JDs"
+  },
+  {
+   "company": "Talentbyte",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 7/9 JDs; Kubernetes 7/9 JDs; CI/CD 4/9 JDs; PostgreSQL 3/9 JDs; Go 2/9 JDs; Python 2/9 JDs; Machine Learning 2/9 JDs; Git 2/9 JDs; MySQL 2/9 JDs; Terraform 2/9 JDs; Redis 2/9 JDs; Java 1/9 JDs; Elasticsearch 1/9 JDs; C++ 1/9 JDs; Azure 1/9 JDs"
+  },
+  {
+   "company": "Edvantis Software",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Python 7/9 JDs; CI/CD 6/9 JDs; Terraform 6/9 JDs; Docker 5/9 JDs; Linux 5/9 JDs; Kubernetes 4/9 JDs; Azure 3/9 JDs; AWS 3/9 JDs; Machine Learning 3/9 JDs; Java 3/9 JDs; Git 2/9 JDs; Bash 2/9 JDs; HTML 2/9 JDs; Control Systems 1/9 JDs; Elasticsearch 1/9 JDs"
+  },
+  {
+   "company": "Pure Storage",
+   "jds": 9,
+   "location": "Global (has India postings)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 8/9 JDs; Azure 5/9 JDs; Terraform 5/9 JDs; CI/CD 4/9 JDs; Google Cloud 4/9 JDs; AWS 4/9 JDs; Observability 3/9 JDs; Go 3/9 JDs; Linux 2/9 JDs; Python 2/9 JDs; Docker 2/9 JDs; Software Testing 2/9 JDs; Java 2/9 JDs; Knowledge Graphs 1/9 JDs; C# 1/9 JDs"
+  },
+  {
+   "company": "Civenty",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 7/9 JDs; AWS 6/9 JDs; Docker 6/9 JDs; Kubernetes 5/9 JDs; Python 5/9 JDs; Bash 4/9 JDs; Linux 4/9 JDs; Git 4/9 JDs; Terraform 4/9 JDs; Observability 3/9 JDs; MySQL 3/9 JDs; Azure 2/9 JDs; Go 1/9 JDs; JavaScript 1/9 JDs; Google Cloud 1/9 JDs"
+  },
+  {
+   "company": "DNA325",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 8/9 JDs; AWS 6/9 JDs; Python 6/9 JDs; Linux 6/9 JDs; Terraform 5/9 JDs; Elasticsearch 4/9 JDs; Docker 3/9 JDs; Azure 3/9 JDs; MySQL 3/9 JDs; Git 3/9 JDs; CI/CD 3/9 JDs; Node.js 2/9 JDs; Go 2/9 JDs; Java 2/9 JDs; Google Cloud 2/9 JDs"
+  },
+  {
+   "company": "SkyLink",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 5/9 JDs; Kubernetes 5/9 JDs; CI/CD 4/9 JDs; Docker 3/9 JDs; Java 3/9 JDs; Terraform 3/9 JDs; JavaScript 2/9 JDs; Git 2/9 JDs; Apache Airflow 1/9 JDs; Elasticsearch 1/9 JDs; Kubeflow 1/9 JDs; Apache Spark 1/9 JDs; TypeScript 1/9 JDs; SQL 1/9 JDs; Software Testing 1/9 JDs"
+  },
+  {
+   "company": "Sombra",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 8/9 JDs; CI/CD 7/9 JDs; Kubernetes 7/9 JDs; Azure 5/9 JDs; Docker 5/9 JDs; Node.js 5/9 JDs; Terraform 5/9 JDs; Java 4/9 JDs; Linux 4/9 JDs; Python 4/9 JDs; Google Cloud 3/9 JDs; JavaScript 3/9 JDs; Git 2/9 JDs; Bash 2/9 JDs; Control Systems 1/9 JDs"
+  },
+  {
+   "company": "PSR Company",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 6/9 JDs; AWS 4/9 JDs; Azure 4/9 JDs; Docker 4/9 JDs; MySQL 4/9 JDs; PostgreSQL 4/9 JDs; Linux 4/9 JDs; SQL 3/9 JDs; Git 2/9 JDs; Terraform 2/9 JDs; Observability 2/9 JDs; Python 1/9 JDs; Redis 1/9 JDs; Kubernetes 1/9 JDs; Bash 1/9 JDs"
+  },
+  {
+   "company": "IT-компания \"Спільна Справа\"",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 6/9 JDs; Python 6/9 JDs; Bash 5/9 JDs; Linux 4/9 JDs; Terraform 4/9 JDs; Java 2/9 JDs; CI/CD 2/9 JDs; Git 2/9 JDs; MySQL 2/9 JDs; Kubernetes 2/9 JDs; JavaScript 1/9 JDs; Go 1/9 JDs; Docker 1/9 JDs; Google Cloud 1/9 JDs; Azure 1/9 JDs"
+  },
+  {
+   "company": "IT-Rex",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 7/9 JDs; CI/CD 7/9 JDs; Terraform 5/9 JDs; Azure 3/9 JDs; Kubernetes 3/9 JDs; Docker 3/9 JDs; Linux 3/9 JDs; Git 2/9 JDs; Bash 2/9 JDs; Observability 2/9 JDs; Java 1/9 JDs; SQL 1/9 JDs; Python 1/9 JDs; Elasticsearch 1/9 JDs"
+  },
+  {
+   "company": "Israel IT",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 8/9 JDs; CI/CD 8/9 JDs; Linux 7/9 JDs; Google Cloud 5/9 JDs; Kubernetes 5/9 JDs; Git 5/9 JDs; Terraform 5/9 JDs; Docker 3/9 JDs; Azure 3/9 JDs; Python 2/9 JDs; MySQL 2/9 JDs; Observability 2/9 JDs; Bash 2/9 JDs; Deep Learning 1/9 JDs; JavaScript 1/9 JDs"
+  },
+  {
+   "company": "Global Teams",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 9/9 JDs; Git 9/9 JDs; Kubernetes 9/9 JDs; Docker 8/9 JDs; Observability 8/9 JDs; Python 7/9 JDs; Terraform 7/9 JDs; Bash 6/9 JDs; Google Cloud 5/9 JDs; SQL 4/9 JDs; AWS 4/9 JDs; Node.js 3/9 JDs; PostgreSQL 3/9 JDs; Linux 3/9 JDs; Redis 3/9 JDs"
+  },
+  {
+   "company": "Geniusee",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 8/9 JDs; CI/CD 8/9 JDs; Elasticsearch 7/9 JDs; Docker 6/9 JDs; Git 6/9 JDs; Kubernetes 5/9 JDs; Control Systems 5/9 JDs; Linux 5/9 JDs; Redis 5/9 JDs; SQL 5/9 JDs; Terraform 5/9 JDs; PostgreSQL 5/9 JDs; Python 5/9 JDs; MongoDB 5/9 JDs; MySQL 5/9 JDs"
+  },
+  {
+   "company": "Intellectsoft",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 9/9 JDs; CI/CD 9/9 JDs; Git 9/9 JDs; Terraform 9/9 JDs; Azure 7/9 JDs; Docker 6/9 JDs; Kubernetes 5/9 JDs; Observability 4/9 JDs; Bash 3/9 JDs; Linux 3/9 JDs; Python 2/9 JDs; Google Cloud 2/9 JDs; C# 1/9 JDs; Java 1/9 JDs; Go 1/9 JDs"
+  },
+  {
+   "company": "AOG.jobs",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 4/9 JDs; CI/CD 4/9 JDs; Kubernetes 4/9 JDs; Azure 3/9 JDs; Docker 3/9 JDs; Go 2/9 JDs; Terraform 2/9 JDs; Python 2/9 JDs; Git 1/9 JDs; Java 1/9 JDs; Google Cloud 1/9 JDs; Rust 1/9 JDs; Machine Learning 1/9 JDs; Observability 1/9 JDs; Apache Spark 1/9 JDs"
+  },
+  {
+   "company": "Academy SMART",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 9/9 JDs; Linux 8/9 JDs; Azure 7/9 JDs; AWS 7/9 JDs; Google Cloud 6/9 JDs; Kubernetes 6/9 JDs; Docker 6/9 JDs; Java 5/9 JDs; Terraform 5/9 JDs; Bash 5/9 JDs; Go 4/9 JDs; Python 4/9 JDs; Observability 4/9 JDs; Elasticsearch 3/9 JDs; Node.js 3/9 JDs"
+  },
+  {
+   "company": "Abto Software",
+   "jds": 9,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 9/9 JDs; Python 9/9 JDs; Docker 8/9 JDs; Bash 8/9 JDs; Linux 8/9 JDs; AWS 6/9 JDs; Kubernetes 6/9 JDs; Azure 5/9 JDs; Terraform 5/9 JDs; Git 4/9 JDs; PostgreSQL 2/9 JDs; Redis 2/9 JDs; MongoDB 2/9 JDs; Google Cloud 2/9 JDs; Apache Kafka 1/9 JDs"
+  },
+  {
+   "company": "WizardsDev",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 8/8 JDs; Kubernetes 6/8 JDs; Docker 5/8 JDs; AWS 5/8 JDs; Git 4/8 JDs; Python 4/8 JDs; Observability 4/8 JDs; Terraform 3/8 JDs; PostgreSQL 2/8 JDs; Java 2/8 JDs; Bash 2/8 JDs; Redis 2/8 JDs; Apache Kafka 2/8 JDs; Azure 1/8 JDs; HTML 1/8 JDs"
+  },
+  {
+   "company": "Xenoss",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 8/8 JDs; Kubernetes 8/8 JDs; Docker 7/8 JDs; AWS 7/8 JDs; Terraform 7/8 JDs; Linux 7/8 JDs; Python 5/8 JDs; Google Cloud 4/8 JDs; MongoDB 4/8 JDs; Java 4/8 JDs; Bash 4/8 JDs; Git 3/8 JDs; JavaScript 2/8 JDs; Azure 2/8 JDs; TypeScript 2/8 JDs"
+  },
+  {
+   "company": "Uadev",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 5/8 JDs; Kubernetes 5/8 JDs; Terraform 5/8 JDs; Linux 4/8 JDs; Git 3/8 JDs; Java 3/8 JDs; Docker 3/8 JDs; AWS 2/8 JDs; Observability 2/8 JDs; Python 2/8 JDs; Azure 2/8 JDs; Redis 2/8 JDs; Bash 1/8 JDs; Google Cloud 1/8 JDs; JavaScript 1/8 JDs"
+  },
+  {
+   "company": "Kozak Group",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 7/8 JDs; CI/CD 6/8 JDs; Terraform 5/8 JDs; Kubernetes 3/8 JDs; Linux 3/8 JDs; Docker 3/8 JDs; Bash 2/8 JDs; Google Cloud 2/8 JDs; MySQL 1/8 JDs; React 1/8 JDs; Python 1/8 JDs; PostgreSQL 1/8 JDs; Git 1/8 JDs; MongoDB 1/8 JDs"
+  },
+  {
+   "company": "InStandart",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 5/8 JDs; AWS 4/8 JDs; Git 4/8 JDs; Docker 4/8 JDs; Linux 4/8 JDs; Kubernetes 3/8 JDs; Terraform 2/8 JDs; Azure 2/8 JDs; Data Pipelines 1/8 JDs; Power BI 1/8 JDs; Control Systems 1/8 JDs; Software Testing 1/8 JDs; Python 1/8 JDs; Bash 1/8 JDs"
+  },
+  {
+   "company": "Softengi",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 8/8 JDs; Kubernetes 7/8 JDs; Bash 6/8 JDs; Docker 5/8 JDs; Git 5/8 JDs; Linux 5/8 JDs; Terraform 4/8 JDs; AWS 4/8 JDs; Azure 3/8 JDs; Python 3/8 JDs; SQL 2/8 JDs; Google Cloud 2/8 JDs; Elasticsearch 1/8 JDs; Java 1/8 JDs; MongoDB 1/8 JDs"
+  },
+  {
+   "company": "Capco",
+   "jds": 8,
+   "location": "Global (has India postings)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 6/8 JDs; Azure 6/8 JDs; CI/CD 6/8 JDs; Git 5/8 JDs; Terraform 5/8 JDs; Google Cloud 4/8 JDs; Python 4/8 JDs; Kubernetes 4/8 JDs; Observability 4/8 JDs; Linux 3/8 JDs; SQL 2/8 JDs; REST APIs 2/8 JDs; Docker 2/8 JDs; Bash 2/8 JDs; Data Pipelines 1/8 JDs"
+  },
+  {
+   "company": "S-PRO",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Docker 8/8 JDs; CI/CD 7/8 JDs; Git 7/8 JDs; Kubernetes 7/8 JDs; AWS 6/8 JDs; Terraform 6/8 JDs; Observability 5/8 JDs; Google Cloud 5/8 JDs; Linux 3/8 JDs; PostgreSQL 3/8 JDs; MongoDB 3/8 JDs; Python 3/8 JDs; Bash 3/8 JDs; Control Systems 3/8 JDs; MySQL 2/8 JDs"
+  },
+  {
+   "company": "ELITEX",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 7/8 JDs; Google Cloud 7/8 JDs; Kubernetes 5/8 JDs; AWS 4/8 JDs; Docker 4/8 JDs; Git 4/8 JDs; JavaScript 4/8 JDs; Linux 4/8 JDs; PostgreSQL 4/8 JDs; TypeScript 4/8 JDs; GraphQL 3/8 JDs; Azure 3/8 JDs; Python 3/8 JDs; Bash 3/8 JDs; Data Structures and Algorithms 2/8 JDs"
+  },
+  {
+   "company": "DraftKings",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 8/8 JDs; Docker 8/8 JDs; Observability 7/8 JDs; Linux 7/8 JDs; Kubernetes 6/8 JDs; Terraform 5/8 JDs; Apache Kafka 5/8 JDs; AWS 4/8 JDs; Software Testing 3/8 JDs; Azure 2/8 JDs; C# 2/8 JDs; React 1/8 JDs; Elasticsearch 1/8 JDs; Google Cloud 1/8 JDs; SQL 1/8 JDs"
+  },
+  {
+   "company": "RecruitGarden",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Docker 7/8 JDs; AWS 6/8 JDs; Kubernetes 6/8 JDs; CI/CD 6/8 JDs; Linux 5/8 JDs; Google Cloud 4/8 JDs; Observability 4/8 JDs; Python 4/8 JDs; Terraform 4/8 JDs; Git 3/8 JDs; Bash 3/8 JDs; MySQL 3/8 JDs; SQL 2/8 JDs; Redis 2/8 JDs; MongoDB 2/8 JDs"
+  },
+  {
+   "company": "Opinov8",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Python 6/8 JDs; Linux 6/8 JDs; Kubernetes 5/8 JDs; Google Cloud 4/8 JDs; Azure 3/8 JDs; Terraform 3/8 JDs; Bash 3/8 JDs; CI/CD 3/8 JDs; AWS 2/8 JDs; Docker 2/8 JDs; Software Testing 1/8 JDs"
+  },
+  {
+   "company": "EveryMatrix",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 7/8 JDs; Kubernetes 7/8 JDs; Observability 7/8 JDs; Linux 7/8 JDs; Git 6/8 JDs; Apache Kafka 6/8 JDs; Docker 4/8 JDs; Redis 4/8 JDs; PostgreSQL 3/8 JDs; Elasticsearch 3/8 JDs; Bash 3/8 JDs; Terraform 3/8 JDs; MySQL 2/8 JDs; Google Cloud 2/8 JDs; Go 1/8 JDs"
+  },
+  {
+   "company": "FlexMade",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 7/8 JDs; AWS 6/8 JDs; Docker 6/8 JDs; Terraform 6/8 JDs; Git 5/8 JDs; Kubernetes 5/8 JDs; Bash 5/8 JDs; MySQL 4/8 JDs; Python 4/8 JDs; Elasticsearch 3/8 JDs; Google Cloud 2/8 JDs; Linux 2/8 JDs; PostgreSQL 2/8 JDs; JavaScript 2/8 JDs; Apache Kafka 2/8 JDs"
+  },
+  {
+   "company": "UNIT.Recruitment",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Kubernetes 7/8 JDs; AWS 6/8 JDs; CI/CD 6/8 JDs; Python 6/8 JDs; Terraform 6/8 JDs; Observability 4/8 JDs; Linux 4/8 JDs; Docker 3/8 JDs; Go 2/8 JDs; Java 2/8 JDs; MySQL 2/8 JDs; MongoDB 2/8 JDs; Azure 1/8 JDs; Bash 1/8 JDs; SQL 1/8 JDs"
+  },
+  {
+   "company": "StartupSoft",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 7/8 JDs; Python 6/8 JDs; Terraform 4/8 JDs; Docker 4/8 JDs; Google Cloud 3/8 JDs; Kubernetes 3/8 JDs; Django 3/8 JDs; Git 3/8 JDs; PostgreSQL 3/8 JDs; Redis 3/8 JDs; REST APIs 2/8 JDs; Linux 2/8 JDs; CI/CD 2/8 JDs; MySQL 2/8 JDs; Deep Learning 1/8 JDs"
+  },
+  {
+   "company": "Yalantis",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 7/8 JDs; Kubernetes 7/8 JDs; Git 7/8 JDs; Docker 7/8 JDs; Linux 7/8 JDs; CI/CD 6/8 JDs; Terraform 5/8 JDs; Azure 5/8 JDs; Observability 4/8 JDs; Python 3/8 JDs; Bash 3/8 JDs; Redis 1/8 JDs; Google Cloud 1/8 JDs; Java 1/8 JDs; SQL 1/8 JDs"
+  },
+  {
+   "company": "Binariks",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 7/8 JDs; CI/CD 7/8 JDs; Kubernetes 7/8 JDs; Docker 5/8 JDs; Terraform 4/8 JDs; Python 4/8 JDs; Git 2/8 JDs; Java 2/8 JDs; Azure 2/8 JDs; Linux 2/8 JDs; Bash 2/8 JDs; Google Cloud 1/8 JDs; REST APIs 1/8 JDs; Software Testing 1/8 JDs"
+  },
+  {
+   "company": "Beetroot",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 8/8 JDs; Docker 8/8 JDs; Python 7/8 JDs; AWS 6/8 JDs; Kubernetes 5/8 JDs; Linux 4/8 JDs; Terraform 4/8 JDs; Bash 3/8 JDs; MySQL 3/8 JDs; Machine Learning 3/8 JDs; PostgreSQL 3/8 JDs; Node.js 3/8 JDs; JavaScript 2/8 JDs; Go 2/8 JDs; Elasticsearch 2/8 JDs"
+  },
+  {
+   "company": "Data Science UA",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 7/8 JDs; AWS 6/8 JDs; Kubernetes 6/8 JDs; Python 6/8 JDs; Docker 4/8 JDs; Git 4/8 JDs; Data Pipelines 4/8 JDs; Bash 4/8 JDs; Terraform 4/8 JDs; Redis 3/8 JDs; Machine Learning 3/8 JDs; Observability 2/8 JDs; Apache Spark 2/8 JDs; Apache Airflow 2/8 JDs; Control Systems 2/8 JDs"
+  },
+  {
+   "company": "Softjourn",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Terraform 6/8 JDs; CI/CD 5/8 JDs; Azure 5/8 JDs; Kubernetes 4/8 JDs; Linux 4/8 JDs; SQL 4/8 JDs; REST APIs 3/8 JDs; AWS 3/8 JDs; Docker 2/8 JDs; PostgreSQL 2/8 JDs; Python 2/8 JDs; Git 1/8 JDs; Elasticsearch 1/8 JDs; Data Pipelines 1/8 JDs; Control Systems 1/8 JDs"
+  },
+  {
+   "company": "Mirantis",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 7/8 JDs; Kubernetes 7/8 JDs; Docker 5/8 JDs; CI/CD 5/8 JDs; Linux 5/8 JDs; Java 4/8 JDs; Observability 4/8 JDs; Python 4/8 JDs; Terraform 3/8 JDs; Azure 3/8 JDs; Bash 3/8 JDs; Data Structures and Algorithms 2/8 JDs; Google Cloud 2/8 JDs; Go 2/8 JDs; JavaScript 2/8 JDs"
+  },
+  {
+   "company": "OpenVPN",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 8/8 JDs; CI/CD 7/8 JDs; Kubernetes 6/8 JDs; Linux 5/8 JDs; MongoDB 5/8 JDs; Observability 5/8 JDs; PostgreSQL 4/8 JDs; SQL 4/8 JDs; Google Cloud 3/8 JDs; Java 3/8 JDs; Python 3/8 JDs; Azure 3/8 JDs; Docker 3/8 JDs; Go 2/8 JDs; Bash 2/8 JDs"
+  },
+  {
+   "company": "Nortal",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 6/8 JDs; CI/CD 6/8 JDs; Git 5/8 JDs; Terraform 5/8 JDs; Docker 4/8 JDs; Azure 3/8 JDs; Kubernetes 2/8 JDs; Google Cloud 2/8 JDs; Python 2/8 JDs; Software Testing 2/8 JDs; Machine Learning 2/8 JDs; Apache Kafka 2/8 JDs; Deep Learning 1/8 JDs; Bash 1/8 JDs; Apache Spark 1/8 JDs"
+  },
+  {
+   "company": "Experian",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 7/8 JDs; CI/CD 7/8 JDs; Terraform 6/8 JDs; Observability 4/8 JDs; Linux 3/8 JDs; Python 3/8 JDs; Kubernetes 3/8 JDs; Git 3/8 JDs; Azure 2/8 JDs; Google Cloud 2/8 JDs; Scala 1/8 JDs; SQL 1/8 JDs; JavaScript 1/8 JDs; PostgreSQL 1/8 JDs; Docker 1/8 JDs"
+  },
+  {
+   "company": "Nearshorefriends GmbH",
+   "jds": 8,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 8/8 JDs; CI/CD 6/8 JDs; Bash 5/8 JDs; Terraform 5/8 JDs; Linux 4/8 JDs; Python 4/8 JDs; Kubernetes 3/8 JDs; Google Cloud 2/8 JDs; Node.js 2/8 JDs; Java 2/8 JDs; Git 2/8 JDs; Go 1/8 JDs; Azure 1/8 JDs; Elasticsearch 1/8 JDs; Docker 1/8 JDs"
+  },
+  {
+   "company": "A-Listware",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 7/7 JDs; CI/CD 6/7 JDs; Kubernetes 5/7 JDs; Docker 5/7 JDs; Python 5/7 JDs; Linux 5/7 JDs; Azure 3/7 JDs; Terraform 3/7 JDs; Go 2/7 JDs; Google Cloud 2/7 JDs; Elasticsearch 2/7 JDs; Git 2/7 JDs; Observability 2/7 JDs; Java 1/7 JDs; Control Systems 1/7 JDs"
+  },
+  {
+   "company": "Murano Software",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 4/7 JDs; Linux 4/7 JDs; Kubernetes 3/7 JDs; CI/CD 3/7 JDs; Software Testing 3/7 JDs; Docker 3/7 JDs; Google Cloud 2/7 JDs; JavaScript 2/7 JDs; OpenCV 2/7 JDs; SQL 2/7 JDs; TypeScript 2/7 JDs; Python 2/7 JDs; MySQL 2/7 JDs; PostgreSQL 2/7 JDs; Terraform 2/7 JDs"
+  },
+  {
+   "company": "Fluvius",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 7/7 JDs; CI/CD 5/7 JDs; Kubernetes 5/7 JDs; Docker 5/7 JDs; Terraform 4/7 JDs; Bash 3/7 JDs; Python 3/7 JDs; Google Cloud 2/7 JDs; Linux 2/7 JDs; TypeScript 1/7 JDs; Azure 1/7 JDs; C++ 1/7 JDs"
+  },
+  {
+   "company": "Materialise",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 7/7 JDs; Azure 6/7 JDs; Python 5/7 JDs; Linux 5/7 JDs; AWS 4/7 JDs; Docker 4/7 JDs; Kubernetes 3/7 JDs; Bash 3/7 JDs; Terraform 3/7 JDs; SQL 2/7 JDs; C++ 2/7 JDs; Observability 1/7 JDs; Elasticsearch 1/7 JDs; Git 1/7 JDs"
+  },
+  {
+   "company": "KnubiSoft",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 6/7 JDs; Kubernetes 6/7 JDs; CI/CD 5/7 JDs; Terraform 5/7 JDs; Docker 4/7 JDs; Azure 3/7 JDs; Linux 3/7 JDs; Bash 3/7 JDs; Python 3/7 JDs; Elasticsearch 2/7 JDs; Apache Kafka 2/7 JDs; Git 2/7 JDs; SQL 2/7 JDs; Google Cloud 2/7 JDs; Apache Spark 1/7 JDs"
+  },
+  {
+   "company": "Impltech",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 6/7 JDs; Terraform 5/7 JDs; Kubernetes 4/7 JDs; CI/CD 4/7 JDs; Linux 4/7 JDs; Observability 4/7 JDs; Git 3/7 JDs; Docker 2/7 JDs; Python 2/7 JDs; Google Cloud 2/7 JDs; Azure 2/7 JDs; SQL 2/7 JDs; Bash 2/7 JDs; Go 1/7 JDs"
+  },
+  {
+   "company": "InterLogic",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Azure 6/7 JDs; Kubernetes 6/7 JDs; CI/CD 5/7 JDs; Linux 4/7 JDs; Terraform 4/7 JDs; SQL 3/7 JDs; Docker 2/7 JDs; C# 2/7 JDs; Observability 2/7 JDs; Software Testing 2/7 JDs; Python 1/7 JDs; Java 1/7 JDs; Kotlin 1/7 JDs; Git 1/7 JDs; GraphQL 1/7 JDs"
+  },
+  {
+   "company": "ARENA CS",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 6/7 JDs; CI/CD 5/7 JDs; Terraform 5/7 JDs; Bash 3/7 JDs; Linux 3/7 JDs; Kubernetes 3/7 JDs; Git 2/7 JDs; Python 2/7 JDs; Observability 2/7 JDs; Docker 1/7 JDs; Software Testing 1/7 JDs; Redis 1/7 JDs; Elasticsearch 1/7 JDs; Azure 1/7 JDs"
+  },
+  {
+   "company": "AMC Bridge",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 7/7 JDs; Docker 7/7 JDs; Kubernetes 7/7 JDs; Terraform 6/7 JDs; Azure 5/7 JDs; Google Cloud 5/7 JDs; Bash 5/7 JDs; AWS 5/7 JDs; JavaScript 4/7 JDs; Python 3/7 JDs; C# 2/7 JDs; Git 2/7 JDs; HTML 2/7 JDs; SQL 2/7 JDs; Linux 1/7 JDs"
+  },
+  {
+   "company": "Cprime Studios",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 5/7 JDs; CI/CD 5/7 JDs; Kubernetes 4/7 JDs; Git 4/7 JDs; Docker 3/7 JDs; Terraform 3/7 JDs; Bash 2/7 JDs; Azure 2/7 JDs; Python 2/7 JDs; PostgreSQL 2/7 JDs; Linux 2/7 JDs; Redis 2/7 JDs; Elasticsearch 1/7 JDs; C# 1/7 JDs; C++ 1/7 JDs"
+  },
+  {
+   "company": "DXC",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 5/7 JDs; Azure 4/7 JDs; Linux 4/7 JDs; AWS 3/7 JDs; Terraform 3/7 JDs; Python 2/7 JDs; Docker 2/7 JDs; CI/CD 2/7 JDs; Google Cloud 1/7 JDs; Git 1/7 JDs; Java 1/7 JDs; SQL 1/7 JDs; PostgreSQL 1/7 JDs; Control Systems 1/7 JDs; Bash 1/7 JDs"
+  },
+  {
+   "company": "Delphi Software",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 6/7 JDs; Kubernetes 6/7 JDs; Docker 5/7 JDs; Bash 5/7 JDs; AWS 4/7 JDs; Git 4/7 JDs; Java 3/7 JDs; Linux 3/7 JDs; Python 3/7 JDs; Terraform 3/7 JDs; Azure 2/7 JDs; MySQL 2/7 JDs; Observability 2/7 JDs; Control Systems 2/7 JDs; Google Cloud 2/7 JDs"
+  },
+  {
+   "company": "Breonika Hunters",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 6/7 JDs; Docker 6/7 JDs; Kubernetes 5/7 JDs; Azure 5/7 JDs; Observability 3/7 JDs; AWS 2/7 JDs; SQL 2/7 JDs; Terraform 2/7 JDs; Linux 1/7 JDs; MongoDB 1/7 JDs; Software Testing 1/7 JDs; PostgreSQL 1/7 JDs; C# 1/7 JDs; Google Cloud 1/7 JDs"
+  },
+  {
+   "company": "Archer Software",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 6/7 JDs; Terraform 5/7 JDs; CI/CD 4/7 JDs; Linux 3/7 JDs; SQL 3/7 JDs; Python 2/7 JDs; Kubernetes 2/7 JDs; Docker 2/7 JDs; Google Cloud 1/7 JDs; Git 1/7 JDs; Azure 1/7 JDs; JavaScript 1/7 JDs; Data Pipelines 1/7 JDs; Bash 1/7 JDs; Apache Spark 1/7 JDs"
+  },
+  {
+   "company": "Star Global",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Docker 7/7 JDs; PostgreSQL 7/7 JDs; Observability 7/7 JDs; MySQL 7/7 JDs; Kubernetes 6/7 JDs; AWS 6/7 JDs; CI/CD 6/7 JDs; Bash 6/7 JDs; Linux 5/7 JDs; Python 5/7 JDs; Terraform 5/7 JDs; Git 4/7 JDs; Google Cloud 3/7 JDs; Azure 3/7 JDs; Fine-tuning 1/7 JDs"
+  },
+  {
+   "company": "Capgemini Engineering Ukraine",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 6/7 JDs; Kubernetes 6/7 JDs; AWS 5/7 JDs; Terraform 5/7 JDs; Docker 4/7 JDs; Git 3/7 JDs; Linux 3/7 JDs; Azure 2/7 JDs; Python 2/7 JDs; Software Testing 2/7 JDs; SQL 1/7 JDs; PostgreSQL 1/7 JDs; MySQL 1/7 JDs; MongoDB 1/7 JDs; Bash 1/7 JDs"
+  },
+  {
+   "company": "Cloudflare",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "PostgreSQL 4/7 JDs; Linux 4/7 JDs; C++ 3/7 JDs; Go 3/7 JDs; REST APIs 3/7 JDs; Observability 3/7 JDs; Kubernetes 3/7 JDs; Rust 3/7 JDs; TypeScript 3/7 JDs; SQL 2/7 JDs; CI/CD 2/7 JDs; AI Agents 2/7 JDs; Elasticsearch 1/7 JDs; C 1/7 JDs; Terraform 1/7 JDs"
+  },
+  {
+   "company": "Elogic",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 6/7 JDs; AWS 5/7 JDs; Kubernetes 5/7 JDs; Elasticsearch 3/7 JDs; Docker 3/7 JDs; Git 3/7 JDs; Google Cloud 3/7 JDs; PostgreSQL 3/7 JDs; Terraform 3/7 JDs; Observability 3/7 JDs; Python 3/7 JDs; Redis 2/7 JDs; Java 2/7 JDs; Azure 2/7 JDs; MySQL 2/7 JDs"
+  },
+  {
+   "company": "GT",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Azure 6/7 JDs; CI/CD 5/7 JDs; AWS 4/7 JDs; Kubernetes 4/7 JDs; Google Cloud 3/7 JDs; Terraform 3/7 JDs; SQL 3/7 JDs; Linux 3/7 JDs; Python 2/7 JDs; C# 2/7 JDs; Bash 2/7 JDs; JavaScript 1/7 JDs; Data Pipelines 1/7 JDs; HTML 1/7 JDs; Apache Spark 1/7 JDs"
+  },
+  {
+   "company": "Amazon Development Centre Canada ULC",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 5/7 JDs; Machine Learning 2/7 JDs; Bash 1/7 JDs; AI Agents 1/7 JDs; Java 1/7 JDs; Kotlin 1/7 JDs; Observability 1/7 JDs; Generative AI 1/7 JDs; React 1/7 JDs; Python 1/7 JDs; Statistics 1/7 JDs"
+  },
+  {
+   "company": "Райффайзен Банк",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 7/7 JDs; Git 5/7 JDs; Terraform 5/7 JDs; Kubernetes 4/7 JDs; Linux 4/7 JDs; CI/CD 4/7 JDs; Docker 3/7 JDs; Python 3/7 JDs; Observability 3/7 JDs; Bash 2/7 JDs; Control Systems 1/7 JDs; SQL 1/7 JDs; Apache Kafka 1/7 JDs; Azure 1/7 JDs; Apache Airflow 1/7 JDs"
+  },
+  {
+   "company": "Netframe",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/7 JDs; CI/CD 5/7 JDs; Kubernetes 5/7 JDs; Docker 5/7 JDs; Linux 5/7 JDs; Azure 4/7 JDs; Terraform 4/7 JDs; Bash 4/7 JDs; Git 3/7 JDs; Python 3/7 JDs; Java 2/7 JDs; Google Cloud 2/7 JDs; Observability 1/7 JDs; Redis 1/7 JDs; Software Testing 1/7 JDs"
+  },
+  {
+   "company": "EvoTalents",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 7/7 JDs; CI/CD 6/7 JDs; AWS 5/7 JDs; Terraform 4/7 JDs; Git 3/7 JDs; Observability 3/7 JDs; Linux 3/7 JDs; Azure 3/7 JDs; Docker 2/7 JDs; Google Cloud 2/7 JDs; Java 2/7 JDs; Elasticsearch 1/7 JDs; Apache Spark 1/7 JDs; Go 1/7 JDs; JavaScript 1/7 JDs"
+  },
+  {
+   "company": "Epam Systems",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/7 JDs; CI/CD 6/7 JDs; Linux 5/7 JDs; Azure 4/7 JDs; Terraform 4/7 JDs; Bash 4/7 JDs; Kubernetes 3/7 JDs; Git 3/7 JDs; Python 3/7 JDs; Docker 2/7 JDs; Google Cloud 2/7 JDs; Apache Kafka 1/7 JDs; Observability 1/7 JDs; Elasticsearch 1/7 JDs"
+  },
+  {
+   "company": "ISRAEL IT",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/7 JDs; CI/CD 6/7 JDs; Kubernetes 6/7 JDs; Terraform 5/7 JDs; Python 4/7 JDs; MySQL 3/7 JDs; Java 3/7 JDs; Git 3/7 JDs; Linux 3/7 JDs; React 2/7 JDs; MongoDB 2/7 JDs; Observability 2/7 JDs; Bash 2/7 JDs; Docker 2/7 JDs; Data Pipelines 1/7 JDs"
+  },
+  {
+   "company": "Gemicle",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 7/7 JDs; Kubernetes 7/7 JDs; Python 6/7 JDs; Docker 4/7 JDs; Terraform 4/7 JDs; AWS 4/7 JDs; Google Cloud 3/7 JDs; Git 3/7 JDs; Linux 3/7 JDs; MongoDB 3/7 JDs; Azure 3/7 JDs; Redis 3/7 JDs; Bash 3/7 JDs; Elasticsearch 2/7 JDs; SQL 2/7 JDs"
+  },
+  {
+   "company": "Quickstarter",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 5/7 JDs; Python 5/7 JDs; Linux 4/7 JDs; AWS 4/7 JDs; Java 3/7 JDs; Kubernetes 3/7 JDs; Bash 2/7 JDs; Docker 2/7 JDs; Git 2/7 JDs; PostgreSQL 2/7 JDs; Azure 2/7 JDs; Apache Kafka 2/7 JDs; Terraform 2/7 JDs; Fine-tuning 1/7 JDs; Go 1/7 JDs"
+  },
+  {
+   "company": "Scalors",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 4/7 JDs; Kubernetes 4/7 JDs; Git 4/7 JDs; Docker 4/7 JDs; Java 4/7 JDs; Linux 4/7 JDs; Terraform 4/7 JDs; Python 2/7 JDs; Observability 2/7 JDs; TypeScript 2/7 JDs; PostgreSQL 1/7 JDs; AWS 1/7 JDs; Go 1/7 JDs; Apache Kafka 1/7 JDs; Bash 1/7 JDs"
+  },
+  {
+   "company": "Graphcore",
+   "jds": 7,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Linux 7/7 JDs; Observability 5/7 JDs; Python 5/7 JDs; Bash 4/7 JDs; Terraform 4/7 JDs; Kubernetes 3/7 JDs; Git 2/7 JDs; CI/CD 2/7 JDs; Machine Learning 2/7 JDs; Docker 1/7 JDs; MLOps 1/7 JDs; Go 1/7 JDs; AWS 1/7 JDs; C++ 1/7 JDs"
+  },
+  {
+   "company": "Waverley Software",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 6/6 JDs; Terraform 6/6 JDs; Bash 5/6 JDs; AWS 5/6 JDs; Kubernetes 5/6 JDs; Google Cloud 4/6 JDs; PostgreSQL 4/6 JDs; Azure 4/6 JDs; Python 4/6 JDs; Linux 3/6 JDs; MySQL 3/6 JDs; MongoDB 3/6 JDs; Git 3/6 JDs; Elasticsearch 2/6 JDs; C++ 1/6 JDs"
+  },
+  {
+   "company": "KitRUM",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/6 JDs; Docker 5/6 JDs; Terraform 5/6 JDs; Linux 5/6 JDs; Kubernetes 4/6 JDs; AWS 4/6 JDs; Google Cloud 4/6 JDs; Python 3/6 JDs; Observability 2/6 JDs; Git 2/6 JDs; Data Pipelines 2/6 JDs; MongoDB 2/6 JDs; Azure 1/6 JDs; Bash 1/6 JDs; Elasticsearch 1/6 JDs"
+  },
+  {
+   "company": "KindGeek",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/6 JDs; Kubernetes 5/6 JDs; Terraform 5/6 JDs; AWS 4/6 JDs; Git 2/6 JDs; Apache Kafka 1/6 JDs; Linux 1/6 JDs; Docker 1/6 JDs; Python 1/6 JDs; Software Testing 1/6 JDs"
+  },
+  {
+   "company": "LocalStack",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Git 6/6 JDs; Docker 6/6 JDs; Python 6/6 JDs; AWS 5/6 JDs; Java 5/6 JDs; Node.js 5/6 JDs; Linux 5/6 JDs; Azure 5/6 JDs; React 5/6 JDs; Data Pipelines 1/6 JDs"
+  },
+  {
+   "company": "AB Soft",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/6 JDs; Linux 5/6 JDs; Terraform 4/6 JDs; CI/CD 4/6 JDs; Java 3/6 JDs; Git 3/6 JDs; Kubernetes 2/6 JDs; Observability 2/6 JDs; Bash 1/6 JDs; Docker 1/6 JDs; Control Systems 1/6 JDs"
+  },
+  {
+   "company": "APIBEST",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; CI/CD 6/6 JDs; Git 5/6 JDs; Terraform 5/6 JDs; Docker 4/6 JDs; Kubernetes 4/6 JDs; Bash 4/6 JDs; MySQL 3/6 JDs; PostgreSQL 3/6 JDs; Redis 3/6 JDs; SQL 2/6 JDs; Python 2/6 JDs; MongoDB 2/6 JDs; Observability 2/6 JDs; Google Cloud 2/6 JDs"
+  },
+  {
+   "company": "AWS EMEA SARL (UK Branch)",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; Python 3/6 JDs; Machine Learning 2/6 JDs; Kubernetes 2/6 JDs; Terraform 2/6 JDs; Linux 1/6 JDs; Generative AI 1/6 JDs; Bash 1/6 JDs; Statistics 1/6 JDs"
+  },
+  {
+   "company": "VITech",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; CI/CD 6/6 JDs; Terraform 6/6 JDs; Kubernetes 5/6 JDs; Git 4/6 JDs; Azure 3/6 JDs; Bash 2/6 JDs; Docker 2/6 JDs; Linux 2/6 JDs; Observability 2/6 JDs; Apache Kafka 2/6 JDs; Go 1/6 JDs; PostgreSQL 1/6 JDs; Java 1/6 JDs; Google Cloud 1/6 JDs"
+  },
+  {
+   "company": "Sitecore",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Azure 6/6 JDs; SQL 3/6 JDs; CI/CD 2/6 JDs; C# 2/6 JDs; Kubernetes 2/6 JDs; Docker 2/6 JDs; Elasticsearch 1/6 JDs; Git 1/6 JDs; Terraform 1/6 JDs; Redis 1/6 JDs; MongoDB 1/6 JDs; AWS 1/6 JDs"
+  },
+  {
+   "company": "Coder",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "TypeScript 2/6 JDs; Git 1/6 JDs; React 1/6 JDs"
+  },
+  {
+   "company": "JMIND",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; Bash 6/6 JDs; CI/CD 6/6 JDs; Docker 6/6 JDs; Kubernetes 6/6 JDs; Linux 6/6 JDs; Terraform 6/6 JDs; Git 4/6 JDs; Observability 3/6 JDs; Machine Learning 2/6 JDs; Google Cloud 2/6 JDs; REST APIs 2/6 JDs"
+  },
+  {
+   "company": "Jelvix",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/6 JDs; Docker 5/6 JDs; Python 5/6 JDs; Linux 4/6 JDs; Terraform 4/6 JDs; Azure 3/6 JDs; Bash 3/6 JDs; CI/CD 3/6 JDs; SQL 3/6 JDs; Data Pipelines 2/6 JDs; Google Cloud 2/6 JDs; Node.js 1/6 JDs; Java 1/6 JDs; Kubernetes 1/6 JDs; PostgreSQL 1/6 JDs"
+  },
+  {
+   "company": "Agiliway",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/6 JDs; Docker 5/6 JDs; Kubernetes 5/6 JDs; Azure 3/6 JDs; CI/CD 3/6 JDs; Git 3/6 JDs; Python 3/6 JDs; Bash 2/6 JDs; Linux 2/6 JDs; Terraform 2/6 JDs; Elasticsearch 1/6 JDs; Go 1/6 JDs; Redis 1/6 JDs; Google Cloud 1/6 JDs"
+  },
+  {
+   "company": "AllStars-IT",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Python 6/6 JDs; AWS 5/6 JDs; CI/CD 5/6 JDs; Kubernetes 4/6 JDs; Observability 4/6 JDs; Git 3/6 JDs; Docker 3/6 JDs; Bash 3/6 JDs; Linux 3/6 JDs; Terraform 2/6 JDs; Azure 1/6 JDs; MongoDB 1/6 JDs; Java 1/6 JDs; Apache Spark 1/6 JDs"
+  },
+  {
+   "company": "Automat-IT",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; CI/CD 5/6 JDs; Linux 5/6 JDs; Bash 4/6 JDs; Git 4/6 JDs; Docker 4/6 JDs; Python 4/6 JDs; Control Systems 4/6 JDs; Kubernetes 3/6 JDs; Google Cloud 3/6 JDs; Azure 2/6 JDs; Terraform 2/6 JDs; Machine Learning 1/6 JDs"
+  },
+  {
+   "company": "Cerebras",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AI Agents 6/6 JDs; On-device ML 6/6 JDs; Python 5/6 JDs; AWS 4/6 JDs; Kubernetes 4/6 JDs; Observability 3/6 JDs; Go 3/6 JDs; CI/CD 3/6 JDs; Linux 2/6 JDs; Git 2/6 JDs; Terraform 2/6 JDs; Machine Learning 2/6 JDs; Control Systems 2/6 JDs; C++ 1/6 JDs; Docker 1/6 JDs"
+  },
+  {
+   "company": "TurnKey Labs",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; CI/CD 6/6 JDs; Terraform 4/6 JDs; Git 3/6 JDs; Observability 3/6 JDs; Python 3/6 JDs; Linux 3/6 JDs; Docker 3/6 JDs; Bash 2/6 JDs; Node.js 2/6 JDs; MySQL 2/6 JDs; Kubernetes 1/6 JDs; Elasticsearch 1/6 JDs; Data Pipelines 1/6 JDs; Control Systems 1/6 JDs"
+  },
+  {
+   "company": "itsoft.co.il",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; CI/CD 6/6 JDs; Kubernetes 4/6 JDs; Terraform 4/6 JDs; Linux 3/6 JDs; Python 3/6 JDs; Bash 2/6 JDs; Azure 2/6 JDs; Java 1/6 JDs; Google Cloud 1/6 JDs; PostgreSQL 1/6 JDs; Redis 1/6 JDs; Observability 1/6 JDs; Git 1/6 JDs; Docker 1/6 JDs"
+  },
+  {
+   "company": "8allocate",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; Azure 4/6 JDs; CI/CD 4/6 JDs; Docker 4/6 JDs; Google Cloud 4/6 JDs; Kubernetes 4/6 JDs; Python 4/6 JDs; Go 3/6 JDs; SQL 3/6 JDs; Observability 3/6 JDs; Linux 3/6 JDs; Terraform 3/6 JDs; Bash 2/6 JDs; Git 2/6 JDs; JavaScript 2/6 JDs"
+  },
+  {
+   "company": "Temporal",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Go 6/6 JDs; AWS 5/6 JDs; Google Cloud 5/6 JDs; Azure 5/6 JDs; Kubernetes 5/6 JDs; Observability 5/6 JDs; PostgreSQL 3/6 JDs; Data Pipelines 3/6 JDs; Java 2/6 JDs; Apache Kafka 2/6 JDs; Data Structures and Algorithms 1/6 JDs; Model Monitoring 1/6 JDs; Time Series Analysis 1/6 JDs"
+  },
+  {
+   "company": "Amazon Development Centre Ireland Limited",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; Python 4/6 JDs; Java 3/6 JDs; C++ 3/6 JDs; Observability 3/6 JDs; Rust 3/6 JDs; Go 2/6 JDs; Git 2/6 JDs; Linux 2/6 JDs; Generative AI 1/6 JDs; Apache Kafka 1/6 JDs; Time Series Analysis 1/6 JDs"
+  },
+  {
+   "company": "Surprise",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; CI/CD 6/6 JDs; Python 6/6 JDs; Bash 4/6 JDs; Terraform 4/6 JDs; Kubernetes 4/6 JDs; Observability 3/6 JDs; Go 2/6 JDs; Linux 2/6 JDs; Java 2/6 JDs; Git 2/6 JDs; Node.js 2/6 JDs; Azure 1/6 JDs; Apache Kafka 1/6 JDs"
+  },
+  {
+   "company": "SvitSoftware",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Kubernetes 6/6 JDs; Azure 5/6 JDs; Docker 5/6 JDs; AWS 4/6 JDs; CI/CD 4/6 JDs; Git 4/6 JDs; Google Cloud 3/6 JDs; Python 3/6 JDs; Software Testing 2/6 JDs; PostgreSQL 2/6 JDs; Node.js 2/6 JDs; Bash 2/6 JDs; Control Systems 1/6 JDs; Flask 1/6 JDs; Django 1/6 JDs"
+  },
+  {
+   "company": "Softermii",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 6/6 JDs; Git 6/6 JDs; Kubernetes 5/6 JDs; AWS 5/6 JDs; Azure 4/6 JDs; Bash 4/6 JDs; Terraform 4/6 JDs; Docker 3/6 JDs; Python 3/6 JDs; Observability 3/6 JDs; Linux 2/6 JDs; Redis 1/6 JDs; MongoDB 1/6 JDs; Control Systems 1/6 JDs"
+  },
+  {
+   "company": "Eastern Peak",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; CI/CD 6/6 JDs; Linux 5/6 JDs; Observability 4/6 JDs; Azure 3/6 JDs; C# 3/6 JDs; Kubernetes 2/6 JDs; Redis 2/6 JDs; Docker 1/6 JDs; Bash 1/6 JDs; MongoDB 1/6 JDs; SQL 1/6 JDs; Python 1/6 JDs; Apache Kafka 1/6 JDs; Elasticsearch 1/6 JDs"
+  },
+  {
+   "company": "Playtika",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Bash 6/6 JDs; Linux 6/6 JDs; Docker 4/6 JDs; CI/CD 3/6 JDs; Java 3/6 JDs; Python 3/6 JDs; MySQL 3/6 JDs; Apache Kafka 3/6 JDs; SQL 2/6 JDs; Kubernetes 2/6 JDs; Control Systems 1/6 JDs; C# 1/6 JDs; Git 1/6 JDs; JavaScript 1/6 JDs"
+  },
+  {
+   "company": "Recruit-Alliance IT",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 5/6 JDs; Kubernetes 4/6 JDs; Linux 4/6 JDs; Bash 3/6 JDs; Docker 3/6 JDs; Python 3/6 JDs; Observability 3/6 JDs; AWS 3/6 JDs; Azure 2/6 JDs; Git 2/6 JDs; Go 1/6 JDs; MongoDB 1/6 JDs; MySQL 1/6 JDs; SQL 1/6 JDs; PostgreSQL 1/6 JDs"
+  },
+  {
+   "company": "Quintagroup",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; CI/CD 5/6 JDs; Kubernetes 5/6 JDs; Docker 5/6 JDs; Linux 5/6 JDs; Google Cloud 4/6 JDs; Python 4/6 JDs; Terraform 4/6 JDs; Git 2/6 JDs; Bash 1/6 JDs; Django 1/6 JDs; React 1/6 JDs; Node.js 1/6 JDs; Java 1/6 JDs; Azure 1/6 JDs"
+  },
+  {
+   "company": "CodeIT",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; Bash 6/6 JDs; CI/CD 6/6 JDs; PostgreSQL 6/6 JDs; Python 6/6 JDs; MongoDB 6/6 JDs; MySQL 6/6 JDs; Linux 6/6 JDs; Terraform 6/6 JDs; Observability 5/6 JDs; Google Cloud 5/6 JDs; Docker 5/6 JDs; Kubernetes 5/6 JDs; Git 4/6 JDs; Redis 3/6 JDs"
+  },
+  {
+   "company": "Sigma",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 5/6 JDs; AWS 4/6 JDs; Kubernetes 4/6 JDs; Terraform 4/6 JDs; Docker 3/6 JDs; Azure 3/6 JDs; Linux 2/6 JDs; Bash 2/6 JDs; Go 1/6 JDs; Software Testing 1/6 JDs; Apache Airflow 1/6 JDs; Git 1/6 JDs; Python 1/6 JDs"
+  },
+  {
+   "company": "ReTech",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 5/6 JDs; Kubernetes 5/6 JDs; Git 4/6 JDs; Azure 4/6 JDs; Linux 4/6 JDs; Docker 3/6 JDs; Observability 3/6 JDs; SQL 3/6 JDs; Python 2/6 JDs; Control Systems 2/6 JDs; Terraform 2/6 JDs; Redis 2/6 JDs; Bash 2/6 JDs; Apache Airflow 1/6 JDs; Go 1/6 JDs"
+  },
+  {
+   "company": "ServiceNow",
+   "jds": 6,
+   "location": "Global (has India postings)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 6/6 JDs; CI/CD 5/6 JDs; Azure 3/6 JDs; AI Agents 3/6 JDs; Kubernetes 3/6 JDs; Terraform 3/6 JDs; Google Cloud 2/6 JDs; Git 2/6 JDs; Python 2/6 JDs; Observability 2/6 JDs; TypeScript 2/6 JDs; Software Testing 2/6 JDs; Machine Learning 2/6 JDs; PostgreSQL 2/6 JDs; Go 2/6 JDs"
+  },
+  {
+   "company": "Playson",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; CI/CD 6/6 JDs; Git 6/6 JDs; Bash 5/6 JDs; Python 5/6 JDs; Linux 5/6 JDs; Docker 4/6 JDs; Kubernetes 4/6 JDs; Terraform 4/6 JDs; Apache Kafka 3/6 JDs; Redis 2/6 JDs; Elasticsearch 2/6 JDs; Control Systems 1/6 JDs"
+  },
+  {
+   "company": "Empeek",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 5/6 JDs; CI/CD 4/6 JDs; Docker 4/6 JDs; Python 4/6 JDs; Linux 3/6 JDs; Kubernetes 3/6 JDs; Bash 2/6 JDs; MySQL 2/6 JDs; SQL 2/6 JDs; React 1/6 JDs; PostgreSQL 1/6 JDs; On-device ML 1/6 JDs; Node.js 1/6 JDs; Git 1/6 JDs; Django 1/6 JDs"
+  },
+  {
+   "company": "Genesis",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "PostgreSQL 6/6 JDs; Git 5/6 JDs; MySQL 5/6 JDs; Observability 5/6 JDs; Linux 4/6 JDs; Elasticsearch 4/6 JDs; AWS 3/6 JDs; Bash 3/6 JDs; Kubernetes 3/6 JDs; Docker 3/6 JDs; Redis 3/6 JDs; Python 3/6 JDs; CI/CD 3/6 JDs; Terraform 2/6 JDs; MongoDB 2/6 JDs"
+  },
+  {
+   "company": "Nice",
+   "jds": 6,
+   "location": "Global (has India postings)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; Linux 6/6 JDs; Python 4/6 JDs; Azure 4/6 JDs; Terraform 4/6 JDs; Git 3/6 JDs; Bash 3/6 JDs; CI/CD 3/6 JDs; Observability 3/6 JDs; Kubernetes 3/6 JDs; Docker 3/6 JDs; Google Cloud 2/6 JDs; Control Systems 1/6 JDs; Go 1/6 JDs; LLM Application Security 1/6 JDs"
+  },
+  {
+   "company": "Neogames",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Azure 6/6 JDs; Kubernetes 6/6 JDs; AWS 4/6 JDs; Linux 4/6 JDs; Python 3/6 JDs; Apache Kafka 3/6 JDs; CI/CD 2/6 JDs; Terraform 2/6 JDs; Observability 1/6 JDs; Bash 1/6 JDs; Docker 1/6 JDs"
+  },
+  {
+   "company": "QAtronic",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 3/6 JDs; Azure 3/6 JDs; AWS 2/6 JDs; Kubernetes 2/6 JDs; Git 1/6 JDs; Java 1/6 JDs; Docker 1/6 JDs; Linux 1/6 JDs; Python 1/6 JDs; MongoDB 1/6 JDs; MySQL 1/6 JDs; Terraform 1/6 JDs"
+  },
+  {
+   "company": "Genesis Tech",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "MySQL 6/6 JDs; Redis 5/6 JDs; Linux 5/6 JDs; Observability 5/6 JDs; CI/CD 4/6 JDs; Docker 4/6 JDs; Elasticsearch 3/6 JDs; AWS 3/6 JDs; Python 3/6 JDs; Kubernetes 2/6 JDs; PostgreSQL 2/6 JDs; Terraform 2/6 JDs; Apache Kafka 2/6 JDs; Git 2/6 JDs; Go 1/6 JDs"
+  },
+  {
+   "company": "Lviv IT!",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Bash 6/6 JDs; Python 6/6 JDs; Linux 5/6 JDs; CI/CD 3/6 JDs; Docker 3/6 JDs; MySQL 3/6 JDs; Kubernetes 2/6 JDs; Git 2/6 JDs; Go 1/6 JDs; Redis 1/6 JDs; SQL 1/6 JDs; PostgreSQL 1/6 JDs; Observability 1/6 JDs; Flask 1/6 JDs; AWS 1/6 JDs"
+  },
+  {
+   "company": "Glorium Technologies",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 6/6 JDs; Azure 4/6 JDs; Terraform 4/6 JDs; Kubernetes 3/6 JDs; Linux 3/6 JDs; Git 2/6 JDs; Docker 2/6 JDs; AWS 2/6 JDs; Python 2/6 JDs; SQL 2/6 JDs; Bash 2/6 JDs; MongoDB 1/6 JDs; JavaScript 1/6 JDs; Java 1/6 JDs; Google Cloud 1/6 JDs"
+  },
+  {
+   "company": "Global Logic",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 5/6 JDs; Linux 5/6 JDs; Kubernetes 4/6 JDs; Bash 3/6 JDs; Docker 3/6 JDs; Azure 3/6 JDs; Terraform 3/6 JDs; Python 2/6 JDs; Machine Learning 2/6 JDs; SQL 2/6 JDs; PostgreSQL 1/6 JDs; HTML 1/6 JDs; Control Systems 1/6 JDs; CSS 1/6 JDs; Redis 1/6 JDs"
+  },
+  {
+   "company": "MongoDB",
+   "jds": 6,
+   "location": "Global (has India postings)",
+   "consistency": "consistent",
+   "topSkills": "AWS 6/6 JDs; Azure 6/6 JDs; Kubernetes 6/6 JDs; Google Cloud 6/6 JDs; MongoDB 6/6 JDs; Java 4/6 JDs; Observability 4/6 JDs; Docker 3/6 JDs; Linux 3/6 JDs; Python 3/6 JDs; Data Pipelines 3/6 JDs; Go 3/6 JDs; C 2/6 JDs; C++ 2/6 JDs; Rust 2/6 JDs"
+  },
+  {
+   "company": "Form.com",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/6 JDs; Kubernetes 5/6 JDs; Docker 4/6 JDs; Bash 4/6 JDs; Python 4/6 JDs; MySQL 4/6 JDs; Apache Kafka 3/6 JDs; Git 3/6 JDs; Terraform 3/6 JDs; Linux 3/6 JDs; Observability 2/6 JDs; PostgreSQL 2/6 JDs; Google Cloud 2/6 JDs; Redis 2/6 JDs; Java 2/6 JDs"
+  },
+  {
+   "company": "Tacans",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 6/6 JDs; Git 6/6 JDs; Google Cloud 6/6 JDs; Docker 6/6 JDs; Kubernetes 6/6 JDs; Linux 6/6 JDs; Observability 6/6 JDs; AWS 5/6 JDs; Terraform 5/6 JDs; PostgreSQL 4/6 JDs; Go 4/6 JDs; Node.js 3/6 JDs; Python 3/6 JDs; React 3/6 JDs; Rust 3/6 JDs"
+  },
+  {
+   "company": "Coherent Solutions",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 5/6 JDs; AWS 4/6 JDs; CI/CD 4/6 JDs; Terraform 4/6 JDs; Git 3/6 JDs; Bash 3/6 JDs; Linux 3/6 JDs; Azure 3/6 JDs; Python 3/6 JDs; Observability 2/6 JDs; Google Cloud 2/6 JDs; Software Testing 2/6 JDs; Docker 1/6 JDs; Apache Spark 1/6 JDs; Go 1/6 JDs"
+  },
+  {
+   "company": "DICEUS",
+   "jds": 6,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 6/6 JDs; CI/CD 4/6 JDs; Kubernetes 4/6 JDs; Google Cloud 4/6 JDs; Azure 3/6 JDs; Docker 3/6 JDs; MySQL 3/6 JDs; Linux 3/6 JDs; Python 3/6 JDs; Git 2/6 JDs; JavaScript 2/6 JDs; PostgreSQL 2/6 JDs; Observability 2/6 JDs; Java 2/6 JDs; Data Pipelines 2/6 JDs"
+  },
+  {
+   "company": "LINNU",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 4/5 JDs; Google Cloud 4/5 JDs; Linux 4/5 JDs; Python 3/5 JDs; Bash 2/5 JDs; Terraform 2/5 JDs; Docker 1/5 JDs; Azure 1/5 JDs; Kubernetes 1/5 JDs; Git 1/5 JDs; Elasticsearch 1/5 JDs; Go 1/5 JDs"
+  },
+  {
+   "company": "IntellectEU",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; Docker 5/5 JDs; Linux 5/5 JDs; Java 4/5 JDs; Go 4/5 JDs; Google Cloud 4/5 JDs; Git 4/5 JDs; CI/CD 4/5 JDs; Terraform 4/5 JDs; Kubernetes 4/5 JDs; Bash 3/5 JDs; Azure 2/5 JDs; Python 2/5 JDs; Observability 1/5 JDs; Scala 1/5 JDs"
+  },
+  {
+   "company": "Intapp",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/5 JDs; Azure 4/5 JDs; Go 4/5 JDs; Python 4/5 JDs; Docker 3/5 JDs; Kubernetes 3/5 JDs; PostgreSQL 3/5 JDs; AWS 3/5 JDs; SQL 3/5 JDs; Observability 2/5 JDs; Elasticsearch 1/5 JDs; Google Cloud 1/5 JDs; Git 1/5 JDs; Bash 1/5 JDs; Control Systems 1/5 JDs"
+  },
+  {
+   "company": "Krusche&Company",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Kubernetes 5/5 JDs; CI/CD 4/5 JDs; Docker 4/5 JDs; AWS 3/5 JDs; Elasticsearch 3/5 JDs; MongoDB 3/5 JDs; MySQL 3/5 JDs; Linux 3/5 JDs; Observability 3/5 JDs; Python 3/5 JDs; Terraform 3/5 JDs; Git 2/5 JDs; PostgreSQL 1/5 JDs; Redis 1/5 JDs; Azure 1/5 JDs"
+  },
+  {
+   "company": "KaaIoT Technologies, LLC",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 5/5 JDs; Python 4/5 JDs; Kubernetes 3/5 JDs; AWS 3/5 JDs; Observability 3/5 JDs; Terraform 3/5 JDs; Google Cloud 2/5 JDs; Data Visualization 2/5 JDs; Linux 2/5 JDs; Java 2/5 JDs; Elasticsearch 2/5 JDs; Apache Kafka 2/5 JDs; Azure 1/5 JDs; Docker 1/5 JDs; JavaScript 1/5 JDs"
+  },
+  {
+   "company": "Vareger",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; CI/CD 5/5 JDs; Docker 5/5 JDs; Linux 5/5 JDs; Git 4/5 JDs; Java 3/5 JDs; Kubernetes 3/5 JDs; Go 3/5 JDs; Node.js 3/5 JDs; Rust 2/5 JDs; Bash 1/5 JDs"
+  },
+  {
+   "company": "Uppeople",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 5/5 JDs; CI/CD 4/5 JDs; JavaScript 3/5 JDs; Linux 3/5 JDs; PostgreSQL 3/5 JDs; Terraform 3/5 JDs; Google Cloud 2/5 JDs; Azure 2/5 JDs; Kubernetes 2/5 JDs; Java 2/5 JDs; Docker 2/5 JDs; Observability 2/5 JDs; Node.js 2/5 JDs; Git 2/5 JDs; Bash 2/5 JDs"
+  },
+  {
+   "company": "Unit Group",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Kubernetes 5/5 JDs; Observability 4/5 JDs; Terraform 4/5 JDs; AWS 3/5 JDs; Linux 3/5 JDs; Python 3/5 JDs; Bash 2/5 JDs; CI/CD 2/5 JDs; Docker 2/5 JDs; Azure 2/5 JDs; Machine Learning 2/5 JDs; Feature Engineering 1/5 JDs; Elasticsearch 1/5 JDs; Java 1/5 JDs; Apache Kafka 1/5 JDs"
+  },
+  {
+   "company": "ARGUMENT",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 4/5 JDs; Java 4/5 JDs; Linux 3/5 JDs; Kubernetes 2/5 JDs; SQL 2/5 JDs; Statistics 2/5 JDs; MySQL 2/5 JDs; AWS 2/5 JDs; Terraform 2/5 JDs; JavaScript 1/5 JDs; PostgreSQL 1/5 JDs; Node.js 1/5 JDs; Go 1/5 JDs; Docker 1/5 JDs; Azure 1/5 JDs"
+  },
+  {
+   "company": ":DTeam",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Kubernetes 5/5 JDs; Docker 5/5 JDs; Git 4/5 JDs; Python 4/5 JDs; Linux 3/5 JDs; AWS 3/5 JDs; CI/CD 2/5 JDs; Observability 2/5 JDs; PostgreSQL 2/5 JDs; Terraform 2/5 JDs; SQL 2/5 JDs; Go 1/5 JDs; Django 1/5 JDs; Google Cloud 1/5 JDs; Bash 1/5 JDs"
+  },
+  {
+   "company": "A-HR.pro",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 5/5 JDs; Kubernetes 4/5 JDs; Docker 3/5 JDs; AWS 3/5 JDs; Google Cloud 3/5 JDs; PostgreSQL 3/5 JDs; Observability 3/5 JDs; Linux 3/5 JDs; Terraform 3/5 JDs; Java 2/5 JDs; Azure 2/5 JDs; SQL 2/5 JDs; Go 2/5 JDs; Git 2/5 JDs; Data Pipelines 2/5 JDs"
+  },
+  {
+   "company": "Work Around",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/5 JDs; AWS 4/5 JDs; Azure 4/5 JDs; Kubernetes 4/5 JDs; Linux 4/5 JDs; Google Cloud 3/5 JDs; Python 3/5 JDs; Terraform 3/5 JDs; MySQL 2/5 JDs; Go 2/5 JDs; Docker 2/5 JDs; Software Testing 2/5 JDs; JavaScript 2/5 JDs; Elasticsearch 1/5 JDs; Fine-tuning 1/5 JDs"
+  },
+  {
+   "company": "XLNT Spaces",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 4/5 JDs; Linux 4/5 JDs; Kubernetes 3/5 JDs; AWS 3/5 JDs; Terraform 3/5 JDs; Docker 3/5 JDs; Git 2/5 JDs; JavaScript 2/5 JDs; MySQL 2/5 JDs; Python 2/5 JDs; Bash 2/5 JDs; PostgreSQL 1/5 JDs; HTML 1/5 JDs; Software Testing 1/5 JDs; Node.js 1/5 JDs"
+  },
+  {
+   "company": "Limestone Digital",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/5 JDs; SQL 5/5 JDs; C# 4/5 JDs; Azure 3/5 JDs; Docker 3/5 JDs; Control Systems 2/5 JDs; Git 2/5 JDs; Kubernetes 2/5 JDs; Java 2/5 JDs; Node.js 2/5 JDs; Linux 2/5 JDs; AWS 2/5 JDs; MySQL 1/5 JDs; Bash 1/5 JDs; Terraform 1/5 JDs"
+  },
+  {
+   "company": "ITRex Group",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; Bash 5/5 JDs; CI/CD 5/5 JDs; Linux 4/5 JDs; Terraform 4/5 JDs; Software Testing 3/5 JDs; Python 3/5 JDs; Azure 2/5 JDs; Control Systems 2/5 JDs; Kubernetes 2/5 JDs; Git 2/5 JDs; Docker 2/5 JDs; Elasticsearch 1/5 JDs; Django 1/5 JDs; SQL 1/5 JDs"
+  },
+  {
+   "company": "MEGOGO",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/5 JDs; Kubernetes 5/5 JDs; Docker 4/5 JDs; AWS 4/5 JDs; Python 4/5 JDs; Linux 4/5 JDs; Elasticsearch 3/5 JDs; MongoDB 3/5 JDs; MySQL 3/5 JDs; Terraform 3/5 JDs; SQL 3/5 JDs; Observability 3/5 JDs; PostgreSQL 2/5 JDs; Bash 2/5 JDs; Azure 2/5 JDs"
+  },
+  {
+   "company": "RQ Team",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; CI/CD 5/5 JDs; Linux 5/5 JDs; Bash 4/5 JDs; Python 4/5 JDs; Docker 3/5 JDs; Kubernetes 3/5 JDs; Java 2/5 JDs; Software Testing 2/5 JDs; Terraform 2/5 JDs; SQL 1/5 JDs; PostgreSQL 1/5 JDs; Go 1/5 JDs; Google Cloud 1/5 JDs; Time Series Analysis 1/5 JDs"
+  },
+  {
+   "company": "Overonix Technologies",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/5 JDs; Kubernetes 5/5 JDs; Terraform 5/5 JDs; AWS 4/5 JDs; PostgreSQL 4/5 JDs; Observability 3/5 JDs; Linux 3/5 JDs; Software Testing 3/5 JDs; MongoDB 3/5 JDs; Python 2/5 JDs; Docker 2/5 JDs; Bash 2/5 JDs; MySQL 1/5 JDs; Git 1/5 JDs; Control Systems 1/5 JDs"
+  },
+  {
+   "company": "Plexteq",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 4/5 JDs; CI/CD 4/5 JDs; Java 4/5 JDs; Kubernetes 4/5 JDs; Google Cloud 3/5 JDs; Docker 3/5 JDs; Bash 3/5 JDs; Python 3/5 JDs; Terraform 3/5 JDs; Node.js 2/5 JDs; Linux 2/5 JDs; SQL 2/5 JDs; Time Series Analysis 2/5 JDs; Azure 2/5 JDs; Git 1/5 JDs"
+  },
+  {
+   "company": "PortaOne",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/5 JDs; Docker 5/5 JDs; Kubernetes 5/5 JDs; Bash 4/5 JDs; Go 4/5 JDs; Git 4/5 JDs; Control Systems 4/5 JDs; Linux 4/5 JDs; Terraform 4/5 JDs; Django 1/5 JDs; Apache Airflow 1/5 JDs; Apache Kafka 1/5 JDs; Python 1/5 JDs"
+  },
+  {
+   "company": "Proffiz",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 4/5 JDs; SQL 3/5 JDs; Java 2/5 JDs; Docker 2/5 JDs; React 2/5 JDs; TypeScript 2/5 JDs; Bash 1/5 JDs; CI/CD 1/5 JDs; Linux 1/5 JDs; Azure 1/5 JDs; Terraform 1/5 JDs"
+  },
+  {
+   "company": "Dewais",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 4/5 JDs; Terraform 4/5 JDs; Linux 3/5 JDs; AWS 2/5 JDs; Python 2/5 JDs; PostgreSQL 2/5 JDs; Git 2/5 JDs; CI/CD 2/5 JDs; Observability 2/5 JDs; Docker 1/5 JDs; MongoDB 1/5 JDs; Java 1/5 JDs; Elasticsearch 1/5 JDs; Google Cloud 1/5 JDs; Bash 1/5 JDs"
+  },
+  {
+   "company": "Dinarys",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 4/5 JDs; Python 4/5 JDs; Docker 3/5 JDs; CI/CD 3/5 JDs; Terraform 3/5 JDs; Bash 3/5 JDs; AWS 2/5 JDs; Azure 2/5 JDs; Linux 2/5 JDs; Git 1/5 JDs; Go 1/5 JDs; PostgreSQL 1/5 JDs; Observability 1/5 JDs; Java 1/5 JDs; C# 1/5 JDs"
+  },
+  {
+   "company": "PIN-UP.TECH",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; Bash 5/5 JDs; Go 5/5 JDs; Observability 5/5 JDs; Terraform 5/5 JDs; Kubernetes 4/5 JDs; Linux 3/5 JDs; Python 3/5 JDs; Google Cloud 2/5 JDs; Redis 1/5 JDs; MongoDB 1/5 JDs; PostgreSQL 1/5 JDs; Apache Kafka 1/5 JDs; Docker 1/5 JDs; Git 1/5 JDs"
+  },
+  {
+   "company": "Devox Software",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/5 JDs; Terraform 4/5 JDs; Azure 2/5 JDs; AWS 2/5 JDs; Kubernetes 2/5 JDs; Google Cloud 2/5 JDs; Docker 1/5 JDs; Git 1/5 JDs; Model Deployment 1/5 JDs; Python 1/5 JDs; Linux 1/5 JDs"
+  },
+  {
+   "company": "NetForce",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/5 JDs; Docker 5/5 JDs; Python 5/5 JDs; Linux 5/5 JDs; Kubernetes 4/5 JDs; Git 4/5 JDs; Azure 4/5 JDs; AWS 4/5 JDs; Google Cloud 4/5 JDs; Terraform 4/5 JDs; Bash 4/5 JDs; Control Systems 2/5 JDs; Observability 1/5 JDs; Java 1/5 JDs; Elasticsearch 1/5 JDs"
+  },
+  {
+   "company": "ITSOFT",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 4/5 JDs; Kubernetes 4/5 JDs; Python 4/5 JDs; CI/CD 3/5 JDs; Terraform 3/5 JDs; Docker 2/5 JDs; Elasticsearch 2/5 JDs; Azure 2/5 JDs; Linux 2/5 JDs; Observability 2/5 JDs; Bash 2/5 JDs; Java 1/5 JDs; Django 1/5 JDs; Apache Airflow 1/5 JDs; Google Cloud 1/5 JDs"
+  },
+  {
+   "company": "Nixwood",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 5/5 JDs; AWS 3/5 JDs; Kubernetes 3/5 JDs; Docker 3/5 JDs; Terraform 3/5 JDs; Azure 2/5 JDs; Bash 1/5 JDs; C# 1/5 JDs; Google Cloud 1/5 JDs; Git 1/5 JDs; Machine Learning 1/5 JDs; Apache Kafka 1/5 JDs; Node.js 1/5 JDs; Python 1/5 JDs"
+  },
+  {
+   "company": "Opentag",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; CI/CD 5/5 JDs; Google Cloud 5/5 JDs; Docker 5/5 JDs; Kubernetes 5/5 JDs; Observability 5/5 JDs; Linux 4/5 JDs; Apache Kafka 4/5 JDs; Python 4/5 JDs; PostgreSQL 4/5 JDs; Terraform 4/5 JDs; Git 3/5 JDs; Elasticsearch 3/5 JDs; Go 3/5 JDs; SQL 2/5 JDs"
+  },
+  {
+   "company": "SevenPro",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/5 JDs; AWS 4/5 JDs; Azure 4/5 JDs; Git 3/5 JDs; Google Cloud 3/5 JDs; Terraform 3/5 JDs; Kubernetes 2/5 JDs; Docker 2/5 JDs; Linux 2/5 JDs; PostgreSQL 2/5 JDs; Java 1/5 JDs; Observability 1/5 JDs; MongoDB 1/5 JDs; Software Testing 1/5 JDs; Python 1/5 JDs"
+  },
+  {
+   "company": "Redhorse Corp",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; Azure 5/5 JDs; Kubernetes 5/5 JDs; CI/CD 4/5 JDs; Docker 4/5 JDs; Terraform 4/5 JDs; Software Testing 3/5 JDs; Git 3/5 JDs; Data Pipelines 2/5 JDs; C++ 2/5 JDs; LangChain 2/5 JDs; JavaScript 2/5 JDs; Generative AI 2/5 JDs; C 2/5 JDs; Apache Spark 2/5 JDs"
+  },
+  {
+   "company": "Profisea",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/5 JDs; Kubernetes 4/5 JDs; AWS 3/5 JDs; Linux 3/5 JDs; Python 3/5 JDs; Git 2/5 JDs; Google Cloud 2/5 JDs; Bash 2/5 JDs; Docker 2/5 JDs; Terraform 2/5 JDs; Django 1/5 JDs; Node.js 1/5 JDs; MongoDB 1/5 JDs; Azure 1/5 JDs; MySQL 1/5 JDs"
+  },
+  {
+   "company": "Spintech Software",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 5/5 JDs; Git 4/5 JDs; Control Systems 3/5 JDs; Azure 3/5 JDs; Docker 2/5 JDs; Kubernetes 2/5 JDs; Observability 2/5 JDs; PostgreSQL 2/5 JDs; Terraform 2/5 JDs; Apache Kafka 1/5 JDs; SQL 1/5 JDs; Redis 1/5 JDs; Linux 1/5 JDs; Python 1/5 JDs; Data Pipelines 1/5 JDs"
+  },
+  {
+   "company": "Apple",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 3/5 JDs; CI/CD 3/5 JDs; Kubernetes 3/5 JDs; Terraform 2/5 JDs; Docker 1/5 JDs; JavaScript 1/5 JDs; Machine Learning 1/5 JDs; Data Pipelines 1/5 JDs; Python 1/5 JDs; PostgreSQL 1/5 JDs; Software Testing 1/5 JDs"
+  },
+  {
+   "company": "TPE, Odessa - The Product Engine",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; CI/CD 4/5 JDs; Kubernetes 4/5 JDs; Docker 4/5 JDs; Python 4/5 JDs; Redis 3/5 JDs; Elasticsearch 2/5 JDs; Git 2/5 JDs; Linux 2/5 JDs; Terraform 2/5 JDs; Azure 2/5 JDs; Observability 1/5 JDs; Google Cloud 1/5 JDs; Node.js 1/5 JDs; PostgreSQL 1/5 JDs"
+  },
+  {
+   "company": "Stuzo",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "SQL 5/5 JDs; AWS 4/5 JDs; Docker 4/5 JDs; CI/CD 4/5 JDs; Terraform 3/5 JDs; Kubernetes 3/5 JDs; Bash 2/5 JDs; GraphQL 2/5 JDs; Node.js 2/5 JDs; Python 2/5 JDs; TypeScript 2/5 JDs; React 2/5 JDs; Git 1/5 JDs; Linux 1/5 JDs; C# 1/5 JDs"
+  },
+  {
+   "company": "Blackbird Lab",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 4/5 JDs; Docker 4/5 JDs; Kubernetes 4/5 JDs; Terraform 4/5 JDs; Python 3/5 JDs; AWS 3/5 JDs; Bash 2/5 JDs; Git 2/5 JDs; Linux 2/5 JDs; Observability 2/5 JDs; PostgreSQL 2/5 JDs; JavaScript 1/5 JDs; Go 1/5 JDs; Google Cloud 1/5 JDs; Azure 1/5 JDs"
+  },
+  {
+   "company": "SoftHouseGroup",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Terraform 4/5 JDs; Azure 3/5 JDs; Kubernetes 3/5 JDs; Docker 3/5 JDs; MySQL 3/5 JDs; Python 3/5 JDs; Linux 3/5 JDs; Observability 3/5 JDs; Machine Learning 2/5 JDs; AWS 2/5 JDs; PostgreSQL 1/5 JDs; Node.js 1/5 JDs; Elasticsearch 1/5 JDs; Git 1/5 JDs; CI/CD 1/5 JDs"
+  },
+  {
+   "company": "SmartTek",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; Google Cloud 4/5 JDs; Kubernetes 4/5 JDs; Azure 3/5 JDs; Docker 3/5 JDs; Git 3/5 JDs; CI/CD 3/5 JDs; Linux 3/5 JDs; Observability 3/5 JDs; Python 2/5 JDs; SQL 2/5 JDs; Terraform 2/5 JDs; Bash 2/5 JDs; Elasticsearch 1/5 JDs; Go 1/5 JDs"
+  },
+  {
+   "company": "Skillreveal",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; CI/CD 5/5 JDs; Git 4/5 JDs; Docker 4/5 JDs; Terraform 4/5 JDs; Python 4/5 JDs; Bash 3/5 JDs; Kubernetes 3/5 JDs; Linux 3/5 JDs; Observability 3/5 JDs; Go 2/5 JDs; React 2/5 JDs; Google Cloud 2/5 JDs; Java 2/5 JDs; Azure 2/5 JDs"
+  },
+  {
+   "company": "Dedicatted",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; Azure 5/5 JDs; CI/CD 5/5 JDs; Docker 5/5 JDs; Google Cloud 5/5 JDs; Linux 5/5 JDs; Observability 4/5 JDs; Terraform 4/5 JDs; SQL 4/5 JDs; Git 3/5 JDs; Kubernetes 3/5 JDs; PostgreSQL 1/5 JDs; Redis 1/5 JDs; MySQL 1/5 JDs; Elasticsearch 1/5 JDs"
+  },
+  {
+   "company": "CNA International",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/5 JDs; Docker 4/5 JDs; Linux 4/5 JDs; Kubernetes 3/5 JDs; C# 2/5 JDs; Terraform 2/5 JDs; Observability 2/5 JDs; Bash 2/5 JDs; Python 1/5 JDs; Java 1/5 JDs; Go 1/5 JDs; Software Testing 1/5 JDs; AWS 1/5 JDs"
+  },
+  {
+   "company": "Brainberry",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 4/5 JDs; Docker 4/5 JDs; Kubernetes 4/5 JDs; Linux 4/5 JDs; Observability 4/5 JDs; Python 4/5 JDs; Bash 3/5 JDs; Apache Kafka 3/5 JDs; MongoDB 3/5 JDs; Java 3/5 JDs; Azure 3/5 JDs; MySQL 2/5 JDs; Google Cloud 2/5 JDs; CI/CD 2/5 JDs; Node.js 1/5 JDs"
+  },
+  {
+   "company": "Blackshark AI",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "template-like (near-identical JDs)",
+   "topSkills": "AWS 5/5 JDs; Azure 5/5 JDs; Kubernetes 5/5 JDs; Docker 5/5 JDs; Observability 5/5 JDs; PostgreSQL 5/5 JDs; Python 5/5 JDs; Linux 5/5 JDs; Redis 5/5 JDs; Terraform 5/5 JDs; PyTorch 3/5 JDs"
+  },
+  {
+   "company": "Aviatrix",
+   "jds": 5,
+   "location": "Global (has India postings)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; Azure 5/5 JDs; Kubernetes 5/5 JDs; Google Cloud 5/5 JDs; Python 5/5 JDs; Go 3/5 JDs; Large Language Models 2/5 JDs; CI/CD 2/5 JDs; Linux 2/5 JDs; Observability 2/5 JDs; Software Testing 2/5 JDs; Terraform 2/5 JDs"
+  },
+  {
+   "company": "AllSTARSIT Ukraine",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; CI/CD 5/5 JDs; Kubernetes 4/5 JDs; Docker 4/5 JDs; Azure 3/5 JDs; Terraform 3/5 JDs; Elasticsearch 2/5 JDs; Google Cloud 2/5 JDs; Observability 2/5 JDs; Redis 2/5 JDs; Apache Kafka 2/5 JDs; Bash 1/5 JDs; Linux 1/5 JDs; Node.js 1/5 JDs; Python 1/5 JDs"
+  },
+  {
+   "company": "Bintime",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "template-like (near-identical JDs)",
+   "topSkills": "AWS 5/5 JDs; Bash 5/5 JDs; CI/CD 5/5 JDs; Elasticsearch 5/5 JDs; Docker 5/5 JDs; Kubernetes 5/5 JDs; Redis 5/5 JDs; Linux 5/5 JDs; Terraform 5/5 JDs; MySQL 4/5 JDs; Observability 4/5 JDs; Python 4/5 JDs; Git 4/5 JDs; MongoDB 4/5 JDs; PostgreSQL 3/5 JDs"
+  },
+  {
+   "company": "Adimen",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 2/5 JDs; Docker 2/5 JDs; Azure 1/5 JDs; AWS 1/5 JDs; Bash 1/5 JDs; C++ 1/5 JDs; Git 1/5 JDs; Apache Airflow 1/5 JDs; Kubernetes 1/5 JDs; PostgreSQL 1/5 JDs; SQL 1/5 JDs; Terraform 1/5 JDs; Observability 1/5 JDs; Linux 1/5 JDs; Python 1/5 JDs"
+  },
+  {
+   "company": "Aimprosoft",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; Linux 5/5 JDs; Docker 4/5 JDs; Azure 4/5 JDs; Git 2/5 JDs; Control Systems 2/5 JDs; Python 2/5 JDs; Bash 2/5 JDs; Terraform 2/5 JDs"
+  },
+  {
+   "company": "Autodoc",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/5 JDs; Google Cloud 4/5 JDs; Kubernetes 4/5 JDs; Linux 3/5 JDs; Go 2/5 JDs; Bash 2/5 JDs; Python 2/5 JDs; Docker 1/5 JDs; Git 1/5 JDs; MongoDB 1/5 JDs; SQL 1/5 JDs; PostgreSQL 1/5 JDs; MySQL 1/5 JDs; Apache Kafka 1/5 JDs; AWS 1/5 JDs"
+  },
+  {
+   "company": "Argument staffing agency",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; Linux 4/5 JDs; Terraform 4/5 JDs; CI/CD 3/5 JDs; Kubernetes 3/5 JDs; Google Cloud 3/5 JDs; Elasticsearch 2/5 JDs; Docker 2/5 JDs; MySQL 2/5 JDs; PostgreSQL 2/5 JDs; Bash 2/5 JDs; Redis 2/5 JDs; Git 1/5 JDs; Observability 1/5 JDs; Python 1/5 JDs"
+  },
+  {
+   "company": "Apprecode",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "Kubernetes 5/5 JDs; AWS 4/5 JDs; Git 4/5 JDs; CI/CD 4/5 JDs; Docker 3/5 JDs; Linux 3/5 JDs; Terraform 3/5 JDs; Google Cloud 2/5 JDs; Python 2/5 JDs; PostgreSQL 2/5 JDs; Bash 2/5 JDs; Observability 1/5 JDs; Azure 1/5 JDs; REST APIs 1/5 JDs; Redis 1/5 JDs"
+  },
+  {
+   "company": "Trembit",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; Bash 5/5 JDs; CI/CD 5/5 JDs; Docker 5/5 JDs; Terraform 5/5 JDs; Linux 4/5 JDs; Node.js 2/5 JDs; PostgreSQL 2/5 JDs; Redis 2/5 JDs; MySQL 1/5 JDs; Python 1/5 JDs; Observability 1/5 JDs; Django 1/5 JDs; Java 1/5 JDs; React 1/5 JDs"
+  },
+  {
+   "company": "YRC",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 5/5 JDs; Kubernetes 4/5 JDs; Docker 3/5 JDs; CI/CD 3/5 JDs; MySQL 3/5 JDs; MongoDB 3/5 JDs; Linux 3/5 JDs; Azure 2/5 JDs; PostgreSQL 2/5 JDs; Google Cloud 2/5 JDs; Redis 2/5 JDs; SQL 2/5 JDs; Bash 2/5 JDs; GraphQL 1/5 JDs; Elasticsearch 1/5 JDs"
+  },
+  {
+   "company": "TalentsToday",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "AWS 4/5 JDs; Terraform 4/5 JDs; Kubernetes 3/5 JDs; CI/CD 3/5 JDs; Google Cloud 3/5 JDs; Docker 2/5 JDs; Azure 2/5 JDs; Git 2/5 JDs; Observability 2/5 JDs; Python 2/5 JDs; Linux 2/5 JDs; SQL 2/5 JDs; Elasticsearch 1/5 JDs; PostgreSQL 1/5 JDs; MongoDB 1/5 JDs"
+  },
+  {
+   "company": "TechScout.tech",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 4/5 JDs; AWS 3/5 JDs; CI/CD 3/5 JDs; Linux 3/5 JDs; Terraform 3/5 JDs; Java 2/5 JDs; Git 2/5 JDs; Azure 2/5 JDs; MySQL 2/5 JDs; PostgreSQL 2/5 JDs; TypeScript 2/5 JDs; Observability 1/5 JDs; HTML 1/5 JDs; Google Cloud 1/5 JDs; Docker 1/5 JDs"
+  },
+  {
+   "company": "3asoft",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Kubernetes 3/5 JDs; Docker 3/5 JDs; SQL 3/5 JDs; Linux 3/5 JDs; Git 2/5 JDs; Python 2/5 JDs; CI/CD 2/5 JDs; Bash 2/5 JDs; Machine Learning 1/5 JDs; Redis 1/5 JDs; MySQL 1/5 JDs; Node.js 1/5 JDs; MongoDB 1/5 JDs; Go 1/5 JDs; Software Testing 1/5 JDs"
+  },
+  {
+   "company": "2K-Group",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "CI/CD 4/5 JDs; Terraform 4/5 JDs; Kubernetes 3/5 JDs; AWS 3/5 JDs; Observability 3/5 JDs; Docker 3/5 JDs; Bash 2/5 JDs; Java 2/5 JDs; MySQL 2/5 JDs; Redis 2/5 JDs; Python 2/5 JDs; Node.js 2/5 JDs; Linux 2/5 JDs; MongoDB 2/5 JDs; Statistics 1/5 JDs"
+  },
+  {
+   "company": "Zazmic",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "inconsistent (as varied as random JDs: different teams or extraction noise)",
+   "topSkills": "Linux 5/5 JDs; Google Cloud 3/5 JDs; Docker 3/5 JDs; CI/CD 2/5 JDs; Git 2/5 JDs; Python 2/5 JDs; Observability 2/5 JDs; Bash 2/5 JDs; MySQL 1/5 JDs; Terraform 1/5 JDs; Redis 1/5 JDs; MongoDB 1/5 JDs; AWS 1/5 JDs; Kubernetes 1/5 JDs; Azure 1/5 JDs"
+  },
+  {
+   "company": "globallogic.com",
+   "jds": 5,
+   "location": "Global (no India postings in data)",
+   "consistency": "consistent",
+   "topSkills": "CI/CD 5/5 JDs; Docker 4/5 JDs; Kubernetes 4/5 JDs; AWS 3/5 JDs; Bash 3/5 JDs; Linux 3/5 JDs; Python 3/5 JDs; Git 2/5 JDs; Terraform 2/5 JDs; Observability 2/5 JDs; MongoDB 1/5 JDs; Software Testing 1/5 JDs; Elasticsearch 1/5 JDs; Azure 1/5 JDs; Control Systems 1/5 JDs"
+  },
+  {
+   "company": "Zscaler",
+   "jds": 5,
+   "location": "Global (has India postings)",
+   "consistency": "consistent",
+   "topSkills": "AWS 5/5 JDs; Git 4/5 JDs; Terraform 4/5 JDs; Kubernetes 3/5 JDs; Python 3/5 JDs; Observability 3/5 JDs; CI/CD 3/5 JDs; Go 2/5 JDs; Linux 2/5 JDs; Google Cloud 2/5 JDs; Large Language Models 1/5 JDs; PostgreSQL 1/5 JDs; Docker 1/5 JDs; SQL 1/5 JDs; Azure 1/5 JDs"
+  }
+ ],
+ "indiaEmployers": {
+  "withAtLeast5": 1,
+  "list": [
+   {
+    "company": "Bosch Group",
+    "indiaJds": 9,
+    "topSkills": "CI/CD 7/9 JDs; Azure 7/9 JDs; Docker 7/9 JDs; Kubernetes 6/9 JDs; AWS 5/9 JDs; Git 5/9 JDs; Terraform 5/9 JDs; Linux 5/9 JDs; Observability 4/9 JDs; Python 4/9 JDs"
+   },
+   {
+    "company": "Capco",
+    "indiaJds": 3,
+    "topSkills": "AWS 3/3 JDs; Terraform 3/3 JDs; CI/CD 2/3 JDs; Azure 2/3 JDs; Kubernetes 2/3 JDs; Git 2/3 JDs; Google Cloud 2/3 JDs; Docker 2/3 JDs; Observability 2/3 JDs; Python 2/3 JDs"
+   },
+   {
+    "company": "Nice",
+    "indiaJds": 3,
+    "topSkills": "AWS 3/3 JDs; Linux 3/3 JDs; Bash 2/3 JDs; CI/CD 2/3 JDs; Git 2/3 JDs; Kubernetes 2/3 JDs; Docker 2/3 JDs; Azure 2/3 JDs; Terraform 2/3 JDs; Python 2/3 JDs"
+   },
+   {
+    "company": "ServiceNow",
+    "indiaJds": 3,
+    "topSkills": "AWS 3/3 JDs; CI/CD 3/3 JDs; Azure 2/3 JDs; AI Agents 2/3 JDs; Kubernetes 2/3 JDs; Go 2/3 JDs; Terraform 2/3 JDs; Python 2/3 JDs; Git 1/3 JDs; Inference Optimization 1/3 JDs"
+   },
+   {
+    "company": "Zscaler",
+    "indiaJds": 3,
+    "topSkills": "AWS 3/3 JDs; Terraform 3/3 JDs; Google Cloud 2/3 JDs; CI/CD 2/3 JDs; Kubernetes 2/3 JDs; Git 2/3 JDs; Observability 2/3 JDs; Azure 1/3 JDs; Linux 1/3 JDs; PostgreSQL 1/3 JDs"
+   }
+  ],
+  "note": "Staffing firms and anonymised posters excluded (staffing audit 2026-12-01)."
+ }
+}
