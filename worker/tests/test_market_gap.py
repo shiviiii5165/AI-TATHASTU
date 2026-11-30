@@ -72,6 +72,44 @@ class MarketGap(unittest.TestCase):
         self.assertIn("Early estimate", text)
         self.assertIn("[to be filled]", text)
 
+    def test_evidence_labels_and_two_readiness_views(self):
+        student = [
+            {"name": "Python", "evidenceState": "demonstrated", "evidence": [{"source": "github"}]},
+            {"name": "SQL", "evidenceState": "claimed", "evidence": [{"source": "resume"}]},
+            {"name": "PyTorch", "evidenceState": "unverified"},
+            {"name": "Machine Learning", "evidenceState": "claimed", "credential": "verified"},
+        ]
+        g = market_gap.gap("demo_role", student)
+        ev = {r["skill"]: r["evidence"] for r in g["required"]["mustHave"] + g["required"]["strongPreference"]}
+        self.assertEqual(ev, {"Machine Learning": "verified", "Python": "demonstrated", "PyTorch": "claimed", "SQL": "claimed"})
+        self.assertEqual(g["readiness"]["present"]["count"], 4)
+        self.assertEqual(g["readiness"]["demonstrated"]["count"], 2)       # presence is not proof
+        self.assertLess(g["readiness"]["demonstrated"]["weighted"], g["readiness"]["present"]["weighted"])
+        self.assertEqual({r["skill"] for r in g["claimedOnly"]}, {"PyTorch", "SQL"})
+        self.assertIn("Not a hiring probability", g["readiness"]["method"])
+
+    def test_strongest_evidence_wins_and_implied_is_labelled(self):
+        g = market_gap.gap("demo_role", [{"name": "PyTorch", "evidenceState": "claimed"}, {"name": "PyTorch", "evidenceState": "demonstrated"}])
+        torch = next(s for s in g["required"]["strongPreference"] if s["skill"] == "PyTorch")
+        ml = next(s for s in g["required"]["mustHave"] if s["skill"] == "Machine Learning")
+        self.assertEqual(torch["evidence"], "demonstrated")
+        self.assertEqual((ml["evidence"], ml["via"]), ("inferred", "implied"))
+
+    def test_roadmap_orders_missing_core_first_and_lists_proof(self):
+        g = market_gap.gap("demo_role", ["SQL"])
+        rm = g["roadmap"]
+        self.assertEqual([s["skill"] for s in rm["core"]][:2], ["Machine Learning", "Python"])
+        self.assertEqual([p["skill"] for p in rm["proof"]], ["SQL"])
+        self.assertIn("method", rm)
+
+    def test_low_data_profiles_show_counts(self):
+        low = {**FIXTURE, "dataQuality": {"tier": "low"}, "skills": [{**s, "jds": 7, "of": 40} for s in FIXTURE["skills"]]}
+        (Path(self.tmp.name) / "demo_role.v1.3.json").write_text(json.dumps({**low, "version": "1.3"}), encoding="utf-8")
+        market_gap.load_profile.cache_clear()
+        g = market_gap.gap("demo_role", ["Python"])
+        self.assertEqual(g["required"]["mustHave"][0]["share"], "7 of 40 JDs")
+        self.assertIn("Low data", market_gap.render_text(g))
+
     def test_unknown_role_and_for_roles(self):
         self.assertIsNone(market_gap.gap("nope", ["Python"]))
         self.assertEqual(list(market_gap.for_roles(["nope", "demo_role"], ["Python"])), ["demo_role"])

@@ -1,17 +1,45 @@
 {
  "role": "ml_engineer",
  "roleLabel": "ML Engineer",
- "profileVersion": "1.2",
- "basis": "2,498 deduplicated JDs from 1,567 companies",
+ "profileVersion": "1.3",
+ "basis": "3,288 deduplicated JDs from 1,925 companies",
+ "dataQuality": {
+  "tier": "normal",
+  "ownFullTextJds": 3288,
+  "ownJdsAllText": 4403,
+  "companies": 1925,
+  "duplicatesRemoved": 166,
+  "sourceMix": {
+   "kaggle_naukri_2026": 0.196,
+   "hf_djinni_2023_2026": 0.15,
+   "naukri_ds_dump": 0.147,
+   "hf_djinni_en_2020_2023": 0.122,
+   "hn_whoishiring": 0.094,
+   "ats_greenhouse": 0.086,
+   "official_careers": 0.047,
+   "careers_amazon": 0.04
+  },
+  "topSourceShare": 0.196,
+  "warnings": [],
+  "timeSpan": [
+   2018,
+   2026
+  ]
+ },
  "required": {
   "total": 10,
   "have": 5,
+  "demonstrated": 2,
   "mustHave": [
    {
     "skill": "Machine Learning",
-    "companyShare": 0.952,
-    "share": "95%",
+    "band": "core",
+    "companyShare": 0.9214,
+    "share": "92%",
+    "requiredContextShare": 0.988,
+    "kind": "concept",
     "have": true,
+    "evidence": "inferred",
     "via": "implied",
     "impliedBy": [
      "Deep Learning",
@@ -20,114 +48,232 @@
    },
    {
     "skill": "Python",
-    "companyShare": 0.6864,
-    "share": "69%",
+    "band": "core",
+    "companyShare": 0.6787,
+    "share": "68%",
+    "requiredContextShare": 0.884,
+    "kind": "language",
     "have": true,
+    "evidence": "demonstrated",
     "via": "direct"
    }
   ],
   "strongPreference": [
    {
     "skill": "PyTorch",
-    "companyShare": 0.3428,
+    "band": "secondary",
+    "companyShare": 0.3369,
     "share": "34%",
+    "requiredContextShare": 0.849,
+    "kind": "framework",
     "have": true,
+    "evidence": "demonstrated",
     "via": "direct"
    },
    {
     "skill": "Statistics",
-    "companyShare": 0.2922,
+    "band": "secondary",
+    "companyShare": 0.2886,
     "share": "29%",
+    "requiredContextShare": 0.887,
+    "kind": "concept",
     "have": false,
+    "evidence": null,
+    "via": null
+   },
+   {
+    "skill": "AWS",
+    "band": "secondary",
+    "companyShare": 0.2877,
+    "share": "29%",
+    "requiredContextShare": 0.822,
+    "kind": "platform",
+    "have": false,
+    "evidence": null,
     "via": null
    },
    {
     "skill": "TensorFlow",
-    "companyShare": 0.2806,
+    "band": "secondary",
+    "companyShare": 0.284,
     "share": "28%",
+    "requiredContextShare": 0.827,
+    "kind": "framework",
     "have": true,
+    "evidence": "claimed",
     "via": "direct"
    },
    {
-    "skill": "AWS",
-    "companyShare": 0.2684,
-    "share": "27%",
-    "have": false,
-    "via": null
-   },
-   {
     "skill": "Deep Learning",
-    "companyShare": 0.2657,
-    "share": "27%",
+    "band": "secondary",
+    "companyShare": 0.2601,
+    "share": "26%",
+    "requiredContextShare": 0.909,
+    "kind": "concept",
     "have": true,
+    "evidence": "claimed",
     "via": "direct"
    },
    {
     "skill": "SQL",
-    "companyShare": 0.2404,
+    "band": "secondary",
+    "companyShare": 0.2433,
     "share": "24%",
+    "requiredContextShare": 0.822,
+    "kind": "language",
     "have": false,
+    "evidence": null,
     "via": null
    },
    {
     "skill": "Large Language Models",
-    "companyShare": 0.2183,
-    "share": "22%",
+    "band": "secondary",
+    "companyShare": 0.233,
+    "share": "23%",
+    "requiredContextShare": 0.918,
+    "kind": "concept",
     "have": false,
+    "evidence": null,
     "via": null
    },
    {
-    "skill": "Model Deployment",
-    "companyShare": 0.2064,
-    "share": "21%",
+    "skill": "Natural Language Processing",
+    "band": "secondary",
+    "companyShare": 0.2047,
+    "share": "20%",
+    "requiredContextShare": 0.906,
+    "kind": "concept",
     "have": false,
+    "evidence": null,
     "via": null
    }
   ]
  },
+ "readiness": {
+  "present": {
+   "count": 5,
+   "of": 10,
+   "weighted": 0.664
+  },
+  "demonstrated": {
+   "count": 2,
+   "of": 10,
+   "weighted": 0.272
+  },
+  "byEvidence": {
+   "verified": 0,
+   "demonstrated": 2,
+   "claimed": 2,
+   "inferred": 1
+  },
+  "method": "weighted = sum of company shares of required skills you have / sum over all required skills; 'demonstrated' counts only demonstrated or verified evidence. Not a hiring probability."
+ },
  "missing": [
   {
    "skill": "Statistics",
-   "companyShare": 0.2922,
+   "band": "secondary",
+   "companyShare": 0.2886,
    "share": "29%",
+   "requiredContextShare": 0.887,
+   "kind": "concept",
    "have": false,
+   "evidence": null,
    "via": null
   },
   {
    "skill": "AWS",
-   "companyShare": 0.2684,
-   "share": "27%",
+   "band": "secondary",
+   "companyShare": 0.2877,
+   "share": "29%",
+   "requiredContextShare": 0.822,
+   "kind": "platform",
    "have": false,
+   "evidence": null,
    "via": null
   },
   {
    "skill": "SQL",
-   "companyShare": 0.2404,
+   "band": "secondary",
+   "companyShare": 0.2433,
    "share": "24%",
+   "requiredContextShare": 0.822,
+   "kind": "language",
    "have": false,
+   "evidence": null,
    "via": null
   },
   {
    "skill": "Large Language Models",
-   "companyShare": 0.2183,
-   "share": "22%",
+   "band": "secondary",
+   "companyShare": 0.233,
+   "share": "23%",
+   "requiredContextShare": 0.918,
+   "kind": "concept",
    "have": false,
+   "evidence": null,
    "via": null
   },
   {
-   "skill": "Model Deployment",
-   "companyShare": 0.2064,
-   "share": "21%",
+   "skill": "Natural Language Processing",
+   "band": "secondary",
+   "companyShare": 0.2047,
+   "share": "20%",
+   "requiredContextShare": 0.906,
+   "kind": "concept",
    "have": false,
+   "evidence": null,
    "via": null
+  }
+ ],
+ "claimedOnly": [
+  {
+   "skill": "Machine Learning",
+   "band": "core",
+   "companyShare": 0.9214,
+   "share": "92%",
+   "requiredContextShare": 0.988,
+   "kind": "concept",
+   "have": true,
+   "evidence": "inferred",
+   "via": "implied",
+   "impliedBy": [
+    "Deep Learning",
+    "PyTorch"
+   ]
+  },
+  {
+   "skill": "TensorFlow",
+   "band": "secondary",
+   "companyShare": 0.284,
+   "share": "28%",
+   "requiredContextShare": 0.827,
+   "kind": "framework",
+   "have": true,
+   "evidence": "claimed",
+   "via": "direct"
+  },
+  {
+   "skill": "Deep Learning",
+   "band": "secondary",
+   "companyShare": 0.2601,
+   "share": "26%",
+   "requiredContextShare": 0.909,
+   "kind": "concept",
+   "have": true,
+   "evidence": "claimed",
+   "via": "direct"
   }
  ],
  "alsoHave": [
   {
    "skill": "Docker",
-   "companyShare": 0.1481,
+   "band": "niche",
+   "companyShare": 0.1478,
    "share": "15%",
+   "requiredContextShare": 0.796,
+   "kind": "tool",
    "have": true,
+   "evidence": "claimed",
    "via": "direct"
   }
  ],
@@ -135,36 +281,36 @@
   "have": [],
   "top": [
    {
-    "skill": "Motion Planning",
-    "odds": 7.5
+    "skill": "Large Language Models",
+    "odds": 2.4
    },
    {
-    "skill": "JAX",
-    "odds": 6.9
-   },
-   {
-    "skill": "Vision-Language Models",
-    "odds": 4.6
-   },
-   {
-    "skill": "Graph Neural Networks",
-    "odds": 3.4
-   },
-   {
-    "skill": "Triton Inference Server",
-    "odds": 3.2
-   },
-   {
-    "skill": "LLM Evaluation",
-    "odds": 3.1
+    "skill": "Generative AI",
+    "odds": 3.3
    },
    {
     "skill": "C++",
-    "odds": 3.1
+    "odds": 3.9
    },
    {
-    "skill": "Embeddings",
-    "odds": 3.0
+    "skill": "AI Agents",
+    "odds": 2.9
+   },
+   {
+    "skill": "Model Evaluation",
+    "odds": 2.4
+   },
+   {
+    "skill": "Java",
+    "odds": 2.0
+   },
+   {
+    "skill": "System Design",
+    "odds": 5.8
+   },
+   {
+    "skill": "Fine-tuning",
+    "odds": 1.7
    }
   ],
   "note": "Demanded by top global and top-tier India product companies. Higher India pay is NOT proven."
@@ -173,40 +319,52 @@
   "major": [
    {
     "skill": "Large Language Models",
-    "before": "10%",
-    "after": "34%",
-    "changePoints": 24
+    "before": "11%",
+    "after": "36%",
+    "changePoints": 25
    },
    {
     "skill": "AI Agents",
-    "before": "1%",
-    "after": "19%",
-    "changePoints": 18
+    "before": "0%",
+    "after": "21%",
+    "changePoints": 20
    },
    {
     "skill": "Generative AI",
-    "before": "4%",
-    "after": "18%",
-    "changePoints": 14
+    "before": "5%",
+    "after": "23%",
+    "changePoints": 18
+   },
+   {
+    "skill": "Model Evaluation",
+    "before": "5%",
+    "after": "16%",
+    "changePoints": 11
+   },
+   {
+    "skill": "MLOps",
+    "before": "10%",
+    "after": "21%",
+    "changePoints": 11
    },
    {
     "skill": "Model Deployment",
     "before": "12%",
     "after": "23%",
-    "changePoints": 12
-   },
-   {
-    "skill": "Model Evaluation",
-    "before": "5%",
-    "after": "15%",
-    "changePoints": 10
+    "changePoints": 11
    }
   ],
   "watch": [
    {
     "skill": "Fine-tuning",
-    "before": "6%",
-    "after": "15%",
+    "before": "7%",
+    "after": "17%",
+    "changePoints": 10
+   },
+   {
+    "skill": "C++",
+    "before": "11%",
+    "after": "19%",
     "changePoints": 9
    },
    {
@@ -216,50 +374,32 @@
     "changePoints": 9
    },
    {
-    "skill": "MLOps",
-    "before": "10%",
-    "after": "18%",
-    "changePoints": 8
-   },
-   {
-    "skill": "JAX",
-    "before": "0%",
-    "after": "8%",
-    "changePoints": 8
-   },
-   {
-    "skill": "Data Pipelines",
-    "before": "13%",
-    "after": "21%",
+    "skill": "System Design",
+    "before": "2%",
+    "after": "10%",
     "changePoints": 8
    },
    {
     "skill": "Retrieval-Augmented Generation",
-    "before": "1%",
-    "after": "8%",
-    "changePoints": 7
-   },
-   {
-    "skill": "Distributed Training",
-    "before": "1%",
-    "after": "8%",
-    "changePoints": 7
-   },
-   {
-    "skill": "Feature Engineering",
-    "before": "7%",
-    "after": "14%",
+    "before": "2%",
+    "after": "9%",
     "changePoints": 7
    },
    {
     "skill": "Inference Optimization",
     "before": "1%",
     "after": "8%",
-    "changePoints": 6
+    "changePoints": 7
    },
    {
-    "skill": "C++",
-    "before": "11%",
+    "skill": "JAX",
+    "before": "0%",
+    "after": "7%",
+    "changePoints": 7
+   },
+   {
+    "skill": "Data Pipelines",
+    "before": "12%",
     "after": "18%",
     "changePoints": 6
    },
@@ -270,21 +410,33 @@
     "changePoints": 6
    },
    {
-    "skill": "Experimental Design",
-    "before": "3%",
-    "after": "9%",
-    "changePoints": 6
-   },
-   {
     "skill": "Embeddings",
     "before": "1%",
     "after": "7%",
     "changePoints": 6
    },
    {
-    "skill": "Model Monitoring",
-    "before": "2%",
+    "skill": "Distributed Training",
+    "before": "1%",
     "after": "7%",
+    "changePoints": 6
+   },
+   {
+    "skill": "Reinforcement Learning",
+    "before": "4%",
+    "after": "9%",
+    "changePoints": 5
+   },
+   {
+    "skill": "Java",
+    "before": "9%",
+    "after": "14%",
+    "changePoints": 5
+   },
+   {
+    "skill": "Recommender Systems",
+    "before": "3%",
+    "after": "8%",
     "changePoints": 5
    }
   ]
@@ -293,19 +445,13 @@
   {
    "skill": "Keras",
    "before": "9%",
-   "after": "2%",
-   "changePoints": -7
+   "after": "3%",
+   "changePoints": -6
   },
   {
    "skill": "Natural Language Processing",
-   "before": "21%",
-   "after": "14%",
-   "changePoints": -7
-  },
-  {
-   "skill": "Data Structures and Algorithms",
-   "before": "10%",
-   "after": "5%",
+   "before": "22%",
+   "after": "17%",
    "changePoints": -5
   },
   {
@@ -315,15 +461,9 @@
    "changePoints": -5
   },
   {
-   "skill": "Computer Vision",
-   "before": "14%",
-   "after": "10%",
-   "changePoints": -5
-  },
-  {
-   "skill": "OpenCV",
-   "before": "4%",
-   "after": "0%",
+   "skill": "scikit-learn",
+   "before": "15%",
+   "after": "11%",
    "changePoints": -4
   },
   {
@@ -333,113 +473,474 @@
    "changePoints": -4
   },
   {
-   "skill": "scikit-learn",
-   "before": "15%",
-   "after": "12%",
-   "changePoints": -3
+   "skill": "NoSQL",
+   "before": "6%",
+   "after": "2%",
+   "changePoints": -4
+  },
+  {
+   "skill": "OpenCV",
+   "before": "4%",
+   "after": "0%",
+   "changePoints": -4
+  },
+  {
+   "skill": "Agile",
+   "before": "11%",
+   "after": "7%",
+   "changePoints": -4
   },
   {
    "skill": "NumPy",
    "before": "8%",
-   "after": "6%",
-   "changePoints": -2
+   "after": "5%",
+   "changePoints": -3
   },
   {
-   "skill": "Django",
-   "before": "2%",
-   "after": "0%",
-   "changePoints": -2
+   "skill": "Pandas",
+   "before": "10%",
+   "after": "7%",
+   "changePoints": -3
   }
  ],
  "editorialNotes": null,
  "package": {
   "role": {
-   "rows": 95,
-   "companies": 76,
+   "rows": 178,
+   "companies": 141,
    "shown": true,
    "earlyEstimate": false,
-   "p25": 11.2,
-   "p50": 19.0,
-   "p75": 27.2
+   "p25": 10.0,
+   "p50": 16.8,
+   "p75": 25.0
   },
   "pooledLevels": true,
   "byExperience": {
    "0-2 yrs": {
-    "rows": 20,
-    "companies": 19,
-    "shown": true,
-    "earlyEstimate": true,
-    "p25": 7.5,
-    "p50": 10.5,
-    "p75": 17.6
-   },
-   "3-5 yrs": {
-    "rows": 47,
-    "companies": 44,
+    "rows": 45,
+    "companies": 42,
     "shown": true,
     "earlyEstimate": false,
-    "p25": 10.9,
-    "p50": 18.0,
+    "p25": 5.0,
+    "p50": 8.0,
+    "p75": 15.0
+   },
+   "3-5 yrs": {
+    "rows": 87,
+    "companies": 74,
+    "shown": true,
+    "earlyEstimate": false,
+    "p25": 11.0,
+    "p50": 15.5,
     "p75": 22.5
    },
    "6+ yrs": {
-    "rows": 28,
-    "companies": 24,
-    "shown": false,
-    "earlyEstimate": false
+    "rows": 46,
+    "companies": 39,
+    "shown": true,
+    "earlyEstimate": false,
+    "p25": 20.0,
+    "p50": 26.4,
+    "p75": 35.8
    }
-  }
+  },
+  "method": "clean India salary rows of own JDs (not 'Unpaid', >= 1 LPA, no internships); P25/P50/P75 of range midpoint"
  },
  "companyFit": [
   {
    "type": "tier1",
    "label": "Product — Tier 1 (big tech / frontier labs / top India product)",
-   "fit": 0.535,
-   "basis": "top 15 skills of 434 JDs"
-  },
-  {
-   "type": "tier2",
-   "label": "Product — Tier 2 (AI-first / funded product)",
-   "fit": 0.52,
-   "basis": "top 15 skills of 55 JDs"
+   "fit": 0.481,
+   "basis": "top 15 skills of 760 JDs"
   },
   {
    "type": "tier3",
    "label": "IT services & consulting",
-   "fit": 0.398,
-   "basis": "top 15 skills of 24 JDs"
+   "fit": 0.474,
+   "basis": "top 15 skills of 44 JDs"
+  },
+  {
+   "type": "tier2",
+   "label": "Product — Tier 2 (AI-first / funded product)",
+   "fit": 0.468,
+   "basis": "top 15 skills of 58 JDs"
   }
  ],
+ "specialisations": [
+  {
+   "name": "PyTorch / TensorFlow / Deep Learning",
+   "skills": [
+    "PyTorch",
+    "TensorFlow",
+    "Deep Learning",
+    "scikit-learn",
+    "Computer Vision",
+    "Pandas",
+    "NumPy",
+    "Time Series Analysis",
+    "Keras"
+   ],
+   "have": [
+    "PyTorch",
+    "TensorFlow",
+    "Deep Learning"
+   ],
+   "missing": [
+    "scikit-learn",
+    "Computer Vision",
+    "Pandas",
+    "NumPy",
+    "Time Series Analysis",
+    "Keras"
+   ],
+   "fit": 0.333,
+   "jds": 1228
+  },
+  {
+   "name": "AWS / Data Pipelines / Google Cloud",
+   "skills": [
+    "AWS",
+    "Data Pipelines",
+    "Google Cloud",
+    "Azure",
+    "Apache Spark",
+    "Docker",
+    "CI/CD",
+    "Kubernetes",
+    "Git",
+    "Java",
+    "Agile",
+    "C++",
+    "Databricks",
+    "Apache Airflow",
+    "MLflow",
+    "Hadoop",
+    "Apache Kafka",
+    "Linux",
+    "Software Testing",
+    "NoSQL",
+    "Scala",
+    "Data Modeling",
+    "PostgreSQL",
+    "Microservices"
+   ],
+   "have": [
+    "Docker"
+   ],
+   "missing": [
+    "AWS",
+    "Data Pipelines",
+    "Google Cloud",
+    "Azure",
+    "Apache Spark",
+    "CI/CD",
+    "Kubernetes",
+    "Git",
+    "Java",
+    "Agile",
+    "C++",
+    "Databricks",
+    "Apache Airflow",
+    "MLflow",
+    "Hadoop",
+    "Apache Kafka",
+    "Linux",
+    "Software Testing",
+    "NoSQL",
+    "Scala",
+    "Data Modeling",
+    "PostgreSQL",
+    "Microservices"
+   ],
+   "fit": 0.042,
+   "jds": 1560
+  },
+  {
+   "name": "Large Language Models / Natural Language Processing / Model Deployment",
+   "skills": [
+    "Large Language Models",
+    "Natural Language Processing",
+    "Model Deployment",
+    "MLOps",
+    "Generative AI",
+    "Fine-tuning",
+    "Model Evaluation",
+    "AI Agents",
+    "Data Structures and Algorithms",
+    "Retrieval-Augmented Generation",
+    "On-device ML",
+    "Observability",
+    "Recommender Systems",
+    "Model Monitoring",
+    "Reinforcement Learning",
+    "Prompt Engineering",
+    "Embeddings"
+   ],
+   "have": [],
+   "missing": [
+    "Large Language Models",
+    "Natural Language Processing",
+    "Model Deployment",
+    "MLOps",
+    "Generative AI",
+    "Fine-tuning",
+    "Model Evaluation",
+    "AI Agents",
+    "Data Structures and Algorithms",
+    "Retrieval-Augmented Generation",
+    "On-device ML",
+    "Observability",
+    "Recommender Systems",
+    "Model Monitoring",
+    "Reinforcement Learning",
+    "Prompt Engineering",
+    "Embeddings"
+   ],
+   "fit": 0.0,
+   "jds": 1423
+  },
+  {
+   "name": "Statistics / SQL / Data Preparation",
+   "skills": [
+    "Statistics",
+    "SQL",
+    "Data Preparation",
+    "Feature Engineering",
+    "R",
+    "Experimental Design",
+    "Data Visualization",
+    "A/B Testing"
+   ],
+   "have": [],
+   "missing": [
+    "Statistics",
+    "SQL",
+    "Data Preparation",
+    "Feature Engineering",
+    "R",
+    "Experimental Design",
+    "Data Visualization",
+    "A/B Testing"
+   ],
+   "fit": 0.0,
+   "jds": 735
+  }
+ ],
+ "roadmap": {
+  "foundations": [],
+  "core": [
+   {
+    "skill": "Statistics",
+    "why": "strong preference: asked by 20-50% of companies",
+    "share": "29%",
+    "band": "secondary",
+    "requiredContextShare": 0.887,
+    "priority": 0.1634,
+    "prerequisites": [],
+    "proof": "Ship a small project or repository that uses Statistics for a real task and link it to your profile."
+   },
+   {
+    "skill": "AWS",
+    "why": "strong preference: asked by 20-50% of companies",
+    "share": "29%",
+    "band": "secondary",
+    "requiredContextShare": 0.822,
+    "priority": 0.1573,
+    "prerequisites": [],
+    "proof": "Ship a small project or repository that uses AWS for a real task and link it to your profile."
+   },
+   {
+    "skill": "Large Language Models",
+    "why": "strong preference: asked by 20-50% of companies",
+    "share": "23%",
+    "band": "secondary",
+    "requiredContextShare": 0.918,
+    "priority": 0.1341,
+    "prerequisites": [],
+    "proof": "Ship a small project or repository that uses Large Language Models for a real task and link it to your profile."
+   },
+   {
+    "skill": "SQL",
+    "why": "strong preference: asked by 20-50% of companies",
+    "share": "24%",
+    "band": "secondary",
+    "requiredContextShare": 0.822,
+    "priority": 0.133,
+    "prerequisites": [],
+    "proof": "Ship a small project or repository that uses SQL for a real task and link it to your profile."
+   },
+   {
+    "skill": "Natural Language Processing",
+    "why": "strong preference: asked by 20-50% of companies",
+    "share": "20%",
+    "band": "secondary",
+    "requiredContextShare": 0.906,
+    "priority": 0.117,
+    "prerequisites": [],
+    "proof": "Ship a small project or repository that uses Natural Language Processing for a real task and link it to your profile."
+   }
+  ],
+  "tools": [
+   {
+    "skill": "Google Cloud",
+    "why": "platform used in this role's JDs",
+    "share": "18%",
+    "band": "niche",
+    "requiredContextShare": 0.79,
+    "priority": 0.0399,
+    "prerequisites": [],
+    "proof": "Ship a small project or repository that uses Google Cloud for a real task and link it to your profile."
+   },
+   {
+    "skill": "scikit-learn",
+    "why": "framework used in this role's JDs",
+    "share": "17%",
+    "band": "niche",
+    "requiredContextShare": 0.802,
+    "priority": 0.038,
+    "prerequisites": [],
+    "proof": "Ship a small project or repository that uses scikit-learn for a real task and link it to your profile."
+   },
+   {
+    "skill": "Azure",
+    "why": "platform used in this role's JDs",
+    "share": "16%",
+    "band": "niche",
+    "requiredContextShare": 0.734,
+    "priority": 0.034,
+    "prerequisites": [],
+    "proof": "Ship a small project or repository that uses Azure for a real task and link it to your profile."
+   },
+   {
+    "skill": "Apache Spark",
+    "why": "framework used in this role's JDs",
+    "share": "15%",
+    "band": "niche",
+    "requiredContextShare": 0.786,
+    "priority": 0.0343,
+    "prerequisites": [],
+    "proof": "Ship a small project or repository that uses Apache Spark for a real task and link it to your profile."
+   },
+   {
+    "skill": "Kubernetes",
+    "why": "platform used in this role's JDs",
+    "share": "13%",
+    "band": "niche",
+    "requiredContextShare": 0.806,
+    "priority": 0.03,
+    "prerequisites": [],
+    "proof": "Ship a small project or repository that uses Kubernetes for a real task and link it to your profile."
+   }
+  ],
+  "projects": [
+   {
+    "title": "PyTorch / TensorFlow / Deep Learning project",
+    "uses": [
+     "PyTorch",
+     "TensorFlow",
+     "Deep Learning",
+     "scikit-learn"
+    ],
+    "why": "these skills appear together in 1228 JDs of this role",
+    "builds": [
+     "scikit-learn",
+     "Computer Vision",
+     "Pandas"
+    ]
+   }
+  ],
+  "specialisation": {
+   "name": "PyTorch / TensorFlow / Deep Learning",
+   "skills": [
+    "PyTorch",
+    "TensorFlow",
+    "Deep Learning",
+    "scikit-learn",
+    "Computer Vision",
+    "Pandas",
+    "NumPy",
+    "Time Series Analysis",
+    "Keras"
+   ],
+   "have": [
+    "PyTorch",
+    "TensorFlow",
+    "Deep Learning"
+   ],
+   "missing": [
+    "scikit-learn",
+    "Computer Vision",
+    "Pandas",
+    "NumPy",
+    "Time Series Analysis",
+    "Keras"
+   ],
+   "fit": 0.333,
+   "jds": 1228
+  },
+  "proof": [
+   {
+    "skill": "Machine Learning",
+    "evidence": "inferred",
+    "action": "Add a repository, notebook, certificate or project write-up that shows this skill in use."
+   },
+   {
+    "skill": "TensorFlow",
+    "evidence": "claimed",
+    "action": "Add a repository, notebook, certificate or project write-up that shows this skill in use."
+   },
+   {
+    "skill": "Deep Learning",
+    "evidence": "claimed",
+    "action": "Add a repository, notebook, certificate or project write-up that shows this skill in use."
+   }
+  ],
+  "method": "core = missing required skills by priority (share x band weight x stated-as-required); tools = most demanded niche tools/frameworks you lack; specialisation = the role's co-occurrence track you already cover best; proof = required skills you only claim."
+ },
  "topToAdd": [
   {
    "skill": "Statistics",
-   "companyShare": 0.2922,
+   "band": "secondary",
+   "companyShare": 0.2886,
    "share": "29%",
+   "requiredContextShare": 0.887,
+   "kind": "concept",
    "have": false,
+   "evidence": null,
    "via": null
   },
   {
    "skill": "AWS",
-   "companyShare": 0.2684,
-   "share": "27%",
+   "band": "secondary",
+   "companyShare": 0.2877,
+   "share": "29%",
+   "requiredContextShare": 0.822,
+   "kind": "platform",
    "have": false,
+   "evidence": null,
    "via": null
   },
   {
    "skill": "SQL",
-   "companyShare": 0.2404,
+   "band": "secondary",
+   "companyShare": 0.2433,
    "share": "24%",
+   "requiredContextShare": 0.822,
+   "kind": "language",
    "have": false,
+   "evidence": null,
    "via": null
   }
  ],
+ "relatedRoleEstimate": null,
  "notShown": [
   "Package uplift per skill: not shown (too few salary JDs).",
   "Tier-level package: disabled (data insufficient)."
  ],
  "notes": [
   "Shares overlap where a child skill implies its parent (e.g. Feature Engineering -> Data Preparation, DeepSpeed -> Distributed Training). Do not sum shares as independent.",
-  "Premium = top global and top-tier India product-company demand; higher India pay NOT proven.",
-  "Feature Engineering under review: DeBERTa validation pending."
+  "Premium = over-represented in Tier-1 / top-pay JDs; higher India pay NOT proven.",
+  "Demand = share of the role's OWN unique full-text JDs; one JD counts once per skill.",
+  "requiredContextShare = share of the JDs mentioning a skill that state it as required (not 'plus/preferred')."
  ]
 }

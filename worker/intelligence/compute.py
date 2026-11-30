@@ -354,7 +354,7 @@ def process_compute_intelligence(conn: Any, job: Job) -> None:
     gaps = primary_eris["breakdown"]["gaps"] if primary_eris else []
     recent = sorted((r for r in repos if r["last_commit_at"]), key=lambda r: r["last_commit_at"], reverse=True)[:5]
     # Skills vs the JD-derived market profile per target role (deterministic; any source counts, no evidence gating).
-    market = market_gap.for_roles(roles, [s["name"] for s in intelligence["skills"]])
+    market = market_gap.for_roles(roles, intelligence["skills"])  # full records: evidence labels travel with each skill
     primary_market = market.get(roles[0]) if roles else None
     widget_list = widgets.score_widgets(
         priorities=persona_intents(persona, state),

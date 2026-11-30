@@ -422,14 +422,35 @@ export type ProfileViewDoc = {
   widgets: ScoredWidget[];
 };
 
+export type MarketGapEvidence = "verified" | "demonstrated" | "claimed" | "inferred";
 export type MarketGapSkill = {
   skill: string;
   share: string;
   companyShare: number;
+  band?: string;
   have: boolean;
+  /** Strongest evidence for this skill; null when missing. Presence is not proven proficiency. */
+  evidence?: MarketGapEvidence | null;
   via: "direct" | "implied" | null;
   impliedBy?: string[];
+  sources?: string[];
   underReview?: string;
+};
+export type MarketGapReadiness = {
+  present: { count: number; of: number; weighted: number };
+  demonstrated: { count: number; of: number; weighted: number };
+  byEvidence: Record<MarketGapEvidence, number>;
+  method: string;
+};
+export type MarketGapStep = { skill: string; why: string; share: string; prerequisites?: string[]; proof?: string };
+export type MarketGapRoadmap = {
+  foundations: MarketGapStep[];
+  core: MarketGapStep[];
+  tools: MarketGapStep[];
+  projects: { title: string; uses: string[]; why: string; builds: string[] }[];
+  specialisation: { name: string; skills: string[]; have: string[]; missing: string[]; fit: number; jds: number } | null;
+  proof: { skill: string; evidence: MarketGapEvidence; action: string }[];
+  method: string;
 };
 export type MarketGapTrend = { skill: string; before: string; after: string; changePoints: number };
 export type MarketGapCell = { rows: number; companies: number; shown: boolean; earlyEstimate?: boolean; p25?: number; p50?: number; p75?: number };
@@ -438,7 +459,11 @@ export type MarketGap = {
   roleLabel: string;
   profileVersion: string;
   basis: string;
-  required: { total: number; have: number; mustHave: MarketGapSkill[]; strongPreference: MarketGapSkill[] };
+  dataQuality?: { tier: "normal" | "moderate" | "low"; warnings?: string[] };
+  required: { total: number; have: number; demonstrated?: number; mustHave: MarketGapSkill[]; strongPreference: MarketGapSkill[] };
+  readiness?: MarketGapReadiness;
+  roadmap?: MarketGapRoadmap;
+  relatedRoleEstimate?: { label: string; jds: number; parents?: string[]; topSkills: { skill: string; share: string }[] } | null;
   missing: MarketGapSkill[];
   alsoHave: MarketGapSkill[];
   premium: { have: string[]; top: { skill: string; odds: number }[]; note: string };

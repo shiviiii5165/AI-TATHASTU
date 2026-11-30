@@ -16,9 +16,19 @@ const html = renderToStaticMarkup(createElement(MarketGapWidget, { gap }));
 if (process.env.MARKET_GAP_RENDER_OUT) writeFileSync(process.env.MARKET_GAP_RENDER_OUT, html);
 
 describe("market gap widget", () => {
-  it("shows the count with its basis", () => {
+  it("shows the count with its basis, and presence apart from demonstrated evidence", () => {
     expect(html).toContain(`${gap.required.have} of ${gap.required.total}`);
     expect(html).toContain(gap.basis);
+    expect(html).toContain("Demonstrated or verified");
+    expect(html).toContain(`${gap.readiness!.demonstrated.count} of ${gap.readiness!.demonstrated.of}`);
+    expect(html).toContain(">claimed<");
+    expect(html).toContain(">demonstrated<");
+  });
+
+  it("renders the roadmap stages from the engine", () => {
+    expect(html).toContain("Your roadmap");
+    expect(html).toContain("Core role skills:");
+    expect(html).toContain("Prove it:");
   });
 
   it("distinguishes implied from direct skills", () => {
@@ -30,8 +40,9 @@ describe("market gap widget", () => {
     expect(html).toContain("Docker (");
   });
 
-  it("shows the fresher band as an early estimate and never shows uplift or tier packages", () => {
-    expect(html).toContain("early estimate");
+  it("shows the fresher band with its basis and never shows uplift or tier packages", () => {
+    const fresher = gap.package!.byExperience["0-2 yrs"];
+    expect(html).toContain(`${fresher.rows} JDs from ${fresher.companies} companies`);
     expect(html).toContain("Package uplift per skill: not shown");
     expect(html).toContain("Tier-level package: disabled");
   });
