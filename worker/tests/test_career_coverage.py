@@ -49,7 +49,7 @@ class Registry(unittest.TestCase):
             self.assertEqual(fw.ROLE_LABELS[role], label)
 
     def test_retired_roles_stay_resolvable_but_not_current(self):
-        for role in ("ai_engineer", "ai_product_founder", "still_exploring"):
+        for role in ("ai_product_founder", "still_exploring"):
             self.assertIn(role, fw.RETIRED_ROLES)
             self.assertNotIn(role, fw.CURRENT_ROLES)
             self.assertIn(role, fw.ROLE_LABELS)

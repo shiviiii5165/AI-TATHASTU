@@ -12,14 +12,27 @@ export type CareerRole = { id: string; label: string; blurb: string; keywords: s
 
 const toRole = ({ id, label, blurb, keywords }: CareerRole): CareerRole => ({ id, label, blurb, keywords });
 
-/** The 20 current pathways, in registry order. */
-export const CAREER_ROLES: readonly CareerRole[] = registry.roles.filter((r) => r.status === "current").map(toRole);
+type RegistryRole = CareerRole & { status: string; jds?: number; popularRank?: number };
+const ROLES = registry.roles as RegistryRole[];
+
+/** The 20 pathways with a full worker framework, in registry order. */
+export const FRAMEWORK_CAREER_ROLES: readonly CareerRole[] = ROLES.filter((r) => r.status === "current").map(toRole);
+
+/**
+ * Every offered direction: the 20 framework pathways plus the "listed" CSE roles (no framework yet), in the registry's
+ * curated `popularRank` order (1 first). `jds` (market JD counts) stays on the registry as evidence only; the curated
+ * rank is used until real user-selection analytics exist. Unranked roles go last, in registry order.
+ */
+export const CAREER_ROLES: readonly CareerRole[] = ROLES.filter((r) => r.status === "current" || r.status === "listed")
+  .map((r, i) => ({ r, i }))
+  .sort((a, b) => (a.r.popularRank ?? Infinity) - (b.r.popularRank ?? Infinity) || a.i - b.i)
+  .map(({ r }) => toRole(r));
 
 /**
  * Retired directions: no longer offered, but still valid so existing saved choices load, validate
  * and display unchanged (never silently rewritten).
  */
-export const RETIRED_CAREER_ROLES: readonly CareerRole[] = registry.roles.filter((r) => r.status === "retired").map(toRole);
+export const RETIRED_CAREER_ROLES: readonly CareerRole[] = ROLES.filter((r) => r.status === "retired").map(toRole);
 
 export const ALL_CAREER_ROLES: readonly CareerRole[] = [...CAREER_ROLES, ...RETIRED_CAREER_ROLES];
 
@@ -39,6 +52,28 @@ export function searchCareerRoles(query: string) {
     const hay = `${r.label} ${r.blurb} ${r.keywords}`.toLowerCase();
     return terms.every((t) => hay.includes(t));
   });
+}
+
+/**
+ * Autocomplete: roles for a partial query (2+ characters), best first. A label that starts with the query beats one
+ * with a word starting with it, which beats a label containing it, which beats a description/keyword match; ties keep
+ * the popularity order of CAREER_ROLES.
+ */
+export function suggestCareerRoles(query: string, limit = 6) {
+  const q = query.trim().toLowerCase().replace(/\s+/g, " ");
+  if (q.length < 2) return [];
+  const rank = (r: CareerRole) => {
+    const label = r.label.toLowerCase();
+    if (label.startsWith(q)) return 0;
+    if (label.split(/[\s/(&.-]+/).some((w) => w && w.startsWith(q)) || label.includes(` ${q}`)) return 1;
+    if (label.includes(q)) return 2;
+    return 3;
+  };
+  return searchCareerRoles(q)
+    .map((r, i) => ({ r, i, k: rank(r) }))
+    .sort((a, b) => a.k - b.k || a.i - b.i)
+    .slice(0, limit)
+    .map(({ r }) => r);
 }
 
 // Ids match the `requiredIntent` values used by the widget registry.

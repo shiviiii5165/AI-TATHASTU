@@ -7,15 +7,26 @@ import {
   Bot,
   Box,
   Brain,
+  Boxes,
+  Bug,
   Check,
+  Cloud,
   Code2,
+  Coffee,
+  Columns3,
   Compass,
   Cpu,
   Database,
+  DatabaseZap,
   FlaskConical,
+  Globe,
+  Hash,
+  HardDrive,
   Image as ImageIcon,
   Layers,
+  LayoutTemplate,
   MessageSquare,
+  Microchip,
   Network,
   Pencil,
   Search,
@@ -24,6 +35,10 @@ import {
   ShieldCheck,
   Smartphone,
   Sparkles,
+  SquareTerminal,
+  Users,
+  Waypoints,
+  Wrench,
   Workflow,
   X,
   Zap,
@@ -35,7 +50,7 @@ import { ContinueForm } from "@/components/onboarding/continue-form";
 import { SaveStatusText } from "@/components/onboarding/save-status";
 import { Input } from "@/components/ui/input";
 import { useAutosave } from "@/hooks/use-autosave";
-import { CAREER_ROLES, RETIRED_CAREER_ROLES, searchCareerRoles } from "@/lib/onboarding/catalog";
+import { CAREER_ROLES, RETIRED_CAREER_ROLES, searchCareerRoles, suggestCareerRoles } from "@/lib/onboarding/catalog";
 import { cn } from "@/lib/utils";
 
 const OTHER_DEBOUNCE_MS = 700;
@@ -64,13 +79,53 @@ const ROLE_ICONS: Record<string, React.ElementType> = {
   ai_infrastructure_engineer: Server,
   ai_evaluation_safety_engineer: ShieldCheck,
   edge_federated_ai_engineer: Smartphone,
+  software_engineer: SquareTerminal,
+  qa_test_engineer: Bug,
+  frontend_developer: LayoutTemplate,
+  backend_developer: Server,
+  data_engineer: Waypoints,
+  full_stack_developer: Layers,
+  mobile_developer: Smartphone,
+  devops_cloud_engineer: Cloud,
+  java_developer: Coffee,
+  dotnet_developer: Hash,
+  python_developer: Code2,
+  engineering_manager: Users,
+  embedded_firmware_engineer: Microchip,
+  platform_infrastructure_engineer: Boxes,
+  cyber_security_engineer: ShieldCheck,
+  distributed_systems_engineer: Globe,
+  database_administrator: HardDrive,
+  data_architect: DatabaseZap,
+  salesforce_developer: Columns3,
+  servicenow_developer: Wrench,
+  prompt_engineer: MessageSquare,
+  forward_deployed_engineer: Workflow,
 };
+
+const SUGGEST_MIN_CHARS = 2;
+
+/** Bolds the first occurrence of the query in a suggestion label. */
+function HighlightMatch({ text, query }: { text: string; query: string }) {
+  const q = query.trim();
+  const at = q ? text.toLowerCase().indexOf(q.toLowerCase()) : -1;
+  if (at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <mark className="bg-transparent font-extrabold text-[#FF2A85]">{text.slice(at, at + q.length)}</mark>
+      {text.slice(at + q.length)}
+    </>
+  );
+}
 
 export function CareerDirectionForm({ initialRoles, initialOther }: { initialRoles: string[]; initialOther: string }) {
   // Ordered: index 0 is the primary direction.
   const [selected, setSelected] = useState<string[]>(initialRoles);
   const [other, setOther] = useState(initialOther);
   const [query, setQuery] = useState("");
+  const [suggestOpen, setSuggestOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
   const { status, error, save, retry } = useAutosave(saveCareerDirection);
   const otherTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -85,6 +140,46 @@ export function CareerDirectionForm({ initialRoles, initialOther }: { initialRol
     const matches = searchCareerRoles(query);
     return query.trim() ? matches : [...matches, ...retiredChosen];
   }, [query, retiredChosen]);
+
+  const suggestions = useMemo(() => suggestCareerRoles(query), [query]);
+  const showSuggestions = suggestOpen && query.trim().length >= SUGGEST_MIN_CHARS && suggestions.length > 0;
+
+  function changeQuery(value: string) {
+    setQuery(value);
+    setSuggestOpen(true);
+    setActiveIndex(-1);
+  }
+
+  function pickSuggestion(id: string) {
+    if (!selected.includes(id)) commit([...selected, id]);
+    setQuery("");
+    setSuggestOpen(false);
+    setActiveIndex(-1);
+  }
+
+  function onSearchKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "Escape") {
+      if (showSuggestions) {
+        e.preventDefault();
+        setSuggestOpen(false);
+      }
+      return;
+    }
+    if (!showSuggestions) {
+      if (e.key === "ArrowDown" && query.trim().length >= SUGGEST_MIN_CHARS) setSuggestOpen(true);
+      return;
+    }
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIndex((i) => (i + 1) % suggestions.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex((i) => (i <= 0 ? suggestions.length - 1 : i - 1));
+    } else if (e.key === "Enter" && activeIndex >= 0) {
+      e.preventDefault();
+      pickSuggestion(suggestions[activeIndex].id);
+    }
+  }
 
   function commit(roles: string[], otherText = other) {
     clearTimeout(otherTimer.current);
@@ -109,7 +204,8 @@ export function CareerDirectionForm({ initialRoles, initialOther }: { initialRol
   function applyQueryAsOther() {
     const value = query.trim();
     setOther(value);
-    setQuery("");
+    changeQuery("");
+    setSuggestOpen(false);
     commit(selected, value);
   }
 
@@ -125,7 +221,15 @@ export function CareerDirectionForm({ initialRoles, initialOther }: { initialRol
             id="role-search"
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => changeQuery(e.target.value)}
+            onKeyDown={onSearchKeyDown}
+            onFocus={() => setSuggestOpen(true)}
+            onBlur={() => setSuggestOpen(false)}
+            role="combobox"
+            aria-expanded={showSuggestions}
+            aria-controls="role-search-suggestions"
+            aria-autocomplete="list"
+            aria-activedescendant={showSuggestions && activeIndex >= 0 ? `role-suggestion-${suggestions[activeIndex].id}` : undefined}
             placeholder="Search roles or skills"
             aria-label="Search roles or skills"
             aria-describedby="role-search-count"
@@ -135,12 +239,52 @@ export function CareerDirectionForm({ initialRoles, initialOther }: { initialRol
           {query && (
             <button
               type="button"
-              onClick={() => setQuery("")}
+              onClick={() => changeQuery("")}
               aria-label="Clear search"
               className="absolute top-1/2 right-1.5 flex size-9 min-h-[36px] min-w-[36px] -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 touch-manipulation"
             >
               <X aria-hidden="true" className="size-4" />
             </button>
+          )}
+          {showSuggestions && (
+            <ul
+              id="role-search-suggestions"
+              role="listbox"
+              aria-label="Suggested roles"
+              className="absolute top-full right-0 left-0 z-20 mt-1.5 overflow-hidden rounded-xl sm:rounded-2xl border border-slate-200 bg-white py-1.5 shadow-xs"
+            >
+              {suggestions.map((role, i) => {
+                const Icon = ROLE_ICONS[role.id] ?? Brain;
+                const isSelected = selected.includes(role.id);
+                return (
+                  <li
+                    key={role.id}
+                    id={`role-suggestion-${role.id}`}
+                    role="option"
+                    aria-selected={i === activeIndex}
+                    // mousedown keeps focus in the input, so blur doesn't close the list before the pick.
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      pickSuggestion(role.id);
+                    }}
+                    onMouseEnter={() => setActiveIndex(i)}
+                    className={cn(
+                      "flex cursor-pointer items-center gap-3 px-3.5 py-2 text-left transition-colors duration-100",
+                      i === activeIndex ? "bg-slate-50" : "bg-white",
+                    )}
+                  >
+                    <Icon aria-hidden="true" className="size-4 shrink-0 stroke-[1.75] text-slate-500" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-semibold text-[#0F172A]">
+                        <HighlightMatch text={role.label} query={query} />
+                      </span>
+                      <span className="block truncate text-xs text-slate-500">{role.blurb}</span>
+                    </span>
+                    {isSelected && <Check aria-label="Selected" className="size-4 shrink-0 stroke-[2.5] text-[#FF2A85]" />}
+                  </li>
+                );
+              })}
+            </ul>
           )}
         </div>
         <p id="role-search-count" aria-live="polite" className="sr-only">
