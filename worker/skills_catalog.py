@@ -165,13 +165,42 @@ CATALOG: List[Entry] = [
     ("MongoDB", "database", ["mongo"], False),
     ("Redis", "database", [], False),
     ("Elasticsearch", "database", ["elastic search"], False),
+    # Added 2026-11-30 from the ML Engineer JD profile (JDS SKILLS/phase1): skills employers name that the catalogue
+    # had no entry for, so a resume naming them could never match the role profile. A parent's existing alias (e.g.
+    # "feature engineering" under Data Preparation) is kept, so the resume lexicon credits both the new skill and its
+    # parent; see PARENT below.
+    ("Feature Engineering", "data", ["feature engineering", "feature extraction", "feature selection", "feature store", "feature stores"], False),
+    ("Data Pipelines", "data", ["data pipeline", "data pipelines", "ETL", "ELT", "etl pipeline", "etl pipelines", "elt pipelines"], False),
+    ("MLOps", "mlops", ["ml ops", "ml operations", "machine learning operations"], False),
+    ("LLMOps", "mlops", ["llm ops", "llm operations"], False),
+    ("Inference Optimization", "mlops", ["inference optimisation", "model optimization", "model optimisation", "model compression", "low-latency inference"], False),
+    ("A/B Testing", "concept", ["a/b testing", "a/b tests", "ab testing", "split testing"], False),
+    ("Experiment Tracking", "mlops", ["experiment tracking", "experiment management"], False),
+    ("Model Registry", "mlops", ["model registry", "model registries", "model versioning"], False),
+    ("DeepSpeed", "ml_framework", ["deepspeed", "deep speed"], False),
 ]
+
+# Parent of each skill added above: the existing skill it specialises (or, for Data Pipelines and the *Ops skills, the
+# group it belongs to). Used for display grouping and roll-up; the parent keeps its own aliases, so the resume lexicon
+# already credits the parent whenever the child phrase appears.
+PARENT: Dict[str, str] = {
+    "Feature Engineering": "Data Preparation",
+    "Data Pipelines": "Data Engineering",
+    "MLOps": "ML Operations",
+    "LLMOps": "MLOps",
+    "Inference Optimization": "Model Deployment",
+    "A/B Testing": "Experimental Design",
+    "Experiment Tracking": "MLOps",
+    "Model Registry": "MLOps",
+    "DeepSpeed": "Distributed Training",
+}
 
 
 CAPABILITIES = {
     "Model Evaluation", "Data Preparation", "Model Deployment", "Model Monitoring", "Software Testing", "Experimental Design",
     "Data Visualization", "Prompt Engineering", "Fine-tuning", "Retrieval-Augmented Generation", "Distributed Training",
     "Model Quantization", "LLM Evaluation", "Time Series Analysis", "CI/CD", "Simulation", "Observability",
+    "Feature Engineering", "Data Pipelines", "Inference Optimization", "A/B Testing", "Experiment Tracking",
 }
 CONCEPT_CATEGORIES = {"concept"}
 PLATFORMS = {"AWS", "Google Cloud", "Azure", "Linux", "Kubernetes"}
@@ -196,7 +225,8 @@ def kind_of(canonical: str) -> str:
                                                         "Graph Neural Networks", "Knowledge Graphs", "Federated Learning", "Differential Privacy", "On-device ML",
                                                         "Speech Recognition", "Text-to-Speech", "Audio Signal Processing", "Object Detection", "Image Segmentation",
                                                         "Embeddings", "Control Systems", "AI Safety", "REST APIs", "Diffusion Models",
-                                                        "LLM Application Security", "Motion Planning", "Robot Localization"}:
+                                                        "LLM Application Security", "Motion Planning", "Robot Localization",
+                                                        "MLOps", "LLMOps", "Model Registry"}:
         return "concept"
     return "framework"
 
