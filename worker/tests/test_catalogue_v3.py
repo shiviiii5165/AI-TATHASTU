@@ -42,6 +42,9 @@ class CatalogueV3(unittest.TestCase):
 
     def test_parents_and_kinds(self):
         names = {c[0] for c in CATALOG} | {"Data Engineering", "ML Operations"}
+        # regression: the v3 parent block once failed to apply silently (CRLF); check it is really there
+        for child, parent in {"Spring Boot": "Java", "Selenium": "Software Testing", "Apex": "Salesforce", "Helm": "Kubernetes"}.items():
+            self.assertEqual(PARENT.get(child), parent)
         self.assertTrue(all(p in names for p in PARENT.values()))
         self.assertEqual(KIND["Penetration Testing"], "capability")
         self.assertEqual(KIND["Jira"], "tool")

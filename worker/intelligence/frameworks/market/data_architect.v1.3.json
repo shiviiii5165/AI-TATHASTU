@@ -3,7 +3,7 @@
  "roleLabel": "Data Architect",
  "offered": true,
  "version": "1.3",
- "generatedAt": "2026-11-30T22:49:28+00:00",
+ "generatedAt": "2026-12-01T15:18:53+00:00",
  "extractor": "phase1/extract.py v1.1 (dictionary + context rules), catalogue v3",
  "notes": [
   "Shares overlap where a child skill implies its parent (e.g. Feature Engineering -> Data Preparation, DeepSpeed -> Distributed Training). Do not sum shares as independent.",
@@ -334,7 +334,7 @@
   {
    "skill": "Snowflake",
    "band": "secondary",
-   "parent": null,
+   "parent": "Data Warehousing",
    "jds": 134,
    "of": 530,
    "companies": 128,
@@ -523,7 +523,7 @@
   {
    "skill": "Amazon Redshift",
    "band": "niche",
-   "parent": null,
+   "parent": "Data Warehousing",
    "jds": 79,
    "of": 530,
    "companies": 75,
@@ -955,7 +955,7 @@
   {
    "skill": "Apache Hive",
    "band": "niche",
-   "parent": null,
+   "parent": "Hadoop",
    "jds": 29,
    "of": 530,
    "companies": 28,
@@ -1333,7 +1333,7 @@
   {
    "skill": "CloudFormation",
    "band": "rare",
-   "parent": null,
+   "parent": "Infrastructure as Code",
    "jds": 16,
    "of": 530,
    "companies": 14,
@@ -2170,7 +2170,7 @@
   {
    "skill": "Spring Boot",
    "band": "rare",
-   "parent": null,
+   "parent": "Java",
    "jds": 6,
    "of": 530,
    "companies": 5,
@@ -2197,7 +2197,7 @@
   {
    "skill": "AWS Lambda",
    "band": "rare",
-   "parent": null,
+   "parent": "AWS",
    "jds": 6,
    "of": 530,
    "companies": 5,
@@ -2575,7 +2575,7 @@
   {
    "skill": "ELK Stack",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 3,
    "of": 530,
    "companies": 3,
@@ -2872,7 +2872,7 @@
   {
    "skill": "OpenShift",
    "band": "rare",
-   "parent": null,
+   "parent": "Kubernetes",
    "jds": 2,
    "of": 530,
    "companies": 2,
@@ -3007,7 +3007,7 @@
   {
    "skill": "Argo CD",
    "band": "rare",
-   "parent": null,
+   "parent": "CI/CD",
    "jds": 2,
    "of": 530,
    "companies": 2,
@@ -3412,7 +3412,7 @@
   {
    "skill": "Flutter",
    "band": "rare",
-   "parent": null,
+   "parent": "Dart",
    "jds": 1,
    "of": 530,
    "companies": 1,
@@ -3466,7 +3466,7 @@
   {
    "skill": "Helm",
    "band": "rare",
-   "parent": null,
+   "parent": "Kubernetes",
    "jds": 1,
    "of": 530,
    "companies": 1,
@@ -3817,7 +3817,7 @@
   {
    "skill": "Performance Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 1,
    "of": 530,
    "companies": 1,

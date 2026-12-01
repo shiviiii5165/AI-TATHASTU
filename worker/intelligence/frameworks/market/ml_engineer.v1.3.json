@@ -3,7 +3,7 @@
  "roleLabel": "ML Engineer",
  "offered": true,
  "version": "1.3",
- "generatedAt": "2026-11-30T22:46:38+00:00",
+ "generatedAt": "2026-12-01T15:13:13+00:00",
  "extractor": "phase1/extract.py v1.1 (dictionary + context rules), catalogue v3",
  "notes": [
   "Shares overlap where a child skill implies its parent (e.g. Feature Engineering -> Data Preparation, DeepSpeed -> Distributed Training). Do not sum shares as independent.",
@@ -1836,7 +1836,7 @@
   {
    "skill": "Snowflake",
    "band": "rare",
-   "parent": null,
+   "parent": "Data Warehousing",
    "jds": 95,
    "of": 3288,
    "companies": 80,
@@ -2727,7 +2727,7 @@
   {
    "skill": "Apache Hive",
    "band": "rare",
-   "parent": null,
+   "parent": "Hadoop",
    "jds": 55,
    "of": 3288,
    "companies": 47,
@@ -3213,7 +3213,7 @@
   {
    "skill": "Amazon Redshift",
    "band": "rare",
-   "parent": null,
+   "parent": "Data Warehousing",
    "jds": 37,
    "of": 3288,
    "companies": 33,
@@ -3510,7 +3510,7 @@
   {
    "skill": "CloudFormation",
    "band": "rare",
-   "parent": null,
+   "parent": "Infrastructure as Code",
    "jds": 32,
    "of": 3288,
    "companies": 29,
@@ -4158,7 +4158,7 @@
   {
    "skill": "Datadog",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 14,
    "of": 3288,
    "companies": 14,
@@ -4320,7 +4320,7 @@
   {
    "skill": "Helm",
    "band": "rare",
-   "parent": null,
+   "parent": "Kubernetes",
    "jds": 14,
    "of": 3288,
    "companies": 13,
@@ -4725,7 +4725,7 @@
   {
    "skill": "Argo CD",
    "band": "rare",
-   "parent": null,
+   "parent": "CI/CD",
    "jds": 9,
    "of": 3288,
    "companies": 9,
@@ -4752,7 +4752,7 @@
   {
    "skill": "AWS Lambda",
    "band": "rare",
-   "parent": null,
+   "parent": "AWS",
    "jds": 17,
    "of": 3288,
    "companies": 13,
@@ -4914,7 +4914,7 @@
   {
    "skill": "API Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 49,
    "of": 3288,
    "companies": 7,
@@ -4968,7 +4968,7 @@
   {
    "skill": "Spring Boot",
    "band": "rare",
-   "parent": null,
+   "parent": "Java",
    "jds": 10,
    "of": 3288,
    "companies": 9,
@@ -4995,7 +4995,7 @@
   {
    "skill": "Flutter",
    "band": "rare",
-   "parent": null,
+   "parent": "Dart",
    "jds": 8,
    "of": 3288,
    "companies": 8,
@@ -5022,7 +5022,7 @@
   {
    "skill": "Selenium",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 10,
    "of": 3288,
    "companies": 10,
@@ -5103,7 +5103,7 @@
   {
    "skill": "Performance Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 17,
    "of": 3288,
    "companies": 15,
@@ -5292,7 +5292,7 @@
   {
    "skill": "ELK Stack",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 8,
    "of": 3288,
    "companies": 8,
@@ -5346,7 +5346,7 @@
   {
    "skill": "NestJS",
    "band": "rare",
-   "parent": null,
+   "parent": "Node.js",
    "jds": 7,
    "of": 3288,
    "companies": 5,
@@ -5589,7 +5589,7 @@
   {
    "skill": "Splunk",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 7,
    "of": 3288,
    "companies": 6,
@@ -5616,7 +5616,7 @@
   {
    "skill": "Ruby on Rails",
    "band": "rare",
-   "parent": null,
+   "parent": "Ruby",
    "jds": 5,
    "of": 3288,
    "companies": 5,
@@ -5670,7 +5670,7 @@
   {
    "skill": "Express.js",
    "band": "rare",
-   "parent": null,
+   "parent": "Node.js",
    "jds": 4,
    "of": 3288,
    "companies": 4,
@@ -5697,7 +5697,7 @@
   {
    "skill": "Playwright",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 3,
    "of": 3288,
    "companies": 3,
@@ -5724,7 +5724,7 @@
   {
    "skill": "Manual Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 5,
    "of": 3288,
    "companies": 5,
@@ -5805,7 +5805,7 @@
   {
    "skill": "SwiftUI",
    "band": "rare",
-   "parent": null,
+   "parent": "iOS",
    "jds": 3,
    "of": 3288,
    "companies": 3,
@@ -5913,7 +5913,7 @@
   {
    "skill": "OpenShift",
    "band": "rare",
-   "parent": null,
+   "parent": "Kubernetes",
    "jds": 4,
    "of": 3288,
    "companies": 4,
@@ -6021,7 +6021,7 @@
   {
    "skill": "Penetration Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Vulnerability Assessment",
    "jds": 3,
    "of": 3288,
    "companies": 3,
@@ -6156,7 +6156,7 @@
   {
    "skill": "Symfony",
    "band": "rare",
-   "parent": null,
+   "parent": "PHP",
    "jds": 2,
    "of": 3288,
    "companies": 2,
@@ -6372,7 +6372,7 @@
   {
    "skill": "Cypress",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 1,
    "of": 3288,
    "companies": 1,
@@ -6507,7 +6507,7 @@
   {
    "skill": "JMeter",
    "band": "rare",
-   "parent": null,
+   "parent": "Performance Testing",
    "jds": 1,
    "of": 3288,
    "companies": 1,
@@ -6588,7 +6588,7 @@
   {
    "skill": "Appium",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 1,
    "of": 3288,
    "companies": 1,

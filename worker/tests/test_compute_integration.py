@@ -90,6 +90,28 @@ class ComputeOnPostgres(unittest.TestCase):
         self.assertEqual((python["proficiency"], python["verificationStatus"]), (engine_python["proficiency"], "verified"))
         self.assertEqual(view["sources"]["repositories"], 3)
 
+    def test_market_gap_is_persisted_with_evidence_readiness_and_roadmap(self):
+        """End to end on Postgres: the student's engine skills meet the role's JD market profile in profile_views."""
+        compute.process_compute_intelligence(self.conn, self.job)
+        view = self.view()
+        self.assertEqual(set(view["marketGap"]), {"ml_engineer", "data_scientist"})
+        ml = view["marketGap"]["ml_engineer"]
+        self.assertTrue(ml["profileVersion"])
+        self.assertIn("deduplicated JDs from", ml["basis"])
+        required = ml["required"]["mustHave"] + ml["required"]["strongPreference"]
+        py = next(s for s in required if s["skill"] == "Python")
+        self.assertTrue(py["have"])
+        self.assertIn(py["evidence"], {"verified", "demonstrated", "claimed", "inferred"})
+        engine_py = next(s for s in view["intelligence"]["skills"] if s["name"] == "Python")
+        self.assertEqual(py["evidence"] == "demonstrated", engine_py.get("evidenceState") == "demonstrated")
+        rd = ml["readiness"]
+        self.assertLessEqual(rd["demonstrated"]["count"], rd["present"]["count"])   # presence is never proof
+        self.assertIn("Not a hiring probability", rd["method"])
+        self.assertEqual(set(ml["roadmap"]), {"foundations", "core", "tools", "projects", "specialisation", "proof", "method"})
+        self.assertTrue(all(not s["have"] for s in ml["missing"]))
+        widget = next(w for w in view["widgets"] if w["id"] == "market_gap")
+        self.assertEqual(widget["data"], {"role": "ml_engineer"})
+
     def add_resume(self, confirmation):
         rows = [
             ("skills", "skill", "s1", "Retrieval-Augmented Generation"),

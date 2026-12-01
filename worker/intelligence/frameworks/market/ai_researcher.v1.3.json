@@ -3,7 +3,7 @@
  "roleLabel": "AI Research Engineer / Applied AI Scientist",
  "offered": true,
  "version": "1.3",
- "generatedAt": "2026-11-30T22:47:51+00:00",
+ "generatedAt": "2026-12-01T15:15:49+00:00",
  "extractor": "phase1/extract.py v1.1 (dictionary + context rules), catalogue v3",
  "notes": [
   "Shares overlap where a child skill implies its parent (e.g. Feature Engineering -> Data Preparation, DeepSpeed -> Distributed Training). Do not sum shares as independent.",
@@ -2597,7 +2597,7 @@
   {
    "skill": "Apache Hive",
    "band": "rare",
-   "parent": null,
+   "parent": "Hadoop",
    "jds": 10,
    "of": 1336,
    "companies": 9,
@@ -2705,7 +2705,7 @@
   {
    "skill": "Snowflake",
    "band": "rare",
-   "parent": null,
+   "parent": "Data Warehousing",
    "jds": 8,
    "of": 1336,
    "companies": 7,
@@ -3029,7 +3029,7 @@
   {
    "skill": "Datadog",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 10,
    "of": 1336,
    "companies": 5,
@@ -3488,7 +3488,7 @@
   {
    "skill": "Penetration Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Vulnerability Assessment",
    "jds": 7,
    "of": 1336,
    "companies": 5,
@@ -3866,7 +3866,7 @@
   {
    "skill": "API Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 8,
    "of": 1336,
    "companies": 3,
@@ -4055,7 +4055,7 @@
   {
    "skill": "Splunk",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 2,
    "of": 1336,
    "companies": 2,
@@ -4190,7 +4190,7 @@
   {
    "skill": "Amazon Redshift",
    "band": "rare",
-   "parent": null,
+   "parent": "Data Warehousing",
    "jds": 6,
    "of": 1336,
    "companies": 4,
@@ -4379,7 +4379,7 @@
   {
    "skill": "Performance Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 4,
    "of": 1336,
    "companies": 4,
@@ -4514,7 +4514,7 @@
   {
    "skill": "ELK Stack",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 1,
    "of": 1336,
    "companies": 1,
@@ -4568,7 +4568,7 @@
   {
    "skill": "AWS Lambda",
    "band": "rare",
-   "parent": null,
+   "parent": "AWS",
    "jds": 1,
    "of": 1336,
    "companies": 1,
@@ -4649,7 +4649,7 @@
   {
    "skill": "Express.js",
    "band": "rare",
-   "parent": null,
+   "parent": "Node.js",
    "jds": 2,
    "of": 1336,
    "companies": 1,
@@ -4838,7 +4838,7 @@
   {
    "skill": "NestJS",
    "band": "rare",
-   "parent": null,
+   "parent": "Node.js",
    "jds": 2,
    "of": 1336,
    "companies": 1,
@@ -5081,7 +5081,7 @@
   {
    "skill": "Helm",
    "band": "rare",
-   "parent": null,
+   "parent": "Kubernetes",
    "jds": 1,
    "of": 1336,
    "companies": 1,

@@ -3,7 +3,7 @@
  "roleLabel": "AI Infrastructure Engineer",
  "offered": true,
  "version": "1.3",
- "generatedAt": "2026-11-30T22:47:50+00:00",
+ "generatedAt": "2026-12-01T15:15:48+00:00",
  "extractor": "phase1/extract.py v1.1 (dictionary + context rules), catalogue v3",
  "notes": [
   "Shares overlap where a child skill implies its parent (e.g. Feature Engineering -> Data Preparation, DeepSpeed -> Distributed Training). Do not sum shares as independent.",
@@ -1356,7 +1356,7 @@
   {
    "skill": "Datadog",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 9,
    "of": 466,
    "companies": 7,
@@ -1950,7 +1950,7 @@
   {
    "skill": "Argo CD",
    "band": "rare",
-   "parent": null,
+   "parent": "CI/CD",
    "jds": 7,
    "of": 466,
    "companies": 6,
@@ -2193,7 +2193,7 @@
   {
    "skill": "Helm",
    "band": "rare",
-   "parent": null,
+   "parent": "Kubernetes",
    "jds": 10,
    "of": 466,
    "companies": 7,
@@ -2544,7 +2544,7 @@
   {
    "skill": "Snowflake",
    "band": "rare",
-   "parent": null,
+   "parent": "Data Warehousing",
    "jds": 3,
    "of": 466,
    "companies": 3,
@@ -2976,7 +2976,7 @@
   {
    "skill": "Splunk",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 4,
    "of": 466,
    "companies": 3,
@@ -3246,7 +3246,7 @@
   {
    "skill": "CloudFormation",
    "band": "rare",
-   "parent": null,
+   "parent": "Infrastructure as Code",
    "jds": 2,
    "of": 466,
    "companies": 2,
@@ -3354,7 +3354,7 @@
   {
    "skill": "Flutter",
    "band": "rare",
-   "parent": null,
+   "parent": "Dart",
    "jds": 2,
    "of": 466,
    "companies": 2,
@@ -3435,7 +3435,7 @@
   {
    "skill": "Performance Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 6,
    "of": 466,
    "companies": 4,
@@ -3570,7 +3570,7 @@
   {
    "skill": "API Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 61,
    "of": 466,
    "companies": 1,
@@ -3651,7 +3651,7 @@
   {
    "skill": "Express.js",
    "band": "rare",
-   "parent": null,
+   "parent": "Node.js",
    "jds": 1,
    "of": 466,
    "companies": 1,
@@ -4218,7 +4218,7 @@
   {
    "skill": "Ruby on Rails",
    "band": "rare",
-   "parent": null,
+   "parent": "Ruby",
    "jds": 1,
    "of": 466,
    "companies": 1,
@@ -4461,7 +4461,7 @@
   {
    "skill": "SwiftUI",
    "band": "rare",
-   "parent": null,
+   "parent": "iOS",
    "jds": 1,
    "of": 466,
    "companies": 1,
@@ -4542,7 +4542,7 @@
   {
    "skill": "Jetpack Compose",
    "band": "rare",
-   "parent": null,
+   "parent": "Android",
    "jds": 1,
    "of": 466,
    "companies": 1,
@@ -4866,7 +4866,7 @@
   {
    "skill": "OpenShift",
    "band": "rare",
-   "parent": null,
+   "parent": "Kubernetes",
    "jds": 1,
    "of": 466,
    "companies": 1,

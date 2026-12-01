@@ -3,7 +3,7 @@
  "roleLabel": ".NET Developer",
  "offered": true,
  "version": "1.3",
- "generatedAt": "2026-11-30T22:49:34+00:00",
+ "generatedAt": "2026-12-01T15:19:07+00:00",
  "extractor": "phase1/extract.py v1.1 (dictionary + context rules), catalogue v3",
  "notes": [
   "Shares overlap where a child skill implies its parent (e.g. Feature Engineering -> Data Preparation, DeepSpeed -> Distributed Training). Do not sum shares as independent.",
@@ -1549,7 +1549,7 @@
   {
    "skill": "Selenium",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 93,
    "of": 4840,
    "companies": 63,
@@ -1711,7 +1711,7 @@
   {
    "skill": "ELK Stack",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 55,
    "of": 4840,
    "companies": 37,
@@ -1765,7 +1765,7 @@
   {
    "skill": "Performance Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 57,
    "of": 4840,
    "companies": 43,
@@ -1900,7 +1900,7 @@
   {
    "skill": "Helm",
    "band": "rare",
-   "parent": null,
+   "parent": "Kubernetes",
    "jds": 31,
    "of": 4840,
    "companies": 30,
@@ -2197,7 +2197,7 @@
   {
    "skill": "Manual Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 37,
    "of": 4840,
    "companies": 26,
@@ -2224,7 +2224,7 @@
   {
    "skill": "AWS Lambda",
    "band": "rare",
-   "parent": null,
+   "parent": "AWS",
    "jds": 28,
    "of": 4840,
    "companies": 26,
@@ -2764,7 +2764,7 @@
   {
    "skill": "Flutter",
    "band": "rare",
-   "parent": null,
+   "parent": "Dart",
    "jds": 12,
    "of": 4840,
    "companies": 10,
@@ -2791,7 +2791,7 @@
   {
    "skill": "Cypress",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 14,
    "of": 4840,
    "companies": 14,
@@ -2818,7 +2818,7 @@
   {
    "skill": "API Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 30,
    "of": 4840,
    "companies": 19,
@@ -2845,7 +2845,7 @@
   {
    "skill": "Playwright",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 7,
    "of": 4840,
    "companies": 6,
@@ -3007,7 +3007,7 @@
   {
    "skill": "JMeter",
    "band": "rare",
-   "parent": null,
+   "parent": "Performance Testing",
    "jds": 11,
    "of": 4840,
    "companies": 10,
@@ -3142,7 +3142,7 @@
   {
    "skill": "Cucumber",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 12,
    "of": 4840,
    "companies": 11,
@@ -3169,7 +3169,7 @@
   {
    "skill": "Amazon Redshift",
    "band": "rare",
-   "parent": null,
+   "parent": "Data Warehousing",
    "jds": 10,
    "of": 4840,
    "companies": 10,
@@ -3277,7 +3277,7 @@
   {
    "skill": "Snowflake",
    "band": "rare",
-   "parent": null,
+   "parent": "Data Warehousing",
    "jds": 6,
    "of": 4840,
    "companies": 6,
@@ -3304,7 +3304,7 @@
   {
    "skill": "CloudFormation",
    "band": "rare",
-   "parent": null,
+   "parent": "Infrastructure as Code",
    "jds": 25,
    "of": 4840,
    "companies": 14,
@@ -3331,7 +3331,7 @@
   {
    "skill": "Hibernate",
    "band": "rare",
-   "parent": null,
+   "parent": "Java",
    "jds": 9,
    "of": 4840,
    "companies": 4,
@@ -3412,7 +3412,7 @@
   {
    "skill": "Argo CD",
    "band": "rare",
-   "parent": null,
+   "parent": "CI/CD",
    "jds": 3,
    "of": 4840,
    "companies": 3,
@@ -3493,7 +3493,7 @@
   {
    "skill": "JUnit",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 3,
    "of": 4840,
    "companies": 3,
@@ -3520,7 +3520,7 @@
   {
    "skill": "NestJS",
    "band": "rare",
-   "parent": null,
+   "parent": "Node.js",
    "jds": 2,
    "of": 4840,
    "companies": 2,
@@ -3655,7 +3655,7 @@
   {
    "skill": "Laravel",
    "band": "rare",
-   "parent": null,
+   "parent": "PHP",
    "jds": 4,
    "of": 4840,
    "companies": 4,
@@ -4060,7 +4060,7 @@
   {
    "skill": "Express.js",
    "band": "rare",
-   "parent": null,
+   "parent": "Node.js",
    "jds": 5,
    "of": 4840,
    "companies": 4,
@@ -4168,7 +4168,7 @@
   {
    "skill": "Apache Hive",
    "band": "rare",
-   "parent": null,
+   "parent": "Hadoop",
    "jds": 2,
    "of": 4840,
    "companies": 2,
@@ -4222,7 +4222,7 @@
   {
    "skill": "TestNG",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 2,
    "of": 4840,
    "companies": 2,
@@ -4276,7 +4276,7 @@
   {
    "skill": "Appium",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 3,
    "of": 4840,
    "companies": 3,
@@ -4303,7 +4303,7 @@
   {
    "skill": "Symfony",
    "band": "rare",
-   "parent": null,
+   "parent": "PHP",
    "jds": 1,
    "of": 4840,
    "companies": 1,
@@ -4330,7 +4330,7 @@
   {
    "skill": "Spring Boot",
    "band": "rare",
-   "parent": null,
+   "parent": "Java",
    "jds": 6,
    "of": 4840,
    "companies": 6,
@@ -4411,7 +4411,7 @@
   {
    "skill": "Splunk",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 5,
    "of": 4840,
    "companies": 4,
@@ -4492,7 +4492,7 @@
   {
    "skill": "OpenShift",
    "band": "rare",
-   "parent": null,
+   "parent": "Kubernetes",
    "jds": 3,
    "of": 4840,
    "companies": 3,
@@ -4681,7 +4681,7 @@
   {
    "skill": "UIKit",
    "band": "rare",
-   "parent": null,
+   "parent": "iOS",
    "jds": 1,
    "of": 4840,
    "companies": 1,
@@ -4708,7 +4708,7 @@
   {
    "skill": "Ruby on Rails",
    "band": "rare",
-   "parent": null,
+   "parent": "Ruby",
    "jds": 1,
    "of": 4840,
    "companies": 1,
@@ -4762,7 +4762,7 @@
   {
    "skill": "Datadog",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 9,
    "of": 4840,
    "companies": 7,
@@ -5302,7 +5302,7 @@
   {
    "skill": "Penetration Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Vulnerability Assessment",
    "jds": 1,
    "of": 4840,
    "companies": 1,
@@ -5464,7 +5464,7 @@
   {
    "skill": "Mockito",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 1,
    "of": 4840,
    "companies": 1,

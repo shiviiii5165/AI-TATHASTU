@@ -3,7 +3,7 @@
  "roleLabel": "Edge & Federated AI Engineer",
  "offered": true,
  "version": "1.3",
- "generatedAt": "2026-11-30T22:48:57+00:00",
+ "generatedAt": "2026-12-01T15:17:24+00:00",
  "extractor": "phase1/extract.py v1.1 (dictionary + context rules), catalogue v3",
  "notes": [
   "Shares overlap where a child skill implies its parent (e.g. Feature Engineering -> Data Preparation, DeepSpeed -> Distributed Training). Do not sum shares as independent.",
@@ -1491,7 +1491,7 @@
   {
    "skill": "API Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 14,
    "of": 58,
    "companies": 1,
@@ -1761,7 +1761,7 @@
   {
    "skill": "Jetpack Compose",
    "band": "rare",
-   "parent": null,
+   "parent": "Android",
    "jds": 1,
    "of": 58,
    "companies": 1,
@@ -2463,7 +2463,7 @@
   {
    "skill": "Performance Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 1,
    "of": 58,
    "companies": 1,

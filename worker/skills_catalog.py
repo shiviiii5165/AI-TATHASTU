@@ -294,7 +294,15 @@ CATALOG: List[Entry] = [
     ("Vulnerability Assessment", "security", ["vulnerability assessment", "vulnerability management", "vulnerability scanning"], False),
     # Enterprise platforms
     ("Salesforce", "enterprise", ["apex", "salesforce lightning", "lightning web components", "lwc", "soql"], False),
-    ("ServiceNow", "enterprise", ["servicenow itsm", "servicenow itom"], False),
+    # Salesforce sub-skills (2026-12-01): one umbrella skill left Salesforce JDs with < 3 skills; each appears in
+    # >= 106 of the 554 Salesforce full-text JDs. Salesforce keeps its aliases, so it is still credited too.
+    ("Apex", "enterprise", ["apex classes", "apex triggers"], False),
+    ("Lightning Web Components", "enterprise", ["lwc", "lightning web components"], False),
+    ("SOQL", "enterprise", ["sosl"], False),
+    ("Visualforce", "enterprise", [], False),
+    ("Salesforce Sales Cloud", "enterprise", ["sales cloud"], False),
+    ("Salesforce Service Cloud", "enterprise", ["service cloud"], False),
+    ("ServiceNow", "enterprise",["servicenow itsm", "servicenow itom"], False),
     ("SAP", "enterprise", ["sap abap", "abap", "sap hana", "sap s/4hana"], False),
     ("SharePoint", "enterprise", [], False),
     ("WordPress", "enterprise", [], False),
@@ -323,6 +331,18 @@ PARENT: Dict[str, str] = {
     "Experiment Tracking": "MLOps",
     "Model Registry": "MLOps",
     "DeepSpeed": "Distributed Training",
+    # catalogue v3 (2026-12-01)
+    "Spring Boot": "Java", "Hibernate": "Java", "Express.js": "Node.js", "NestJS": "Node.js", "Laravel": "PHP",
+    "Symfony": "PHP", "Ruby on Rails": "Ruby", "Flutter": "Dart", "SwiftUI": "iOS", "UIKit": "iOS", "Jetpack Compose": "Android",
+    "Selenium": "Software Testing", "Cypress": "Software Testing", "Playwright": "Software Testing", "Appium": "Software Testing",
+    "JUnit": "Software Testing", "TestNG": "Software Testing", "Mockito": "Software Testing", "Cucumber": "Software Testing",
+    "JMeter": "Performance Testing", "Manual Testing": "Software Testing", "API Testing": "Software Testing",
+    "Performance Testing": "Software Testing", "Argo CD": "CI/CD", "Helm": "Kubernetes", "OpenShift": "Kubernetes",
+    "Datadog": "Observability", "Splunk": "Observability", "ELK Stack": "Observability", "CloudFormation": "Infrastructure as Code",
+    "AWS Lambda": "AWS", "Amazon Redshift": "Data Warehousing", "Snowflake": "Data Warehousing", "Apache Hive": "Hadoop",
+    "Penetration Testing": "Vulnerability Assessment",
+    "Apex": "Salesforce", "Lightning Web Components": "Salesforce", "SOQL": "Salesforce", "Visualforce": "Salesforce",
+    "Salesforce Sales Cloud": "Salesforce", "Salesforce Service Cloud": "Salesforce",
 }
 
 

@@ -3,7 +3,7 @@
  "roleLabel": "Speech AI Engineer",
  "offered": true,
  "version": "1.3",
- "generatedAt": "2026-11-30T22:48:53+00:00",
+ "generatedAt": "2026-12-01T15:17:19+00:00",
  "extractor": "phase1/extract.py v1.1 (dictionary + context rules), catalogue v3",
  "notes": [
   "Shares overlap where a child skill implies its parent (e.g. Feature Engineering -> Data Preparation, DeepSpeed -> Distributed Training). Do not sum shares as independent.",
@@ -1894,7 +1894,7 @@
   {
    "skill": "Helm",
    "band": "rare",
-   "parent": null,
+   "parent": "Kubernetes",
    "jds": 2,
    "of": 72,
    "companies": 2,
@@ -1948,7 +1948,7 @@
   {
    "skill": "API Testing",
    "band": "rare",
-   "parent": null,
+   "parent": "Software Testing",
    "jds": 1,
    "of": 72,
    "companies": 1,
@@ -2029,7 +2029,7 @@
   {
    "skill": "SwiftUI",
    "band": "rare",
-   "parent": null,
+   "parent": "iOS",
    "jds": 1,
    "of": 72,
    "companies": 1,
@@ -2542,7 +2542,7 @@
   {
    "skill": "Ruby on Rails",
    "band": "rare",
-   "parent": null,
+   "parent": "Ruby",
    "jds": 3,
    "of": 72,
    "companies": 1,
@@ -2839,7 +2839,7 @@
   {
    "skill": "Splunk",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 1,
    "of": 72,
    "companies": 1,

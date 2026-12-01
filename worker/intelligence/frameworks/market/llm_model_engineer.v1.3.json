@@ -3,7 +3,7 @@
  "roleLabel": "LLM Model Engineer",
  "offered": true,
  "version": "1.3",
- "generatedAt": "2026-11-30T22:48:00+00:00",
+ "generatedAt": "2026-12-01T15:16:00+00:00",
  "extractor": "phase1/extract.py v1.1 (dictionary + context rules), catalogue v3",
  "notes": [
   "Shares overlap where a child skill implies its parent (e.g. Feature Engineering -> Data Preparation, DeepSpeed -> Distributed Training). Do not sum shares as independent.",
@@ -1161,7 +1161,7 @@
   {
    "skill": "Datadog",
    "band": "rare",
-   "parent": null,
+   "parent": "Observability",
    "jds": 4,
    "of": 87,
    "companies": 2,
@@ -1728,7 +1728,7 @@
   {
    "skill": "Helm",
    "band": "rare",
-   "parent": null,
+   "parent": "Kubernetes",
    "jds": 1,
    "of": 87,
    "companies": 1,
@@ -2052,7 +2052,7 @@
   {
    "skill": "Snowflake",
    "band": "rare",
-   "parent": null,
+   "parent": "Data Warehousing",
    "jds": 1,
    "of": 87,
    "companies": 1,
