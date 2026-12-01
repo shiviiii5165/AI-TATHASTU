@@ -73,7 +73,8 @@ class GithubClient:
         except urllib.error.HTTPError as exc:
             if exc.code == 401:
                 raise GithubAuthError("token rejected") from exc
-            if exc.code == 403 and exc.headers.get("x-ratelimit-remaining") == "0":
+            # Primary limit: 403 with no requests left. Secondary (abuse) limit: 429. Both are retried later.
+            if exc.code == 429 or (exc.code == 403 and exc.headers.get("x-ratelimit-remaining") == "0"):
                 raise RuntimeError("GitHub rate limit reached; will retry") from exc
             raise
 
@@ -140,9 +141,11 @@ def sync_github(conn: Any, job: Job, client_factory=GithubClient) -> None:
 
     try:
         profile, _ = client.get("/user")
+        # Public repositories only. The token's read:user scope already limits GitHub to public ones; this also holds
+        # if a broader scope is ever granted, because repositories feed the student's public career profile.
         repos = [
             r for r in client.paginate("/user/repos?per_page=100&affiliation=owner,collaborator,organization_member&sort=pushed", MAX_REPOS * 2)
-            if not r.get("fork")
+            if not r.get("fork") and not r.get("private")
         ][:MAX_REPOS]
         languages: Dict[str, Dict[str, int]] = {}
         for repo in repos[:LANGUAGE_LOOKUPS]:

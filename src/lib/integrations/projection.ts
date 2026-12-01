@@ -3,6 +3,7 @@ import "server-only";
 import { createHash } from "node:crypto";
 
 import type { IntegrationClientId, IntegrationConsent, IntegrationScope } from "@/db/schema";
+import type { MarketGap, MarketGapSkill } from "@/lib/dashboard/types";
 import { effectiveScopes } from "@/lib/integrations/consent";
 import { careerRoleLabel } from "@/lib/onboarding/catalog";
 import { codingActivitiesFrom, isCodingActivityRecord } from "@/lib/profile/coding-activity";
@@ -38,6 +39,43 @@ function groupEntries(facts: Fact[], group: string): { origins: string[]; fields
 }
 
 const v = (g: Group, field: string) => g[field]?.value ?? null;
+
+const clip = (s: string | null | undefined, n: number) => String(s ?? "").slice(0, n);
+
+/**
+ * The compact, shareable part of a MarketGap: demand shares exactly as the worker computed them (each carries its own
+ * JD denominator), the evidence level per skill, and the roadmap. Salary cells, company fit and editorial notes stay in
+ * AI Tathastu.
+ */
+export function marketAlignment(g: MarketGap | undefined) {
+  if (!g) return null;
+  const skill = (s: MarketGapSkill) => ({ skill: clip(s.skill, 80), share: clip(s.share, 60), have: s.have, evidence: s.evidence ?? null });
+  const steps = g.roadmap
+    ? (["foundations", "core", "tools"] as const).flatMap((stage) =>
+        g.roadmap![stage].map((st) => ({ stage, skill: clip(st.skill, 80), why: clip(st.why, 300), share: clip(st.share, 60) })),
+      ).slice(0, 20)
+    : [];
+  return {
+    roleLabel: clip(g.roleLabel, 120),
+    profileVersion: clip(g.profileVersion, 40),
+    basis: clip(g.basis, 600),
+    dataQuality: g.dataQuality?.tier ?? null,
+    readiness: g.readiness
+      ? {
+          present: { count: g.readiness.present.count, of: g.readiness.present.of },
+          demonstrated: { count: g.readiness.demonstrated.count, of: g.readiness.demonstrated.of },
+        }
+      : null,
+    mustHave: g.required.mustHave.slice(0, 25).map(skill),
+    missing: g.missing.slice(0, 25).map((s) => ({ skill: clip(s.skill, 80), share: clip(s.share, 60) })),
+    roadmap: g.roadmap
+      ? {
+          steps,
+          projects: g.roadmap.projects.slice(0, 6).map((pr) => ({ title: clip(pr.title, 160), why: clip(pr.why, 400), uses: pr.uses.slice(0, 12).map((u) => clip(u, 80)) })),
+        }
+      : null,
+  };
+}
 
 export function toProfessionalProjectionV1(
   p: ProfileData,
@@ -231,6 +269,9 @@ export function toProfessionalProjectionV1(
         // Additive (contract v1, optional): when the intelligence engine last assessed this user.
         assessedAt: primary?.assessed ? (p.view?.computedAt ?? null) : null,
         collaborationIntents: [...(p.state?.priorities ?? [])],
+        // Additive (contract v1, optional, 2026-12): the student's skills against the role's JD-derived market
+        // profile and the roadmap built from it (worker/intelligence/market_gap.py). null = not computed yet.
+        market: marketAlignment(role ? p.view?.marketGap?.[role] : undefined),
       }
     : null;
 

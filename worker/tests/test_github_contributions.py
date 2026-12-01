@@ -252,6 +252,101 @@ class SyncIndependence(unittest.TestCase):
         self.assertNotIn("visibility=", seen[0])  # public and private, as the token allows
         self.assertEqual(written["repos"], ["asha/a"])
 
+    def sync_with(self, paginate=None, get=None):
+        """sync_github with a fake GitHub; returns (written repo names or None, connection status updates, raised)."""
+        written, statuses = {}, []
+
+        class Client:
+            def __init__(self, _t): pass
+            def get(self, path):
+                if get:
+                    return get(path)
+                return ({"login": "asha"}, {}) if path == "/user" else ({"Python": 10}, {})
+            def graphql(self, q, v): return {"data": {"viewer": None}}
+            def paginate(self, path, limit):
+                return paginate() if paginate else [{"full_name": "asha/a", "name": "a", "fork": False}]
+
+        conn, cur = mock.MagicMock(), mock.MagicMock()
+        conn.cursor.return_value.__enter__.return_value = cur
+        cur.execute.side_effect = lambda sql, params=None: statuses.append(sql.split("status = '")[1].split("'")[0]) if "UPDATE connections SET status" in sql else None
+        job = Job(id="j", type="connector_sync", user_id="u1", payload={"connection_id": "c"}, attempts=1, max_attempts=3)
+        raised = None
+        with mock.patch.object(github, "fetch_one", return_value={"id": "c", "token_enc": "x"}), \
+             mock.patch.object(github, "open_credential", return_value={"access_token": "ghp_secret_token"}), \
+             mock.patch.object(gc, "table_exists", return_value=False), \
+             mock.patch.object(github, "signals_column_exists", return_value=False), \
+             mock.patch.object(github, "fetch_all", return_value=[]), \
+             mock.patch.object(github, "still_connected", return_value=True), \
+             mock.patch.object(github, "assert_still_owner"), \
+             mock.patch.object(github, "_write", side_effect=lambda c, u, p, repos, l: written.update(repos=[r["full_name"] for r in repos])), \
+             mock.patch.object(github, "enqueue_compute_intelligence"):
+            try:
+                github.sync_github(conn, job, client_factory=Client)
+            except Exception as exc:  # noqa: BLE001
+                raised = exc
+        return written.get("repos"), statuses, raised
+
+    def test_private_repositories_are_never_stored_even_if_github_returns_them(self):
+        repos, statuses, raised = self.sync_with(paginate=lambda: [
+            {"full_name": "asha/public", "name": "public", "fork": False, "private": False},
+            {"full_name": "asha/secret", "name": "secret", "fork": False, "private": True},
+        ])
+        self.assertIsNone(raised)
+        self.assertEqual(repos, ["asha/public"])
+        self.assertEqual(statuses[-1], "connected")
+
+    def test_expired_or_revoked_token_marks_the_connection_for_reconnect(self):
+        def expired(path):
+            raise github.GithubAuthError("token rejected")
+        repos, statuses, raised = self.sync_with(get=expired)
+        self.assertIsNone(repos)
+        self.assertIn("reauth_needed", statuses)
+        self.assertEqual(type(raised).__name__, "NeedsReview")
+        self.assertNotIn("ghp_secret_token", str(raised))
+
+    def test_rate_limit_and_api_errors_fail_the_attempt_for_retry_without_writing(self):
+        for exc in (RuntimeError("GitHub rate limit reached; will retry"), urllib.error.HTTPError("u", 500, "Server Error", {}, io.BytesIO(b""))):
+            def boom(path, exc=exc):
+                if path == "/user":
+                    raise exc
+                return ({}, {})
+            repos, statuses, raised = self.sync_with(get=boom)
+            self.assertIsNone(repos, "nothing partial is written")
+            self.assertIn("failed", statuses)
+            self.assertIs(raised, exc)
+
+    def test_incomplete_data_a_repository_deleted_since_listing_keeps_the_rest(self):
+        def get(path):
+            if path == "/user":
+                return {"login": "asha"}, {}
+            if path == "/repos/asha/gone/languages":
+                raise urllib.error.HTTPError(path, 404, "Not Found", {}, io.BytesIO(b""))
+            return {"Python": 10}, {}
+        repos, _, raised = self.sync_with(
+            paginate=lambda: [{"full_name": "asha/gone", "name": "gone", "fork": False}, {"full_name": "asha/ok", "name": "ok", "fork": False}],
+            get=get,
+        )
+        self.assertIsNone(raised)
+        self.assertEqual(repos, ["asha/gone", "asha/ok"])
+
+    def test_client_maps_401_to_auth_error_and_403_or_429_limits_to_retryable_rate_limit(self):
+        def fail_with(code, headers):
+            def urlopen(*a, **k):
+                raise urllib.error.HTTPError("https://api.github.com/user", code, "x", headers, io.BytesIO(b"ghp_secret_token"))
+            return urlopen
+        client = github.GithubClient("ghp_secret_token")
+        with mock.patch.object(urllib.request, "urlopen", fail_with(401, {})):
+            with self.assertRaises(github.GithubAuthError):
+                client.get("/user")
+        for code, headers in ((403, {"x-ratelimit-remaining": "0"}), (429, {})):
+            with mock.patch.object(urllib.request, "urlopen", fail_with(code, headers)):
+                with self.assertRaisesRegex(RuntimeError, "rate limit") as ctx:
+                    client.get("/user")
+                self.assertNotIn("ghp_secret_token", str(ctx.exception))
+        with mock.patch.object(urllib.request, "urlopen", fail_with(403, {"x-ratelimit-remaining": "12"})):
+            with self.assertRaises(urllib.error.HTTPError):  # a real permission error is not mistaken for a rate limit
+                client.get("/user")
+
     def run_sync_raw(self, graphql):
         """run_sync without its write_snapshot/record_failure/table_exists mocks, so callers can set their own."""
         calls = {"repos_written": False}

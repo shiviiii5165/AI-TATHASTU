@@ -99,9 +99,21 @@ test("dashboard: people preview hands off to Collaborate; removed widgets gone; 
   const { context, page } = await setUp(browser, "Structure dashboard", 1440);
   const preview = page.getByTestId("people-preview");
   await expect(preview.getByRole("heading", { name: "People you may know" })).toBeVisible();
-  // No eligible matches in this environment: a compact, honest line instead of placeholder cards.
-  await expect(preview.getByText(/No suggestions yet|Looking for people/)).toBeVisible();
-  expect(await preview.getByRole("listitem").count()).toBeLessThanOrEqual(3);
+  // Deterministic: wait until the request has finished, then the card must show exactly what the server returns for
+  // this user (other specs create members, so the shared database decides whether there are suggestions).
+  await expect(preview).toHaveAttribute("data-state", "ready");
+  const res = await context.request.get("/api/collaboration/matches");
+  expect(res.status()).toBe(200);
+  const expected = ((await res.json()).matches as { name: string }[]).slice(0, 3);
+  if (expected.length === 0) {
+    // A compact, honest line instead of placeholder cards.
+    await expect(preview.getByText(/^No suggestions yet\./)).toBeVisible();
+    await expect(preview.getByRole("listitem")).toHaveCount(0);
+  } else {
+    await expect(preview.getByRole("listitem")).toHaveCount(expected.length);
+    for (const p of expected) await expect(preview.getByText(p.name, { exact: true })).toBeVisible();
+    await expect(preview.getByText(/No suggestions yet/)).toHaveCount(0);
+  }
   await expect(preview).not.toContainText("%");
   await expect(preview.getByRole("link", { name: "Explore more on Collaborate" })).toHaveAttribute("href", "/integrations/launch/collaborate");
   await expect(preview.getByRole("link", { name: /View All|Browse Network/ })).toHaveCount(0);

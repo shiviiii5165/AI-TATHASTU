@@ -41,20 +41,28 @@ export function EcosystemOpportunitiesRow({ research, internships }: EcosystemOp
  */
 function PeopleRecommendationsCard() {
   const [people, setPeople] = useState<Array<{ id: string; name: string; role: string; institution: string | null; reason: string; initials: string }>>([]);
-  const [loading, setLoading] = useState(true);
+  // "error" is kept apart from an empty result: a failed request is never shown as "no suggestions".
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
+    let live = true;
     fetch("/api/collaboration/matches")
-      .then((res) => res.json())
-      .then((data) => {
-        if (Array.isArray(data?.matches)) setPeople(data.matches.slice(0, 3));
+      .then(async (res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        const data = await res.json();
+        if (!live) return;
+        setPeople(Array.isArray(data?.matches) ? data.matches.slice(0, 3) : []);
+        setState("ready");
       })
-      .catch(() => null)
-      .finally(() => setLoading(false));
-  }, []);
+      .catch(() => live && setState("error"));
+    return () => {
+      live = false;
+    };
+  }, [attempt]);
 
   return (
-    <div className="flex flex-col rounded-2xl border border-[#E7EAF3] bg-white p-3.5 sm:p-5 shadow-2xs" data-testid="people-preview">
+    <div className="flex flex-col rounded-2xl border border-[#E7EAF3] bg-white p-3.5 sm:p-5 shadow-2xs" data-testid="people-preview" data-state={state} aria-busy={state === "loading"}>
       <div className="flex items-center gap-2 border-b border-[#F0F2F7] pb-3">
         <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#E6F8FB] text-[#00AEC7]">
           <Users aria-hidden className="size-4" />
@@ -62,8 +70,16 @@ function PeopleRecommendationsCard() {
         <h2 className="font-sans text-sm font-bold text-[#11182B]">People you may know</h2>
       </div>
 
-      {loading ? (
+      {state === "loading" ? (
         <p className="py-4 text-xs text-[#617493]" role="status">Looking for people…</p>
+      ) : state === "error" ? (
+        <p className="py-4 text-xs text-[#8A1C36]" role="alert">
+          Suggestions couldn&apos;t be loaded just now.{" "}
+          <button type="button" onClick={() => {
+              setState("loading");
+              setAttempt((n) => n + 1);
+            }} className="font-semibold underline underline-offset-2">Try again</button>
+        </p>
       ) : people.length > 0 ? (
         <ul className="divide-y divide-[#F4F6F9] py-1" aria-label="People you may know">
           {people.map((p) => (

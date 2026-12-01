@@ -54,7 +54,8 @@ export async function similarPeople(
     [includeUnmatched ? "leftJoin" : "innerJoin"](ce, eq(ce.userId, users.id));
   const rows = await base
     .where(and(discoverableBy(viewer, { peers }), includeUnmatched ? undefined : isNotNull(ce.embedding)))
-    .orderBy(sql`${distance} + 0 asc nulls last`, sql`${sameInstitution} desc nulls last`, users.createdAt)
+    // users.id last: a total order, so the same request always returns the same people even when created_at ties.
+    .orderBy(sql`${distance} + 0 asc nulls last`, sql`${sameInstitution} desc nulls last`, users.createdAt, users.id)
     .limit(limit);
   return rows.map(({ distance: d, ...r }) => ({
     ...r,

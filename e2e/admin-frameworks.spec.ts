@@ -26,6 +26,13 @@ test("career frameworks: role profiles, sources, open questions and an immutable
   const roles = page.locator("table").first().locator("tbody tr");
   await expect(roles).toHaveCount(20);
   await expect(page.getByText("Should Robot Kinematics (forward/inverse kinematics, dynamics) be a required competency?")).toBeVisible();
+  // Every offered role's JD-derived market profile, with the profile's own sample size and data tier.
+  const market = page.getByRole("table", { name: "Market profiles by role" });
+  await expect(page.getByRole("heading", { name: "Market profiles: 43 offered roles" })).toBeVisible();
+  await expect(market.locator("tbody tr")).toHaveCount(43);
+  await expect(page.getByTestId("market-profile-ai_engineer")).toContainText("3,898");
+  await expect(page.getByTestId("market-profile-llmops_engineer")).toContainText("Low (counts only)");
+  await expect(page.getByTestId("market-profile-robotics_ai_engineer").getByRole("link", { name: "Available" })).toBeVisible();
   await page.screenshot({ path: test.info().outputPath("frameworks-index.png"), fullPage: true });
 
   await page.getByRole("link", { name: "Robotics Engineer" }).click();

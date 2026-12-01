@@ -100,7 +100,9 @@ export function IntegrationCard({ card }: { card: IntegrationCardView; projects?
             )}
           </p>
           {card.id === "collaborate" && (
-            <p className="mt-1 text-xs text-muted-foreground">Your Collaborate profile is public, so other members can find you and connect.</p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Your Collaborate career profile is public to other students and anyone with its link. Switch it to Private at any time in Collaborate&apos;s Settings → Privacy.
+            </p>
           )}
           {guidance && (
             <p role="status" className="mt-3 flex items-start gap-1.5 rounded-md border border-border bg-muted px-3 py-2 text-sm text-foreground">

@@ -96,8 +96,10 @@ export function AdminShell({ children, userEmail, userName, role }: AdminShellPr
       <aside className="hidden lg:flex flex-col w-72 shrink-0 border-r border-border bg-card/60 backdrop-blur-md sticky top-0 h-dvh z-30">
         {/* Brand Lockup */}
         <div className="h-16 px-5 border-b border-border flex items-center justify-between">
+          {/* One link only: BrandLogo with href renders its own <a>, and a link nested inside a link is invalid HTML that
+              the browser splits apart, so React's hydration failed (#418) and re-rendered every admin page client-side. */}
           <Link href="/admin" className="flex items-center gap-2.5">
-            <BrandLogo href="/admin" withTagline={false} size="sm" />
+            <BrandLogo withTagline={false} size="sm" />
             <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary tracking-wide uppercase">
               Admin OS
             </span>

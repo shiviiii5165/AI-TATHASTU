@@ -1,0 +1,981 @@
+{
+ "source": "worker/intelligence/frameworks/market",
+ "roles": [
+  {
+   "role": "ai_agent_engineer",
+   "roleLabel": "AI Agent Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "ai_agent_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:12:57+00:00",
+   "jdsDeduped": 724,
+   "jdsProfile": 603,
+   "companies": 283,
+   "tier": "normal",
+   "topSource": "ats_greenhouse",
+   "topSourceShare": 0.164,
+   "warnings": [],
+   "timeSpan": [
+    2023,
+    2026
+   ],
+   "skills": 211
+  },
+  {
+   "role": "ai_engineer",
+   "roleLabel": "AI Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "ai_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:12:48+00:00",
+   "jdsDeduped": 4821,
+   "jdsProfile": 3898,
+   "companies": 2023,
+   "tier": "normal",
+   "topSource": "hn_whoishiring",
+   "topSourceShare": 0.178,
+   "warnings": [],
+   "timeSpan": [
+    2018,
+    2026
+   ],
+   "skills": 251
+  },
+  {
+   "role": "ai_evaluation_safety_engineer",
+   "roleLabel": "AI Evaluation & Safety Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "ai_evaluation_safety_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:17:07+00:00",
+   "jdsDeduped": 206,
+   "jdsProfile": 187,
+   "companies": 98,
+   "tier": "moderate",
+   "topSource": "ats_greenhouse",
+   "topSourceShare": 0.238,
+   "warnings": [],
+   "timeSpan": [
+    2023,
+    2026
+   ],
+   "skills": 135
+  },
+  {
+   "role": "ai_infrastructure_engineer",
+   "roleLabel": "AI Infrastructure Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "ai_infrastructure_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:15:48+00:00",
+   "jdsDeduped": 483,
+   "jdsProfile": 466,
+   "companies": 161,
+   "tier": "moderate",
+   "topSource": "official_careers",
+   "topSourceShare": 0.412,
+   "warnings": [],
+   "timeSpan": [
+    2020,
+    2026
+   ],
+   "skills": 182
+  },
+  {
+   "role": "ai_researcher",
+   "roleLabel": "AI Research Engineer / Applied AI Scientist",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "ai_researcher.v1.3.json",
+   "generatedAt": "2026-12-01T15:15:49+00:00",
+   "jdsDeduped": 1397,
+   "jdsProfile": 1336,
+   "companies": 517,
+   "tier": "normal",
+   "topSource": "careers_amazon",
+   "topSourceShare": 0.241,
+   "warnings": [],
+   "timeSpan": [
+    2020,
+    2026
+   ],
+   "skills": 194
+  },
+  {
+   "role": "backend_developer",
+   "roleLabel": "Backend Developer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "backend_developer.v1.3.json",
+   "generatedAt": "2026-12-01T15:14:39+00:00",
+   "jdsDeduped": 13181,
+   "jdsProfile": 12939,
+   "companies": 4463,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.838,
+   "warnings": [
+    "hf_djinni_en_2020_2023 supplies 84% of own JDs"
+   ],
+   "timeSpan": [
+    2015,
+    2026
+   ],
+   "skills": 241
+  },
+  {
+   "role": "computer_vision_engineer",
+   "roleLabel": "Computer Vision Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "computer_vision_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:15:52+00:00",
+   "jdsDeduped": 443,
+   "jdsProfile": 401,
+   "companies": 254,
+   "tier": "moderate",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.517,
+   "warnings": [
+    "hf_djinni_en_2020_2023 supplies 52% of own JDs"
+   ],
+   "timeSpan": [
+    2019,
+    2026
+   ],
+   "skills": 167
+  },
+  {
+   "role": "cyber_security_engineer",
+   "roleLabel": "Cyber Security Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "cyber_security_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:15:25+00:00",
+   "jdsDeduped": 1642,
+   "jdsProfile": 1567,
+   "companies": 806,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.353,
+   "warnings": [],
+   "timeSpan": [
+    2019,
+    2026
+   ],
+   "skills": 192
+  },
+  {
+   "role": "data_analyst",
+   "roleLabel": "data_analyst",
+   "offered": false,
+   "published": true,
+   "version": "1.3",
+   "file": "data_analyst.v1.3.json",
+   "generatedAt": "2026-12-01T15:19:44+00:00",
+   "jdsDeduped": 5111,
+   "jdsProfile": 4725,
+   "companies": 3970,
+   "tier": "normal",
+   "topSource": "hf_djinni_2023_2026",
+   "topSourceShare": 0.55,
+   "warnings": [
+    "hf_djinni_2023_2026 supplies 55% of own JDs"
+   ],
+   "timeSpan": [
+    2017,
+    2026
+   ],
+   "skills": 219
+  },
+  {
+   "role": "data_architect",
+   "roleLabel": "Data Architect",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "data_architect.v1.3.json",
+   "generatedAt": "2026-12-01T15:18:53+00:00",
+   "jdsDeduped": 668,
+   "jdsProfile": 530,
+   "companies": 461,
+   "tier": "normal",
+   "topSource": "hf_djinni_2023_2026",
+   "topSourceShare": 0.461,
+   "warnings": [],
+   "timeSpan": [
+    2019,
+    2026
+   ],
+   "skills": 143
+  },
+  {
+   "role": "data_engineer",
+   "roleLabel": "Data Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "data_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:15:36+00:00",
+   "jdsDeduped": 12549,
+   "jdsProfile": 8792,
+   "companies": 5733,
+   "tier": "normal",
+   "topSource": "hf_djinni_2023_2026",
+   "topSourceShare": 0.286,
+   "warnings": [],
+   "timeSpan": [
+    2017,
+    2026
+   ],
+   "skills": 236
+  },
+  {
+   "role": "data_scientist",
+   "roleLabel": "Data Scientist",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "data_scientist.v1.3.json",
+   "generatedAt": "2026-12-01T15:14:15+00:00",
+   "jdsDeduped": 9935,
+   "jdsProfile": 8191,
+   "companies": 5809,
+   "tier": "normal",
+   "topSource": "hf_djinni_2023_2026",
+   "topSourceShare": 0.357,
+   "warnings": [],
+   "timeSpan": [
+    2015,
+    2026
+   ],
+   "skills": 238
+  },
+  {
+   "role": "database_administrator",
+   "roleLabel": "Database Administrator",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "database_administrator.v1.3.json",
+   "generatedAt": "2026-12-01T15:19:12+00:00",
+   "jdsDeduped": 1047,
+   "jdsProfile": 932,
+   "companies": 621,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.568,
+   "warnings": [
+    "hf_djinni_en_2020_2023 supplies 57% of own JDs"
+   ],
+   "timeSpan": [
+    2019,
+    2026
+   ],
+   "skills": 156
+  },
+  {
+   "role": "deep_learning_engineer",
+   "roleLabel": "Deep Learning Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "deep_learning_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:15:55+00:00",
+   "jdsDeduped": 156,
+   "jdsProfile": 140,
+   "companies": 67,
+   "tier": "moderate",
+   "topSource": "official_careers",
+   "topSourceShare": 0.295,
+   "warnings": [],
+   "timeSpan": [
+    2019,
+    2026
+   ],
+   "skills": 128
+  },
+  {
+   "role": "devops_cloud_engineer",
+   "roleLabel": "DevOps / Cloud Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "devops_cloud_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:15:20+00:00",
+   "jdsDeduped": 8373,
+   "jdsProfile": 8188,
+   "companies": 2809,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.789,
+   "warnings": [
+    "hf_djinni_en_2020_2023 supplies 79% of own JDs"
+   ],
+   "timeSpan": [
+    2018,
+    2026
+   ],
+   "skills": 232
+  },
+  {
+   "role": "distributed_systems_engineer",
+   "roleLabel": "Systems / Distributed Systems Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "distributed_systems_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:15:51+00:00",
+   "jdsDeduped": 1214,
+   "jdsProfile": 1189,
+   "companies": 494,
+   "tier": "normal",
+   "topSource": "ats_greenhouse",
+   "topSourceShare": 0.325,
+   "warnings": [],
+   "timeSpan": [
+    2014,
+    2026
+   ],
+   "skills": 205
+  },
+  {
+   "role": "dotnet_developer",
+   "roleLabel": ".NET Developer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "dotnet_developer.v1.3.json",
+   "generatedAt": "2026-12-01T15:19:07+00:00",
+   "jdsDeduped": 4968,
+   "jdsProfile": 4840,
+   "companies": 1490,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.921,
+   "warnings": [
+    "hf_djinni_en_2020_2023 supplies 92% of own JDs"
+   ],
+   "timeSpan": [
+    2019,
+    2026
+   ],
+   "skills": 201
+  },
+  {
+   "role": "edge_federated_ai_engineer",
+   "roleLabel": "Edge & Federated AI Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "edge_federated_ai_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:17:24+00:00",
+   "jdsDeduped": 61,
+   "jdsProfile": 58,
+   "companies": 31,
+   "tier": "low",
+   "topSource": "official_careers",
+   "topSourceShare": 0.344,
+   "warnings": [
+    "Low data: own figures shown as counts; any related-role estimate is separate"
+   ],
+   "timeSpan": [
+    2020,
+    2026
+   ],
+   "skills": 91
+  },
+  {
+   "role": "embedded_firmware_engineer",
+   "roleLabel": "Embedded / Firmware Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "embedded_firmware_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:16:48+00:00",
+   "jdsDeduped": 2027,
+   "jdsProfile": 1996,
+   "companies": 630,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.479,
+   "warnings": [],
+   "timeSpan": [
+    2019,
+    2026
+   ],
+   "skills": 189
+  },
+  {
+   "role": "engineering_manager",
+   "roleLabel": "Engineering Lead / Manager",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "engineering_manager.v1.3.json",
+   "generatedAt": "2026-12-01T15:18:58+00:00",
+   "jdsDeduped": 2425,
+   "jdsProfile": 2144,
+   "companies": 1208,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.391,
+   "warnings": [],
+   "timeSpan": [
+    2019,
+    2026
+   ],
+   "skills": 239
+  },
+  {
+   "role": "forward_deployed_engineer",
+   "roleLabel": "Forward Deployed Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "forward_deployed_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:16:49+00:00",
+   "jdsDeduped": 311,
+   "jdsProfile": 308,
+   "companies": 130,
+   "tier": "moderate",
+   "topSource": "ats_greenhouse",
+   "topSourceShare": 0.318,
+   "warnings": [],
+   "timeSpan": [
+    2021,
+    2026
+   ],
+   "skills": 176
+  },
+  {
+   "role": "frontend_developer",
+   "roleLabel": "Frontend Developer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "frontend_developer.v1.3.json",
+   "generatedAt": "2026-12-01T15:15:11+00:00",
+   "jdsDeduped": 13475,
+   "jdsProfile": 13345,
+   "companies": 4482,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.873,
+   "warnings": [
+    "hf_djinni_en_2020_2023 supplies 87% of own JDs"
+   ],
+   "timeSpan": [
+    2015,
+    2026
+   ],
+   "skills": 221
+  },
+  {
+   "role": "full_stack_developer",
+   "roleLabel": "Full Stack Developer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "full_stack_developer.v1.3.json",
+   "generatedAt": "2026-12-01T15:13:44+00:00",
+   "jdsDeduped": 11057,
+   "jdsProfile": 10471,
+   "companies": 3805,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.723,
+   "warnings": [
+    "hf_djinni_en_2020_2023 supplies 72% of own JDs"
+   ],
+   "timeSpan": [
+    2014,
+    2026
+   ],
+   "skills": 229
+  },
+  {
+   "role": "generative_ai_engineer",
+   "roleLabel": "Generative AI Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "generative_ai_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:12:56+00:00",
+   "jdsDeduped": 811,
+   "jdsProfile": 461,
+   "companies": 274,
+   "tier": "moderate",
+   "topSource": "kaggle_naukri_2026",
+   "topSourceShare": 0.369,
+   "warnings": [],
+   "timeSpan": [
+    2023,
+    2026
+   ],
+   "skills": 204
+  },
+  {
+   "role": "graph_ai_engineer",
+   "roleLabel": "Graph AI Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "graph_ai_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:17:56+00:00",
+   "jdsDeduped": 25,
+   "jdsProfile": 17,
+   "companies": 15,
+   "tier": "low",
+   "topSource": "kaggle_naukri_2026",
+   "topSourceShare": 0.24,
+   "warnings": [
+    "Low data: own figures shown as counts; any related-role estimate is separate",
+    "Fewer than 30 own full-text JDs: no must-have / preferred bands; see the related-role estimate"
+   ],
+   "timeSpan": [
+    2021,
+    2026
+   ],
+   "skills": 68
+  },
+  {
+   "role": "java_developer",
+   "roleLabel": "Java Developer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "java_developer.v1.3.json",
+   "generatedAt": "2026-12-01T15:16:45+00:00",
+   "jdsDeduped": 6578,
+   "jdsProfile": 6430,
+   "companies": 1745,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.882,
+   "warnings": [
+    "hf_djinni_en_2020_2023 supplies 88% of own JDs"
+   ],
+   "timeSpan": [
+    2017,
+    2026
+   ],
+   "skills": 209
+  },
+  {
+   "role": "llm_application_engineer",
+   "roleLabel": "LLM Application Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "llm_application_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:16:57+00:00",
+   "jdsDeduped": 23,
+   "jdsProfile": 15,
+   "companies": 13,
+   "tier": "low",
+   "topSource": "kaggle_naukri_2026",
+   "topSourceShare": 0.348,
+   "warnings": [
+    "Low data: own figures shown as counts; any related-role estimate is separate",
+    "Fewer than 30 own full-text JDs: no must-have / preferred bands; see the related-role estimate"
+   ],
+   "timeSpan": [
+    2023,
+    2026
+   ],
+   "skills": 61
+  },
+  {
+   "role": "llm_model_engineer",
+   "roleLabel": "LLM Model Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "llm_model_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:16:00+00:00",
+   "jdsDeduped": 88,
+   "jdsProfile": 87,
+   "companies": 52,
+   "tier": "low",
+   "topSource": "ats_ashby",
+   "topSourceShare": 0.386,
+   "warnings": [
+    "Low data: own figures shown as counts; any related-role estimate is separate"
+   ],
+   "timeSpan": [
+    2023,
+    2026
+   ],
+   "skills": 102
+  },
+  {
+   "role": "llmops_engineer",
+   "roleLabel": "LLMOps Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "llmops_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:17:38+00:00",
+   "jdsDeduped": 5,
+   "jdsProfile": 2,
+   "companies": 2,
+   "tier": "low",
+   "topSource": "kaggle_naukri_2026",
+   "topSourceShare": 0.6,
+   "warnings": [
+    "kaggle_naukri_2026 supplies 60% of own JDs",
+    "Low data: own figures shown as counts; any related-role estimate is separate",
+    "Fewer than 30 own full-text JDs: no must-have / preferred bands; see the related-role estimate"
+   ],
+   "timeSpan": [
+    2025,
+    2026
+   ],
+   "skills": 21
+  },
+  {
+   "role": "ml_engineer",
+   "roleLabel": "ML Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "ml_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:13:13+00:00",
+   "jdsDeduped": 4403,
+   "jdsProfile": 3288,
+   "companies": 1925,
+   "tier": "normal",
+   "topSource": "kaggle_naukri_2026",
+   "topSourceShare": 0.196,
+   "warnings": [],
+   "timeSpan": [
+    2018,
+    2026
+   ],
+   "skills": 244
+  },
+  {
+   "role": "mlops_engineer",
+   "roleLabel": "MLOps Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "mlops_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:15:47+00:00",
+   "jdsDeduped": 357,
+   "jdsProfile": 246,
+   "companies": 201,
+   "tier": "moderate",
+   "topSource": "naukri_ds_dump",
+   "topSourceShare": 0.269,
+   "warnings": [],
+   "timeSpan": [
+    2020,
+    2026
+   ],
+   "skills": 173
+  },
+  {
+   "role": "mobile_developer",
+   "roleLabel": "Mobile App Developer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "mobile_developer.v1.3.json",
+   "generatedAt": "2026-12-01T15:15:45+00:00",
+   "jdsDeduped": 8161,
+   "jdsProfile": 8058,
+   "companies": 2699,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.868,
+   "warnings": [
+    "hf_djinni_en_2020_2023 supplies 87% of own JDs"
+   ],
+   "timeSpan": [
+    2014,
+    2026
+   ],
+   "skills": 210
+  },
+  {
+   "role": "multimodal_ai_engineer",
+   "roleLabel": "Multimodal AI Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "multimodal_ai_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:16:50+00:00",
+   "jdsDeduped": 96,
+   "jdsProfile": 95,
+   "companies": 40,
+   "tier": "low",
+   "topSource": "hn_whoishiring",
+   "topSourceShare": 0.354,
+   "warnings": [
+    "Low data: own figures shown as counts; any related-role estimate is separate"
+   ],
+   "timeSpan": [
+    2023,
+    2026
+   ],
+   "skills": 111
+  },
+  {
+   "role": "nlp_engineer",
+   "roleLabel": "Natural Language Processing (NLP) Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "nlp_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:15:53+00:00",
+   "jdsDeduped": 278,
+   "jdsProfile": 219,
+   "companies": 170,
+   "tier": "moderate",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.306,
+   "warnings": [],
+   "timeSpan": [
+    2019,
+    2026
+   ],
+   "skills": 155
+  },
+  {
+   "role": "platform_infrastructure_engineer",
+   "roleLabel": "Platform / Infrastructure Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "platform_infrastructure_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:16:19+00:00",
+   "jdsDeduped": 1938,
+   "jdsProfile": 1834,
+   "companies": 967,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.261,
+   "warnings": [],
+   "timeSpan": [
+    2019,
+    2026
+   ],
+   "skills": 222
+  },
+  {
+   "role": "prompt_engineer",
+   "roleLabel": "Prompt Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "prompt_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:19:17+00:00",
+   "jdsDeduped": 30,
+   "jdsProfile": 10,
+   "companies": 10,
+   "tier": "low",
+   "topSource": "kaggle_naukri_2026",
+   "topSourceShare": 0.533,
+   "warnings": [
+    "kaggle_naukri_2026 supplies 53% of own JDs",
+    "Low data: own figures shown as counts; any related-role estimate is separate",
+    "Fewer than 30 own full-text JDs: no must-have / preferred bands; see the related-role estimate"
+   ],
+   "timeSpan": [
+    2023,
+    2026
+   ],
+   "skills": 26
+  },
+  {
+   "role": "python_developer",
+   "roleLabel": "Python Developer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "python_developer.v1.3.json",
+   "generatedAt": "2026-12-01T15:16:32+00:00",
+   "jdsDeduped": 4794,
+   "jdsProfile": 4027,
+   "companies": 1599,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.775,
+   "warnings": [
+    "hf_djinni_en_2020_2023 supplies 78% of own JDs"
+   ],
+   "timeSpan": [
+    2018,
+    2026
+   ],
+   "skills": 238
+  },
+  {
+   "role": "qa_test_engineer",
+   "roleLabel": "QA / Test Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "qa_test_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:18:37+00:00",
+   "jdsDeduped": 14015,
+   "jdsProfile": 13665,
+   "companies": 3718,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.847,
+   "warnings": [
+    "hf_djinni_en_2020_2023 supplies 85% of own JDs"
+   ],
+   "timeSpan": [
+    2015,
+    2026
+   ],
+   "skills": 225
+  },
+  {
+   "role": "rl_engineer",
+   "roleLabel": "Reinforcement Learning Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "rl_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:17:09+00:00",
+   "jdsDeduped": 47,
+   "jdsProfile": 43,
+   "companies": 30,
+   "tier": "low",
+   "topSource": "ats_ashby",
+   "topSourceShare": 0.255,
+   "warnings": [
+    "Low data: own figures shown as counts; any related-role estimate is separate"
+   ],
+   "timeSpan": [
+    2022,
+    2026
+   ],
+   "skills": 68
+  },
+  {
+   "role": "robotics_ai_engineer",
+   "roleLabel": "Robotics Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "robotics_ai_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:15:54+00:00",
+   "jdsDeduped": 241,
+   "jdsProfile": 233,
+   "companies": 93,
+   "tier": "moderate",
+   "topSource": "ats_greenhouse",
+   "topSourceShare": 0.191,
+   "warnings": [],
+   "timeSpan": [
+    2019,
+    2026
+   ],
+   "skills": 150
+  },
+  {
+   "role": "salesforce_developer",
+   "roleLabel": "Salesforce Developer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "salesforce_developer.v1.3.json",
+   "generatedAt": "2026-12-01T15:19:14+00:00",
+   "jdsDeduped": 654,
+   "jdsProfile": 554,
+   "companies": 321,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.616,
+   "warnings": [
+    "hf_djinni_en_2020_2023 supplies 62% of own JDs"
+   ],
+   "timeSpan": [
+    2018,
+    2026
+   ],
+   "skills": 132
+  },
+  {
+   "role": "servicenow_developer",
+   "roleLabel": "ServiceNow Developer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "servicenow_developer.v1.3.json",
+   "generatedAt": "2026-12-01T15:19:16+00:00",
+   "jdsDeduped": 126,
+   "jdsProfile": 84,
+   "companies": 52,
+   "tier": "low",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.46,
+   "warnings": [
+    "Low data: own figures shown as counts; any related-role estimate is separate"
+   ],
+   "timeSpan": [
+    2020,
+    2026
+   ],
+   "skills": 61
+  },
+  {
+   "role": "software_engineer",
+   "roleLabel": "Software Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "software_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:12:26+00:00",
+   "jdsDeduped": 18213,
+   "jdsProfile": 16995,
+   "companies": 5327,
+   "tier": "normal",
+   "topSource": "hf_djinni_en_2020_2023",
+   "topSourceShare": 0.492,
+   "warnings": [],
+   "timeSpan": [
+    2015,
+    2026
+   ],
+   "skills": 257
+  },
+  {
+   "role": "speech_ai_engineer",
+   "roleLabel": "Speech AI Engineer",
+   "offered": true,
+   "published": true,
+   "version": "1.3",
+   "file": "speech_ai_engineer.v1.3.json",
+   "generatedAt": "2026-12-01T15:17:19+00:00",
+   "jdsDeduped": 80,
+   "jdsProfile": 72,
+   "companies": 50,
+   "tier": "low",
+   "topSource": "hn_whoishiring",
+   "topSourceShare": 0.2,
+   "warnings": [
+    "Low data: own figures shown as counts; any related-role estimate is separate"
+   ],
+   "timeSpan": [
+    2020,
+    2026
+   ],
+   "skills": 103
+  }
+ ]
+}

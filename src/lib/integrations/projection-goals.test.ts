@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 
-import { toProfessionalProjectionV1 } from "./projection";
+import marketFixture from "@/components/dashboard/__fixtures__/market-gap-ml-engineer-B.json";
+import type { MarketGap } from "@/lib/dashboard/types";
+
+import { marketAlignment, toProfessionalProjectionV1 } from "./projection";
 
 // A minimal ProfileData: only what the projection reads.
 const profile = {
@@ -58,6 +61,7 @@ describe("ProfessionalProjectionV1 additive fields", () => {
       assessed: true,
       assessedAt: "2026-11-01T00:00:00Z",
       collaborationIntents: ["collaborate", "people_mentors"],
+      market: null, // no market gap computed for this view
     });
     const without = toProfessionalProjectionV1(profile, "collaborate", consent({ skills: true }));
     expect(without.goals).toBeNull();
@@ -68,6 +72,30 @@ describe("ProfessionalProjectionV1 additive fields", () => {
     const sparse = { ...profile, view: { ...profile.view!, intelligence: { skills: [], roles: [{ role: "ml_engineer", assessed: false, open: [] }] } } } as unknown as typeof profile;
     const p = toProfessionalProjectionV1(sparse, "collaborate", consent({ eris: true }));
     expect(p.goals).toMatchObject({ needs: [], assessed: false, assessedAt: null });
+  });
+});
+
+describe("market alignment (goals.market)", () => {
+  const gap = marketFixture as unknown as MarketGap;
+  const withMarket = { ...profile, view: { ...profile.view!, marketGap: { ml_engineer: gap } } } as unknown as typeof profile;
+
+  it("sends the worker's shares, evidence and roadmap unchanged, for the student's own role only", () => {
+    const m = toProfessionalProjectionV1(withMarket, "collaborate", consent({ eris: true })).goals!.market!;
+    expect(m.roleLabel).toBe(gap.roleLabel);
+    expect(m.basis).toBe(gap.basis);
+    expect(m.mustHave).toEqual(gap.required.mustHave.slice(0, 25).map((s) => ({ skill: s.skill, share: s.share, have: s.have, evidence: s.evidence ?? null })));
+    expect(m.missing.map((s) => s.skill)).toEqual(gap.missing.slice(0, 25).map((s) => s.skill));
+    if (gap.readiness) expect(m.readiness).toEqual({ present: { count: gap.readiness.present.count, of: gap.readiness.present.of }, demonstrated: { count: gap.readiness.demonstrated.count, of: gap.readiness.demonstrated.of } });
+    if (gap.roadmap) expect(m.roadmap!.steps.map((s) => s.skill)).toEqual([...gap.roadmap.foundations, ...gap.roadmap.core, ...gap.roadmap.tools].slice(0, 20).map((s) => s.skill));
+    // Salary, company fit and editorial notes stay in AI Tathastu.
+    expect(JSON.stringify(m)).not.toMatch(/p50|companyFit|editorialNotes/);
+  });
+
+  it("is null for another role's gap and absent without the eris scope", () => {
+    const otherRole = { ...profile, view: { ...profile.view!, marketGap: { data_analyst: gap } } } as unknown as typeof profile;
+    expect(toProfessionalProjectionV1(otherRole, "collaborate", consent({ eris: true })).goals!.market).toBeNull();
+    expect(toProfessionalProjectionV1(withMarket, "collaborate", consent({ skills: true })).goals).toBeNull();
+    expect(marketAlignment(undefined)).toBeNull();
   });
 });
 

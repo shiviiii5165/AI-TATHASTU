@@ -73,8 +73,12 @@ export function AuthorizeForm({
             />
           </>
         )}
-        <p className="mt-4 text-sm text-muted-foreground">
-          You can change this or disconnect at any time in Settings → Integrations. Your phone number and resume file are never shared.
+        <p className="mt-4 text-sm text-muted-foreground" data-testid="authorize-footnote">
+          {client.id === "collaborate"
+            ? "Your Collaborate career profile is public to other students and anyone with its link. You can switch it to Private at any time in Collaborate's Settings → Privacy. Your phone number, email, passwords and resume file are never shown on it."
+            : client.id === "avasar"
+              ? "Every AI Tathastu account is linked to Avsar. Deleting your AI Tathastu account removes you from Avsar too. Your phone number and resume file are never shared."
+              : "You can change this or disconnect at any time in Settings → Integrations. Your phone number and resume file are never shared."}
         </p>
       </div>
 

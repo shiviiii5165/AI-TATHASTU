@@ -5,6 +5,7 @@ import { Card, Empty } from "@/components/admin/intelligence/charts";
 import { FrameworkReviewForm } from "@/components/admin/intelligence/framework-review-form";
 import { hasPermission, requireAdminPermission } from "@/lib/admin/rbac";
 import { assessmentQuality, FRAMEWORK, reviewsFor, roleProfile, roleSummaries } from "@/lib/intelligence/frameworks";
+import { MARKET_INDEX_SOURCE, offeredMarketProfiles } from "@/lib/intelligence/market-index";
 
 const DECISION_LABEL = { approved: "Approved", changes_requested: "Changes requested", question_resolved: "Resolved", question_deferred: "Deferred" } as const;
 const STATE_LABEL: Record<string, string> = { not_enough_evidence: "Not enough evidence", early: "Early", developing: "Developing", strong: "Strong", requirements_demonstrated: "Requirements demonstrated" };
@@ -30,6 +31,7 @@ async function Content({ searchParams }: { searchParams: Promise<{ role?: string
   const profile = role ? roleProfile(role) : null;
   const [reviews, quality] = await Promise.all([reviewsFor(FRAMEWORK.frameworkVersion), assessmentQuality()]);
   const latest = (r: string | null) => reviews?.find((x) => x.role === r && !x.questionId);
+  const frameworkRoles = new Set(roleSummaries().map((r) => r.id));
 
   return (
     <div className="space-y-6">
@@ -120,6 +122,33 @@ async function Content({ searchParams }: { searchParams: Promise<{ role?: string
                       <td className="pr-2 tabular-nums">{r.references}{r.unreachableReferences ? <span className="text-amber-700"> ({r.unreachableReferences} not reachable)</span> : null}</td>
                       <td className="pr-2 tabular-nums">{r.openQuestions}</td>
                       <td>{latest(r.id) ? DECISION_LABEL[latest(r.id)!.decision] : "Not reviewed"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+
+          <Card
+            title={`Market profiles: ${offeredMarketProfiles().length} offered roles`}
+            subtitle="Every career role students can choose, with the JD-derived market profile its demand percentages come from. Sample sizes and warnings are the profile's own. A role without a competency framework is shown as such; nothing is filled in for it."
+            source={MARKET_INDEX_SOURCE}
+          >
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[820px] text-xs" aria-label="Market profiles by role">
+                <thead className="text-left text-muted-foreground">
+                  <tr><th scope="col" className="py-1 pr-2">Role</th><th scope="col" className="pr-2">Profile</th><th scope="col" className="pr-2">Own full-text JDs</th><th scope="col" className="pr-2">Companies</th><th scope="col" className="pr-2">Data</th><th scope="col" className="pr-2">Competency framework</th><th scope="col">Warnings</th></tr>
+                </thead>
+                <tbody>
+                  {offeredMarketProfiles().map((m) => (
+                    <tr key={m.role} className="border-t border-border align-top" data-testid={`market-profile-${m.role}`}>
+                      <th scope="row" className="py-1.5 pr-2 text-left font-semibold">{m.roleLabel}</th>
+                      <td className="pr-2">v{m.version}</td>
+                      <td className="pr-2 tabular-nums">{m.jdsProfile?.toLocaleString("en-IN") ?? "—"}</td>
+                      <td className="pr-2 tabular-nums">{m.companies?.toLocaleString("en-IN") ?? "—"}</td>
+                      <td className="pr-2">{m.tier === "low" ? "Low (counts only)" : m.tier === "moderate" ? "Moderate" : m.tier === "normal" ? "Normal" : "—"}</td>
+                      <td className="pr-2">{frameworkRoles.has(m.role) ? <Link href={`/admin/intelligence/frameworks?role=${m.role}`} className="hover:underline">Available</Link> : "Not yet"}</td>
+                      <td className="text-muted-foreground">{m.warnings.join("; ") || "None"}</td>
                     </tr>
                   ))}
                 </tbody>
