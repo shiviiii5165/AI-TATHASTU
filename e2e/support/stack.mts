@@ -64,7 +64,7 @@ async function startDatabase() {
     `);
   } catch {}
 
-  const server = new PGLiteSocketServer({ db, port: DB_PORT, host: "127.0.0.1", maxConnections: 16 });
+  const server = new PGLiteSocketServer({ db, port: DB_PORT, host: "127.0.0.1", maxConnections: 64 });
   await server.start();
 }
 

@@ -129,7 +129,11 @@ def _pdf(data: bytes, force_ocr: bool = False) -> Document:
             text_blocks = [b for b in page.get_text("blocks", sort=True) if b[6] == 0]
             raw = [b for b in text_blocks if b[4].strip()]
             blank += len(text_blocks) - len(raw)
-            if not force_ocr and sum(len(b[4].strip()) for b in raw) >= MIN_TEXT_CHARS:
+            use_text = not force_ocr and sum(len(b[4].strip()) for b in raw) >= MIN_TEXT_CHARS
+            if not use_text and not force_ocr and raw and index < MAX_OCR_PAGES and not shutil.which("tesseract"):
+                # Sparse text layer and no OCR on this worker: the text we have beats failing the upload.
+                use_text = True
+            if use_text:
                 pages.append(PageInfo(number, "text"))
                 tables = _tables(page)
                 raw = [b for b in raw if not any(_inside(b, t) for t in tables) and not PAGE_FOOTER.match(b[4].strip())]
