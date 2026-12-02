@@ -74,6 +74,7 @@ class SkillIndex:
         self.by_alias: Dict[str, str] = dict(by_alias)
         self.names: Dict[str, str] = dict(names)
         self.categories: Dict[str, str] = dict(categories)
+        self.normalised: Dict[str, Tuple[str, str]] = {}  # mention -> (canonical, method) mapped by the normaliser
 
     def resolve(self, mention: str) -> Optional[str]:
         name = re.sub(r"\s+", " ", mention).strip(" .,;:()[]")
@@ -82,6 +83,16 @@ class SkillIndex:
         key = alias_key(name)
         if key in self.by_alias:
             return self.by_alias[key]
+        # Not an exact alias: a typo or unseen variant of a catalogue skill ("Kubernets", "Postgre SQL") counts toward
+        # that skill when the normaliser is confident; anything else stays an unknown skill (discovery), as before.
+        # No alias row is written: the catalogue never changes by itself.
+        from intelligence.normalize import get_normaliser
+        canonical, how, _conf = get_normaliser()(name)
+        if canonical and how in ("fuzzy", "embedding"):
+            skill_id = self.by_alias.get(alias_key(canonical))
+            if skill_id:
+                self.normalised[name] = (canonical, how)
+                return skill_id
         self.cur.execute(
             """WITH ins AS (
                  INSERT INTO skills (canonical_name, category) VALUES (%s, 'other')

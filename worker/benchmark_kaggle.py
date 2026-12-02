@@ -33,12 +33,11 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Dict, List
 
-from dotenv import load_dotenv
-
 HERE = Path(__file__).resolve().parent
-load_dotenv(HERE / ".env")
-load_dotenv(HERE.parent / ".env.local")
 sys.path.insert(0, str(HERE))
+from local_env import load_local_env  # noqa: E402  opt-in only (WORKER_ENV_FILE)
+
+load_local_env()
 
 import provider_router  # noqa: E402
 from resume.extract import extract_facts  # noqa: E402

@@ -23,7 +23,7 @@ Scanned PDFs and images need the Tesseract binary on the host (`brew install tes
 
 ## Environment
 
-Read from `../.env.local` (or `worker/.env`). Provider keys live **only** here, never in Vercel.
+Read from the environment. For a local run, point `WORKER_ENV_FILE` at a settings file explicitly (nothing is loaded by default: `../.env.local` holds production credentials and is never read implicitly). Provider keys live **only** here, never in Vercel.
 
 | Env | Default | Purpose |
 | --- | --- | --- |

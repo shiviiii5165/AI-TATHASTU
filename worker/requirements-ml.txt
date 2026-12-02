@@ -1,0 +1,9 @@
+# OPTIONAL: turns on the embedding layer of skill normalisation (intelligence/normalize.py, BAAI/bge-small-en-v1.5).
+# Without these the worker uses the deterministic layers only (alias, ambiguity/short-token abstention, typo matching).
+# CPU wheels: no GPU is needed in production (about 0.5 ms per unmatched mention, about 130 MB model download once).
+#   pip install -r requirements.txt -r requirements-ml.txt
+# Set WORKER_SKILL_EMBEDDINGS=0 to keep it off even when installed.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1
+sentence-transformers==5.7.0
+transformers==4.56.0

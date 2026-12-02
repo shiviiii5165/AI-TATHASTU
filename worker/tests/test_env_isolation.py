@@ -30,14 +30,28 @@ class ImportLoadsNoCredentials(unittest.TestCase):
         out = subprocess.run([sys.executable, "-c", code], cwd=WORKER, env=_clean_env(), capture_output=True, text=True, check=True)
         self.assertEqual(out.stdout.strip().splitlines()[-1], "None")
 
-    def test_only_entry_points_load_env_files(self):
-        for name in ("worker.py", "server.py"):
-            lines = (WORKER / name).read_text(encoding="utf-8").splitlines()
-            for i, line in enumerate(lines):
-                if line.lstrip().startswith("load_dotenv("):
-                    self.assertTrue(line.startswith("    "), f"{name}:{i + 1} loads env files at module level")
-                    guard = next(l for l in reversed(lines[:i]) if l and not l.startswith(" "))
-                    self.assertIn('__name__ == "__main__"', guard, f"{name}:{i + 1}")
+    def test_no_code_loads_env_files_except_the_opt_in_helper(self):
+        offenders = []
+        for f in WORKER.rglob("*.py"):
+            if any(p.startswith(".venv") or p == "site-packages" for p in f.parts) or "tests" in f.parts or f.name == "local_env.py":
+                continue
+            if "load_dotenv(" in f.read_text(encoding="utf-8", errors="ignore"):
+                offenders.append(str(f.relative_to(WORKER)))
+        self.assertEqual(offenders, [], "env files must only be loaded through local_env.load_local_env (opt-in)")
+
+    def test_entry_point_ignores_env_local_unless_opted_in(self):
+        with tempfile.TemporaryDirectory() as d:
+            env_file = Path(d) / ".env.local"
+            env_file.write_text("WORKER_DATABASE_URL=postgres://u:p@prod.invalid.example/db\n", encoding="utf-8")
+            code = ("import os, sys; sys.path.insert(0, r'%s'); os.chdir(r'%s');"
+                    "from local_env import load_local_env; load_local_env(); print(os.environ.get('WORKER_DATABASE_URL'))") % (WORKER, d)
+            env = _clean_env(); env.pop("WORKER_ENV_FILE", None)
+            out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True)
+            self.assertEqual(out.stdout.strip().splitlines()[-1], "None")
+            env["WORKER_ENV_FILE"] = str(env_file)
+            env["WORKER_DATABASE_URL"] = "postgres://local@127.0.0.1/db"  # an explicit setting always wins
+            out = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, check=True)
+            self.assertEqual(out.stdout.strip().splitlines()[-1], "postgres://local@127.0.0.1/db")
 
 
 class ScriptGuard(unittest.TestCase):

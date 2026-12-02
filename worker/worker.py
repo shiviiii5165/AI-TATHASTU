@@ -33,7 +33,6 @@ from typing import Any, Callable, Dict, Optional
 
 import psycopg2
 import psycopg2.extras
-from dotenv import load_dotenv
 
 import ai_budget
 from connectors.sync import SUPPORTED_SOURCES, process_connector_sync
@@ -45,10 +44,10 @@ from resume.extract import process_resume_extract
 
 HERE = Path(__file__).resolve().parent
 if __name__ == "__main__":
-    # Only as the entry point. Merely importing this module (a test does) must never pick up
-    # the credentials in .env.local.
-    load_dotenv(HERE / ".env")
-    load_dotenv(HERE.parent / ".env.local")
+    # Only as the entry point, and only when WORKER_ENV_FILE names a file: .env.local (production
+    # credentials) is never loaded implicitly. See local_env.py.
+    from local_env import load_local_env
+    load_local_env()
 
 WORKER_ID = os.environ.get("WORKER_ID") or f"{socket.gethostname()}:{os.getpid()}"
 LOCK_SECONDS = int(os.environ.get("WORKER_LOCK_SECONDS", "300"))

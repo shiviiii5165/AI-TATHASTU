@@ -118,7 +118,7 @@ Render sets `PORT` itself. Never put SMTP credentials on Render: free web servic
 
 ### Local development
 
-Copy `.env.example` to `.env.local`. The web app and the worker both read it (the worker from `../.env.local`). Fill in what you need from both tables above. Use the direct Neon URL for `WORKER_DATABASE_URL`, and leave `WORKER_WAKE_URL` empty when running the worker yourself.
+Copy `.env.example` to `.env.local`. The web app reads it. The worker never reads it implicitly: for a local run, set `WORKER_ENV_FILE` to the settings file you mean (for example a copy pointing at a local database). Variables already set in the environment always win. Fill in what you need from both tables above. Use the direct Neon URL for `WORKER_DATABASE_URL`, and leave `WORKER_WAKE_URL` empty when running the worker yourself.
 
 Local-only options:
 

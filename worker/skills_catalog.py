@@ -83,7 +83,7 @@ CATALOG: List[Entry] = [
     ("Transformers (architecture)", "concept", ["transformer models", "attention mechanism"], False),
     ("Convolutional Neural Networks", "concept", ["cnn", "cnns"], False),
     ("Recurrent Neural Networks", "concept", ["rnn", "rnns", "lstm", "lstms"], False),
-    ("Statistics", "concept", ["statistical analysis", "hypothesis testing", "statistical inference", "a/b testing", "statsmodels"], False),
+    ("Statistics", "concept", ["statistical analysis", "hypothesis testing", "statistical inference", "statsmodels"], False),  # "a/b testing" belongs to A/B Testing only (it double-counted)
     ("Probability", "concept", [], False),
     ("Linear Algebra", "concept", [], False),
     ("Calculus and Optimization", "concept", ["gradient descent", "stochastic gradient descent", "convex optimization", "numerical optimization", "multivariable calculus", "automatic differentiation"], False),

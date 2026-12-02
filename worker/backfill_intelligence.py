@@ -57,10 +57,8 @@ def load_env() -> str:
     """A URL set in the environment always wins; .env.local only fills in when none is set. (Mixing the two once
     sent a "local" run to the .env.local database: WORKER_DATABASE_URL from the file outranked DATABASE_URL.)"""
     explicit = os.environ.get("WORKER_DATABASE_URL") or os.environ.get("DATABASE_URL")
-    env = Path(__file__).resolve().parent.parent / ".env.local"
-    if env.exists():
-        from dotenv import load_dotenv
-        load_dotenv(env, override=False)
+    from local_env import load_local_env  # opt-in only (WORKER_ENV_FILE); never .env.local implicitly
+    load_local_env()
     dsn = explicit or os.environ.get("WORKER_DATABASE_URL") or os.environ.get("DATABASE_URL")
     if not dsn:
         raise SystemExit("Set DATABASE_URL (or WORKER_DATABASE_URL).")
