@@ -8,7 +8,8 @@ import http from "k6/http";
 import { SharedArray } from "k6/data";
 import { Rate, Trend } from "k6/metrics";
 
-const BASE = __ENV.BASE || "http://host.docker.internal:3100";
+// One URL or several comma-separated: VUs are spread round-robin, each sticks to one instance.
+const BASES = (__ENV.BASE || "http://host.docker.internal:3100").split(",");
 const sessions = new SharedArray("sessions", () => JSON.parse(open(__ENV.TOKENS || "/data/tokens.json")));
 const ROUTES = {
   dashboard: "/dashboard",
@@ -30,9 +31,10 @@ export default function () {
   const s = sessions[(__VU - 1) % sessions.length];
   const params = { headers: { Cookie: `authjs.session-token=${s.cookie}` }, redirects: 0 };
   for (const [name, path] of Object.entries(ROUTES)) {
-    const r = http.get(`${BASE}${path}`, params);
+    const r = http.get(`${BASES[__VU % BASES.length]}${path}`, params);
     trends[name].add(r.timings.duration);
     const ok = check(r, { "2xx": (x) => x.status >= 200 && x.status < 300 });
     errors.add(!ok);
+    if (!ok && __ENV.LOG_FAILS) console.warn(`FAIL ${name} ${r.status} ${r.error || ""} vu=${__VU} iter=${__ITER}`);
   }
 }

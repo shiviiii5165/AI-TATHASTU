@@ -20,7 +20,10 @@ import { SUPABASE_ROOT_CA } from "./supabase-ca";
  *    other remote hosts use the system store; only loopback may skip TLS.
  */
 
-const batchClient = new AsyncLocalStorage<pg.PoolClient>();
+// Process-wide, like the pool (see sharedPool): a batch opened by one bundle's copy of this module must route
+// queries on a pool another copy created.
+const BATCH = Symbol.for("ai-tathastu.pg-batch-client");
+const batchClient = ((globalThis as { [BATCH]?: AsyncLocalStorage<pg.PoolClient> })[BATCH] ??= new AsyncLocalStorage<pg.PoolClient>());
 
 /** Executes on the batch's transaction connection while one is open in this async context. */
 class RoutingPool extends pg.Pool {
@@ -61,10 +64,27 @@ export function poolConfig(url: string): pg.PoolConfig {
   };
 }
 
+/**
+ * One pool per process and URL. Next evaluates this module once per server bundle (route handlers, pages,
+ * instrumentation), and a pool per copy multiplied the connections: one instance with DB_POOL_MAX=40 held
+ * 62-80, and three instances exhausted max_connections=200 under load.
+ */
+const POOLS = Symbol.for("ai-tathastu.pg-pools");
+function sharedPool(url: string): RoutingPool {
+  const g = globalThis as { [POOLS]?: Map<string, RoutingPool> };
+  const pools = (g[POOLS] ??= new Map<string, RoutingPool>());
+  let pool = pools.get(url);
+  if (!pool) {
+    pool = new RoutingPool(poolConfig(url));
+    // An idle client losing its connection must not crash the process.
+    pool.on("error", (error) => console.error("db pool error", { kind: error.name }));
+    pools.set(url, pool);
+  }
+  return pool;
+}
+
 export function connectPostgres<S extends Record<string, unknown>>(url: string, schema: S): NeonHttpDatabase<S> {
-  const pool = new RoutingPool(poolConfig(url));
-  // An idle client losing its connection must not crash the process.
-  pool.on("error", (error) => console.error("db pool error", { kind: error.name }));
+  const pool = sharedPool(url);
   const db = drizzle({ client: pool, schema }) as unknown as NeonHttpDatabase<S> & {
     batch: (queries: readonly PromiseLike<unknown>[]) => Promise<unknown[]>;
   };

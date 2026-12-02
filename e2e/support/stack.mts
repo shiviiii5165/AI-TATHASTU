@@ -6,7 +6,7 @@
 //    also serves a stand-in callback page for the integration (OAuth) tests.
 // Plain Node (type stripping): `node e2e/support/stack.mts`.
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
-import { readdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
 
@@ -171,6 +171,13 @@ function startFakeR2() {
           return res.writeHead(400, cors).end("BadDigest");
         }
         objects.set(key, { size: body.length, type: String(req.headers["content-type"] ?? ""), sha256 });
+        // Cross-app journey (load/xapp-journey.mts): mirror uploads to a folder the real worker reads
+        // (WORKER_LOCAL_STORAGE_DIR); the path-style key is /<bucket>/<object key>.
+        if (process.env.E2E_R2_MIRROR_DIR) {
+          const file = path.join(process.env.E2E_R2_MIRROR_DIR, ...key.split("/").slice(2));
+          mkdirSync(path.dirname(file), { recursive: true });
+          writeFileSync(file, body);
+        }
         res.writeHead(200, { ...cors, ETag: `"${sha256}"` }).end();
       });
       return;
