@@ -1,0 +1,11 @@
+import { readFileSync } from "node:fs";
+import { chromium } from "@playwright/test";
+const [base, tokens, route, mobile] = process.argv.slice(2);
+const s = JSON.parse(readFileSync(tokens, "utf8"))[2];
+const b = await chromium.launch();
+const ctx = await b.newContext(mobile === "1" ? { viewport: { width: 390, height: 844 }, isMobile: true } : { viewport: { width: 1440, height: 900 } });
+await ctx.addCookies([{ name: "authjs.session-token", value: s.cookie, url: base, httpOnly: true, sameSite: "Lax" }]);
+const p = await ctx.newPage();
+await p.addInitScript(() => { window.__ls = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__ls.push({ v: +e.value.toFixed(4), t: Math.round(e.startTime), src: e.sources.map((s) => { const n = s.node; return n ? `${n.nodeName}.${(n.className?.baseVal ?? n.className ?? "").toString().slice(0, 70)} ${JSON.stringify(s.previousRect.height)}->${JSON.stringify(s.currentRect.height)} y${Math.round(s.previousRect.y)}->${Math.round(s.currentRect.y)}` : "?"; }) }); }).observe({ type: "layout-shift", buffered: true }); });
+await p.goto(base + route, { waitUntil: "networkidle" }); await p.waitForTimeout(1500);
+console.log(JSON.stringify(await p.evaluate(() => window.__ls), null, 1)); await b.close();

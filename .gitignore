@@ -65,3 +65,6 @@ __pycache__/
 # Benchmark datasets (third-party resumes): never commit
 /worker/Resumes PDF/
 *.pdf
+
+# Local venv built from worker/requirements.txt (production-pinned deps)
+worker/.venv*/

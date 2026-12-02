@@ -200,7 +200,9 @@ export function SkillsOverview({ skillGraph, maxNodes = MAX_NODES, fullView = fa
             <div
               ref={box}
               className="relative mt-3 w-full rounded-xl border border-border/60 dark:bg-muted/20"
-              style={{ backgroundColor: "#fbfcff", backgroundImage: "radial-gradient(circle, #e2e8f0 1px, transparent 1px)", backgroundSize: "18px 18px" }}
+              // The layout needs the measured width, so the SVG only exists after hydration. Until then reserve the
+              // layout's minimum height (lib/dashboard/skill-network-layout.ts), or the page below jumps (CLS).
+              style={{ backgroundColor: "#fbfcff", backgroundImage: "radial-gradient(circle, #e2e8f0 1px, transparent 1px)", backgroundSize: "18px 18px", minHeight: layout ? undefined : 240 }}
               data-testid="skill-network"
             >
               {layout && (

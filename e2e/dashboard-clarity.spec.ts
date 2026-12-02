@@ -112,6 +112,8 @@ for (const scheme of ["light", "dark"] as const) {
       );
       const context = await browser.newContext({ viewport: { width, height: 1000 }, colorScheme: scheme, reducedMotion: "reduce" });
       await signIn(context, user, { onboarded: true });
+      // Light is the default whatever the OS prefers (ccb10bf); dark is the visitor's choice, stored like the toggle does.
+      if (scheme === "dark") await context.addInitScript(() => localStorage.setItem("ai-tathastu-theme", "dark"));
       const page = await context.newPage();
       await page.goto("/dashboard");
       await expect(page.getByTestId("career-roadmap")).toBeVisible();

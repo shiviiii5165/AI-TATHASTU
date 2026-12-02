@@ -7,7 +7,8 @@ import { cache } from "react";
 
 import { auth } from "@/auth";
 import { db } from "@/db";
-import { jobs, onboardingState, users, type Job, type OnboardingState, type User } from "@/db/schema";
+import { jobs, onboardingState, type Job, type OnboardingState, type User } from "@/db/schema";
+import { loadSessionAccount } from "@/lib/auth/account-lock";
 import type { JobView } from "@/lib/jobs";
 import { stepHref, stepIndex, type WizardStep } from "@/lib/onboarding/steps";
 
@@ -27,18 +28,15 @@ export const getSession = cache(async () => {
 });
 
 /**
- * The session's user row and onboarding row, read in parallel (one round trip
- * instead of two: the JWT already carries the user id). Cached per request.
+ * The session's user row and onboarding row: the same request-cached statement
+ * auth()'s session-version check already ran (lib/auth/account-lock.ts).
  */
 const loadSessionRows = cache(async () => {
   const session = await getSession();
   const userId = session?.user?.id;
   if (!userId) return null;
-  const [[user], [state]] = await Promise.all([
-    db.select().from(users).where(eq(users.id, userId)),
-    db.select().from(onboardingState).where(eq(onboardingState.userId, userId)),
-  ]);
-  return { user: user as User | undefined, state: state as OnboardingState | undefined };
+  const row = await loadSessionAccount(userId);
+  return { user: row?.user as User | undefined, state: row?.state ?? undefined };
 });
 
 export const getCurrentUser = cache(async (): Promise<User> => {
