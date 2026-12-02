@@ -108,6 +108,28 @@ Safety fix to the harness (and a warning for anyone running the worker locally):
 - The journey now blanks every variable name defined in `.env.local` and `worker/.env` for the worker, and refuses to start if the worker's database isn't local.
 - Consider changing `worker.py` so it doesn't auto-load `../.env.local`.
 
+## 2b. Test results this round, including an unresolved onboarding timing failure
+
+| Suite | Result |
+|---|---|
+| AI Tathastu browser, full | 198 passed, 0 failed, 4 opt-in skipped, in each of 3 runs (5.7, 10.9, 9.4 min) |
+| Screenshots (SHOT_DIR) | 13/13 |
+| Onboarding, 30× (core-flow) | **23 passed, 7 failed** (33.5 min; it was 30/30 in 7.6 min at 20:31 on the round-1 code) |
+| Onboarding, 10× rerun | 9 passed, 1 failed |
+| Onboarding, 10× A/B with the round-1 `postgres.ts` | 8 passed, 2 failed (16.3 min) |
+| Web unit / Postgres / worker | 1,416 / 24 / 558 passed (5 environment skips) |
+| Typecheck / lint | clean / 0 errors |
+| Collaborate full / authz / public profile / browser | 275/275; browser 4/4; typecheck clean |
+| Cross-app journey | 5 of 5 runs, 19/19 steps each |
+| Cross-instance consistency | 240/240 checks |
+
+Onboarding analysis:
+- Every failure is a navigation that didn't arrive within 15 s after a server action. The traces show the whole server starved at those moments: server actions took 9–24 s, and even a static JS chunk took 3.6 s. No assertion ever saw wrong data.
+- The A/B with the previous pool code fails the same way, so the pool fix is not the cause.
+- The machine was under contention: the laptop switched to battery at 21:54 and 23:05, and other workloads were running (another agent's Node runtime, an IDE using about 1 core, Avsar's Playwright test server).
+- Timeouts and retries were **not** changed.
+- Required before release: rerun `npx playwright test core-flow.spec.ts --repeat-each=30 --workers=1` on AC power with other workloads stopped, and expect 30/30.
+
 ## 3. GitHub live OAuth
 
 Not completed, because no authorized GitHub test account is available. Status:
