@@ -22,6 +22,26 @@ def fetch_one(cur: Any, sql: str, params: Optional[Sequence[Any]] = None) -> Opt
     return rows[0] if rows else None
 
 
+_present: set = set()
+
+
+def relation_present(cur: Any, relation: str, column: Optional[str] = None) -> bool:
+    """Whether a table (or a table's column) exists. Migrations only ever add these, so a positive answer is cached for the
+    life of the process; a negative one is re-checked every time, so a migration applied while the worker runs is seen."""
+    key = (relation, column)
+    if key in _present:
+        return True
+    if column is None:
+        row = fetch_one(cur, "SELECT to_regclass(%s) IS NOT NULL AS present", (f"public.{relation}",))
+    else:
+        row = fetch_one(cur, """SELECT EXISTS (SELECT 1 FROM information_schema.columns
+                                  WHERE table_schema = 'public' AND table_name = %s AND column_name = %s) AS present""", (relation, column))
+    found = bool(row) and row.get("present") is True
+    if found:
+        _present.add(key)
+    return found
+
+
 def jsonb(value: Any) -> Optional[str]:
     return None if value is None else json.dumps(value)
 

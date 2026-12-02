@@ -78,10 +78,13 @@ export const isCurrentRole = (id: string) => CURRENT.includes(id);
 export const openQuestionIds = () => FRAMEWORK.openQuestions.map((q) => q.id);
 
 /** True once migration 0035 is applied. Until then the page shows the frameworks and says reviews/quality need it. */
+let tablesSeen = false; // migrations only add tables: once present, never re-checked in this process
 async function tablesReady(): Promise<boolean> {
+  if (tablesSeen) return true;
   try {
     const { rows } = await db.execute(sql`select to_regclass('public.framework_reviews') is not null and to_regclass('public.intelligence_snapshots') is not null as ok`);
-    return Boolean((rows[0] as { ok?: boolean })?.ok);
+    tablesSeen = Boolean((rows[0] as { ok?: boolean })?.ok);
+    return tablesSeen;
   } catch {
     return false;
   }

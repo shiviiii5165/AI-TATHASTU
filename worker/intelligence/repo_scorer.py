@@ -19,6 +19,8 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 
+import psycopg2.extras
+
 log = logging.getLogger("worker.repo_scorer")
 
 REPO_SCORE_SCHEMA = {
@@ -149,14 +151,20 @@ def score_repos(repos: List[Dict[str, Any]], *, allow_external_ai: bool) -> List
 
 def save_scores(cur: Any, user_id: str, scored: List[Dict[str, Any]]) -> None:
     now = datetime.now(timezone.utc)
-    for s in scored:
-        cur.execute(
-            """INSERT INTO github_scores (repo_id, user_id, repo_name, impact_score, rationale, updated_at)
-               VALUES (%s, %s, %s, %s, %s, %s)
-               ON CONFLICT (user_id, repo_id) DO UPDATE SET
-                 repo_name = EXCLUDED.repo_name,
-                 impact_score = EXCLUDED.impact_score,
-                 rationale = EXCLUDED.rationale,
-                 updated_at = EXCLUDED.updated_at""",
-            (str(s["repo"]["id"]), user_id, s["repo"]["repo_name"], s["impact_score"], s["rationale"], now),
-        )
+    # One statement for all repositories instead of one round trip each. Keyed by repo id, last score wins (as the
+    # former row-by-row loop did), because ON CONFLICT DO UPDATE cannot touch the same row twice in one statement.
+    rows = {str(s["repo"]["id"]): (str(s["repo"]["id"]), user_id, s["repo"]["repo_name"], s["impact_score"], s["rationale"], now) for s in scored}
+    if not rows:
+        return
+    psycopg2.extras.execute_values(
+        cur,
+        """INSERT INTO github_scores (repo_id, user_id, repo_name, impact_score, rationale, updated_at)
+           VALUES %s
+           ON CONFLICT (user_id, repo_id) DO UPDATE SET
+             repo_name = EXCLUDED.repo_name,
+             impact_score = EXCLUDED.impact_score,
+             rationale = EXCLUDED.rationale,
+             updated_at = EXCLUDED.updated_at""",
+        list(rows.values()),
+        page_size=500,
+    )

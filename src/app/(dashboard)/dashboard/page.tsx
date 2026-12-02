@@ -17,7 +17,7 @@ import { MatchesWidget } from "@/components/dashboard/widgets/matches-widget";
 import { PreviewWidget } from "@/components/dashboard/widgets/preview-widget";
 import { SkillGapsWidget } from "@/components/dashboard/widgets/skill-gaps-widget";
 import { db } from "@/db";
-import { connections, erisScores, profileViews } from "@/db/schema";
+import { connections, erisScores } from "@/db/schema";
 import { ensureContributionCalendar } from "@/lib/connectors/contribution-calendar";
 import { requireOnboardedUser } from "@/lib/dal";
 import { compose, type ComposedWidget } from "@/lib/dashboard/compose";
@@ -31,6 +31,7 @@ import { needsExternalAiScopeUpdate } from "@/lib/consent/catalog";
 import { getCurrentConsents } from "@/lib/consent/store";
 
 import { getLiveDashboardData } from "@/lib/dashboard/stats";
+import { profileViewRow } from "@/lib/dashboard/view-row";
 import { listMilestoneSubmissions } from "@/lib/roadmap/submissions";
 
 export const metadata: Metadata = { title: "Dashboard" };
@@ -50,10 +51,10 @@ async function Dashboard() {
   const { user } = await requireOnboardedUser();
   const isMentor = user.role === "faculty" || user.role === "alumni";
   // One wave: everything the page and its widgets read, in parallel.
-  const [[row], prefs, liveStats, erisRows, [github], mentorMatches, roadmapSubmissions, consents] = await Promise.all([
-    db.select().from(profileViews).where(eq(profileViews.userId, user.id)),
+  const [row, prefs, liveStats, erisRows, [github], mentorMatches, roadmapSubmissions, consents] = await Promise.all([
+    profileViewRow(user.id), // shared with getLiveDashboardData: one read of the view per request
     getWidgetPrefs(user.id),
-    getLiveDashboardData({ id: user.id, role: user.role }),
+    getLiveDashboardData({ id: user.id, role: user.role }, user.degree ?? null),
     db.select({ role: erisScores.role, breakdown: erisScores.breakdownJson }).from(erisScores).where(eq(erisScores.userId, user.id)),
     db
       .select({ id: connections.id, tokenEnc: connections.tokenEnc, lastSyncAt: connections.lastSyncAt })

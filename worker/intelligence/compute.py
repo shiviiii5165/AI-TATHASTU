@@ -23,11 +23,12 @@ from __future__ import annotations
 import logging
 import time
 from datetime import datetime, timezone
+from functools import lru_cache
 from typing import Any, Dict, List, Optional
 
 import psycopg2.extras
 
-from db import EXTERNAL_AI_FULL_SCOPE_SINCE, enqueue_compute_matches, fetch_all, fetch_one, has_consent, jsonb
+from db import EXTERNAL_AI_FULL_SCOPE_SINCE, enqueue_compute_matches, fetch_all, fetch_one, has_consent, jsonb, relation_present
 from intelligence import career_engine, eris, history, market_gap, projects, skills, widgets
 import ai_budget
 from intelligence.collaboration import build_collaboration_embedding, embedding_fingerprint, save_collaboration_embedding
@@ -45,7 +46,14 @@ VIEW_VERSION = 1
 
 def lexicon_scan(text: str) -> List[str]:
     """Canonical skills named in free text (unambiguous patterns only)."""
-    return sorted({canonical for canonical, pattern, section_only in _PATTERNS if not section_only and pattern.search(text)})
+    return list(_lexicon_scan(text))
+
+
+@lru_cache(maxsize=8192)
+def _lexicon_scan(text: str) -> tuple:
+    # Pure function of the text and the fixed pattern table, so a recompute re-reading the same repository descriptions
+    # and README text reuses the result instead of running every pattern again.
+    return tuple(sorted({canonical for canonical, pattern, section_only in _PATTERNS if not section_only and pattern.search(text)}))
 
 
 def is_newer(computed_at: Optional[str], than: datetime) -> bool:
@@ -81,8 +89,7 @@ def with_engine_assessment(summary: List[Dict[str, Any]], intelligence: Dict[str
 
 def load_learning_records(cur: Any, user_id: str) -> List[Dict[str, Any]]:
     """Courses and certifications (migration 0026). Empty where the table doesn't exist yet, so an older database still computes."""
-    present = fetch_one(cur, "SELECT to_regclass('public.learning_records') IS NOT NULL AS present")
-    if not present or not present["present"]:
+    if not relation_present(cur, "learning_records"):
         return []
     return fetch_all(
         cur,
@@ -93,18 +100,14 @@ def load_learning_records(cur: Any, user_id: str) -> List[Dict[str, Any]]:
 
 
 def signals_column_exists(cur: Any) -> bool:
-    row = fetch_one(cur, """SELECT EXISTS (SELECT 1 FROM information_schema.columns
-                              WHERE table_schema = 'public' AND table_name = 'code_repositories' AND column_name = 'code_signals') AS present""")
-    return bool(row) and row.get("present") is True
+    return relation_present(cur, "code_repositories", "code_signals")
 
 
 def record_history(cur: Any, user_id: str, view: Dict[str, Any], now: datetime, trigger: Optional[str]) -> None:
     """Workstream A. Inside the write transaction: when the assessment summary differs from the latest snapshot, insert a new
     immutable snapshot with its change explanation; either way, the view carries the latest explanation. Skipped (no error)
     until migration 0035 is applied, so the worker can be deployed first."""
-    cur.execute("SELECT to_regclass('public.intelligence_snapshots') IS NOT NULL")
-    row = cur.fetchone()
-    if not row or not row[0]:
+    if not relation_present(cur, "intelligence_snapshots"):
         return
     summary = history.summarize(view["intelligence"], view.get("sources"))
     fp = history.fingerprint(summary)
@@ -125,8 +128,7 @@ def record_history(cur: Any, user_id: str, view: Dict[str, Any], now: datetime, 
 
 def load_submissions(cur: Any, user_id: str) -> List[Dict[str, Any]]:
     """Evidence links the student submitted for roadmap milestones, so the engine can say whether it could read them."""
-    present = fetch_one(cur, "SELECT to_regclass('public.roadmap_milestone_submissions') IS NOT NULL AS present")
-    if not present or not present["present"]:
+    if not relation_present(cur, "roadmap_milestone_submissions"):
         return []
     rows = fetch_all(cur, "SELECT milestone_id, evidence_url, created_at FROM roadmap_milestone_submissions WHERE user_id = %s", (user_id,))
     return [{"milestoneId": r["milestone_id"], "evidenceUrl": r["evidence_url"], "createdAt": r["created_at"].isoformat() if r.get("created_at") else None} for r in rows]
@@ -276,7 +278,7 @@ def process_compute_intelligence(conn: Any, job: Job) -> None:
             for lang in (r["languages"] or {}):
                 repo_count[lang] = repo_count.get(lang, 0) + 1
         evidence = skills.collect(facts, index, repo_count, lexicon_scan)
-        categories = {r["id"]: r["category"] for r in fetch_all(cur, "SELECT id, category FROM skills")}
+        categories = index.categories  # same snapshot as the index (skills.py _catalog)
 
         def canonical(mention: str) -> Optional[str]:
             sid = index.resolve(mention)

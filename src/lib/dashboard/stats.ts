@@ -4,7 +4,6 @@ import {
   codeRepositories,
   githubScores,
   profileFacts,
-  profileViews,
   skillEvidence,
   skills,
   githubContributions,
@@ -18,6 +17,7 @@ import type { Viewer } from "@/lib/discovery";
 import { discoverableCount } from "@/lib/dashboard/network-count";
 import { buildJourney, type JourneyMilestone } from "@/lib/dashboard/journey";
 import { usableFactsOf } from "@/lib/profile/unified";
+import { profileViewRow } from "@/lib/dashboard/view-row";
 
 // Every number here comes from stored data. Where a value isn't known it is
 // null and the UI shows it as unavailable rather than inventing one.
@@ -116,7 +116,7 @@ const isAchievementGroup = (g: string) => ACHIEVEMENT_GROUPS.some((a) => g.toLow
 
 const text = (v: unknown) => (v === null || v === undefined ? "" : String(v));
 
-export async function getLiveDashboardData(viewer: Viewer): Promise<LiveDashboardStats> {
+export async function getLiveDashboardData(viewer: Viewer, degree?: string | null): Promise<LiveDashboardStats> {
   const userId = viewer.id;
   // One wave: every read is independent.
   const [reposRows, scoresRows, networkRes, factsRows, evidenceSkills, viewRow, contributionRow] = await Promise.all([
@@ -146,14 +146,12 @@ export async function getLiveDashboardData(viewer: Viewer): Promise<LiveDashboar
       .from(skillEvidence)
       .innerJoin(skills, eq(skillEvidence.skillId, skills.id))
       .where(eq(skillEvidence.userId, userId)),
-    // The Intelligence Engine's assessed skill levels and the student's degree, for opportunity fit.
-    db
-      .select({ view: profileViews.view, degree: users.degree })
-      .from(users)
-      .leftJoin(profileViews, eq(profileViews.userId, users.id))
-      .where(eq(users.id, userId))
-      .limit(1)
-      .then((rows) => rows[0] ?? null),
+    // The Intelligence Engine's assessed skill levels and the student's degree, for opportunity fit. The view row is
+    // shared with the dashboard page (one read per request); the degree comes with the caller's user row when given.
+    Promise.all([
+      profileViewRow(userId),
+      degree !== undefined ? degree : db.select({ degree: users.degree }).from(users).where(eq(users.id, userId)).then((r) => r[0]?.degree ?? null),
+    ]).then(([row, deg]) => ({ view: row?.view ?? null, degree: deg })),
     // Only this user's snapshot. Before migration 0027 runs the table is missing: no calendar, no failure.
     db
       .select()

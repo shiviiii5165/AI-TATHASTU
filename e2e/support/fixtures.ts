@@ -36,8 +36,19 @@ export async function createUser(name = "Asha Rao", step = "career_direction", e
  */
 export async function signIn(context: BrowserContext, user: TestUser, { onboarded = false } = {}) {
   const name = "authjs.session-token"; // http://localhost, so no __Secure- prefix
+  // The claims a real sign-in puts in the JWT (src/auth.ts jwt callback, trigger "signIn"): the admin hint
+  // (users.is_admin or an active admin_team_members row) and the session version. Without them every request
+  // re-derived the claims with three extra queries, which no production session does.
+  const row = await one<{ admin: boolean; session_version: number }>(
+    `SELECT coalesce(u.is_admin, false) OR EXISTS (SELECT 1 FROM admin_team_members m WHERE m.user_id = u.id AND m.is_active) AS admin,
+            u.session_version FROM users u WHERE u.id = $1`,
+    [user.id],
+  );
   const value = await encode({
-    token: { sub: user.id, email: user.email, onboarded, authTime: Math.floor(Date.now() / 1000) },
+    token: {
+      sub: user.id, email: user.email, onboarded, authTime: Math.floor(Date.now() / 1000),
+      admin: row?.admin ?? false, sessionVersion: row?.session_version ?? 0,
+    },
     secret: E2E_ENV.AUTH_SECRET,
     salt: name,
     maxAge: 60 * 60,

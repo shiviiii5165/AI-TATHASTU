@@ -4,6 +4,7 @@ compute evidence strength per (skill, fact)."""
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
@@ -46,17 +47,33 @@ def seed(cur: Any) -> None:
     _seeded = True
 
 
+CATALOG_TTL_SECONDS = 60.0
+_catalog_cache: Optional[Tuple[float, Dict[str, str], Dict[str, str], Dict[str, str]]] = None
+
+
+def _catalog(cur: Any) -> Tuple[Dict[str, str], Dict[str, str], Dict[str, str]]:
+    """(alias → skill id, skill id → name, skill id → category), shared by every compute in this process for up to
+    CATALOG_TTL_SECONDS. Previously re-read in full (three queries over skills/skill_aliases) for every student. Staleness
+    is safe: an alias missing from the snapshot goes through SkillIndex.resolve's ON CONFLICT path and gets the real id."""
+    global _catalog_cache
+    now = time.monotonic()
+    if _catalog_cache is None or now - _catalog_cache[0] > CATALOG_TTL_SECONDS:
+        by_alias = {r["alias"]: r["skill_id"] for r in fetch_all(cur, "SELECT alias, skill_id FROM skill_aliases")}
+        rows = fetch_all(cur, "SELECT id, canonical_name, category FROM skills")
+        _catalog_cache = (now, by_alias, {r["id"]: r["canonical_name"] for r in rows}, {r["id"]: r["category"] for r in rows})
+    return _catalog_cache[1], _catalog_cache[2], _catalog_cache[3]
+
+
 class SkillIndex:
     """alias → skill id, inserting unknown skills as category 'other'."""
 
     def __init__(self, cur: Any) -> None:
         self.cur = cur
-        self.by_alias: Dict[str, str] = {
-            r["alias"]: r["skill_id"] for r in fetch_all(cur, "SELECT alias, skill_id FROM skill_aliases")
-        }
-        self.names: Dict[str, str] = {
-            r["id"]: r["canonical_name"] for r in fetch_all(cur, "SELECT id, canonical_name FROM skills")
-        }
+        by_alias, names, categories = _catalog(cur)
+        # Copies: resolve() adds to them, and another compute in this process must not see this run's additions early.
+        self.by_alias: Dict[str, str] = dict(by_alias)
+        self.names: Dict[str, str] = dict(names)
+        self.categories: Dict[str, str] = dict(categories)
 
     def resolve(self, mention: str) -> Optional[str]:
         name = re.sub(r"\s+", " ", mention).strip(" .,;:()[]")
@@ -75,7 +92,9 @@ class SkillIndex:
         skill_id = self.cur.fetchone()[0]
         self.cur.execute("INSERT INTO skill_aliases (alias, skill_id) VALUES (%s, %s) ON CONFLICT DO NOTHING", (key, skill_id))
         self.by_alias[key] = skill_id
-        self.names[skill_id] = name
+        if skill_id not in self.names:  # created here (category 'other'); an existing skill keeps its stored name
+            self.names[skill_id] = name
+            self.categories.setdefault(skill_id, "other")
         return skill_id
 
     def canonical(self, mention: str) -> Optional[str]:

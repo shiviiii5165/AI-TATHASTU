@@ -16,7 +16,11 @@ vi.mock("@/lib/dal", async () => {
   const { db } = await import("@/db");
   const { users } = await import("@/db/schema");
   const { eq: equals } = await import("drizzle-orm");
-  return { getCurrentUser: async () => (await db.select().from(users).where(equals(users.id, current.id)))[0] };
+  return {
+    getCurrentUser: async () => (await db.select().from(users).where(equals(users.id, current.id)))[0],
+    // rbac reads the request's session through dal's cached getSession (same mocked session as @/auth above).
+    getSession: async () => ({ authTime: session.authTime, user: {} }),
+  };
 });
 vi.mock("next/cache", () => ({ revalidatePath: () => {} }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers(), cookies: async () => ({ get: () => undefined, set: () => {} }) }));

@@ -2,13 +2,13 @@ import "server-only";
 
 import { eq } from "drizzle-orm";
 import { notFound, redirect } from "next/navigation";
+import { cache } from "react";
 
-import { auth } from "@/auth";
 import { db } from "@/db";
 import { ADMIN_ROLES, type AdminRole, adminTeamMembers, type User } from "@/db/schema";
 import { isAdminSessionFresh, requireAdminMfa } from "@/lib/admin/mfa";
 import { isAdminEmail } from "@/lib/admin-emails";
-import { getCurrentUser } from "@/lib/dal";
+import { getCurrentUser, getSession } from "@/lib/dal";
 
 export { ADMIN_ROLES, type AdminRole };
 
@@ -152,7 +152,13 @@ export interface AdminAuthContext {
 }
 
 /**
- * Who an operator is, read from the database and environment on every call, so a change
+ * The operator's admin_team_members row, read once per request (React cache): an admin page's layouts, page and guards
+ * each ask, and they all must see the same answer. A change still applies at the next request.
+ */
+const adminMemberRows = cache((userId: string) => db.select().from(adminTeamMembers).where(eq(adminTeamMembers.userId, userId)));
+
+/**
+ * Who an operator is, read from the database and environment on every request, so a change
  * applies at the next request whatever the session says:
  *
  *  - ADMIN_EMAILS: always super_admin. Lives outside the database, so nothing in it can lock
@@ -162,10 +168,7 @@ export interface AdminAuthContext {
  *  - users.is_admin with no row: super_admin, as existing operators are today.
  */
 export async function getAdminContext(user: User): Promise<AdminAuthContext | null> {
-  const [member] = await db
-    .select()
-    .from(adminTeamMembers)
-    .where(eq(adminTeamMembers.userId, user.id));
+  const [member] = await adminMemberRows(user.id);
 
   let role: AdminRole;
   if (isAdminEmail(user.email)) role = "super_admin";
@@ -204,7 +207,8 @@ export async function requireOperator(): Promise<AdminAuthContext> {
   const ctx = await getAdminContext(user);
   if (!ctx) notFound();
   // Sent to /admin-mfa, which offers a fresh sign-in.
-  if (!isAdminSessionFresh((await auth())?.authTime)) redirect("/admin-mfa");
+  // getSession: the request's one auth() (each auth() re-reads the session version from the database).
+  if (!isAdminSessionFresh((await getSession())?.authTime)) redirect("/admin-mfa");
   await requireAdminMfa(user);
   return ctx;
 }
