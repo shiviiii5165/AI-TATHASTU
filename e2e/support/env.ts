@@ -8,9 +8,22 @@ export const E2E_PORTS = {
   r2: Number(process.env.E2E_R2_PORT ?? 9100),
 };
 
+// Staging opt-in (load/xapp-journey.mts against a remote STAGING database only): STAGING_DATABASE_URL is used when
+// its host equals STAGING_DB_HOST exactly and is not a Supabase (production) host. Everything else stays fake/local.
+function stagingDatabase(): string | null {
+  const url = process.env.STAGING_DATABASE_URL;
+  if (!url) return null;
+  const host = new URL(url).hostname.toLowerCase();
+  if (host !== (process.env.STAGING_DB_HOST ?? "").toLowerCase() || host.includes("supabase")) {
+    throw new Error(`STAGING_DATABASE_URL host ${host} is not the approved staging host`);
+  }
+  return url;
+}
+export const STAGING_DB = stagingDatabase();
+
 export const E2E_ENV = {
   NODE_ENV: "production",
-  DATABASE_URL: `postgres://postgres:postgres@127.0.0.1:${E2E_PORTS.db}/postgres`,
+  DATABASE_URL: STAGING_DB ?? `postgres://postgres:postgres@127.0.0.1:${E2E_PORTS.db}/postgres`,
   AUTH_URL: `http://localhost:${E2E_PORTS.app}`,
   AUTH_TRUST_HOST: "true",
   AUTH_SECRET: "e2e-auth-secret-not-used-anywhere-else-0123456789",

@@ -11,12 +11,13 @@ import path from "node:path";
 import { encode } from "next-auth/jwt";
 import pg from "pg";
 
-import { E2E_ENV } from "../e2e/support/env.ts";
+import { E2E_ENV, STAGING_DB } from "../e2e/support/env.ts";
 
 const [users = "20000", sessionCount = "1200", out = "tokens.json"] = process.argv.slice(2);
 const total = Number(users);
 const url = new URL(E2E_ENV.DATABASE_URL);
-if (!["127.0.0.1", "localhost"].includes(url.hostname)) throw new Error(`refusing to seed non-local database ${url.hostname}`);
+// STAGING_DB is only set for the explicitly approved, non-Supabase staging host (e2e/support/env.ts)
+if (!STAGING_DB && !["127.0.0.1", "localhost"].includes(url.hostname)) throw new Error(`refusing to seed non-local database ${url.hostname}`);
 
 const db = new pg.Client({ connectionString: E2E_ENV.DATABASE_URL });
 await db.connect();

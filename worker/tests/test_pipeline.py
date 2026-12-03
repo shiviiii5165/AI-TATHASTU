@@ -95,6 +95,13 @@ class DeterministicTests(unittest.TestCase):
         names = {c.value for c in cands if c.group == "skills"}
         self.assertEqual(names, {"Python"})
 
+    def test_apex_only_counts_in_skills_section(self) -> None:
+        # Oracle APEX / a team called Apex in experience is not Salesforce; "Apex" listed under Skills is.
+        cands, _ = deterministic.run("Experience\nBuilt reports in Oracle APEX for the Apex team.\nSkills\nPython")
+        self.assertNotIn("Apex", {c.value for c in cands if c.group == "skills"})
+        cands, _ = deterministic.run("Experience\nBuilt dashboards.\nSkills\nApex, SOQL")
+        self.assertIn("Apex", {c.value for c in cands if c.group == "skills"})
+
 
     def test_inline_header_and_symbol_skills(self) -> None:
         cands, sections = deterministic.run("Arjun Mehta\nSkills | ROS, C++, OpenCV\nExperience\nWrote SQL daily")

@@ -369,7 +369,8 @@ def _dates_and_grade(chunk: str, base: int, key: str) -> List[Candidate]:
 # Short or common-word aliases only count inside a Skills section ("CV" is
 # usually curriculum vitae, "rest" is usually a word).
 SECTION_ONLY_WORDS = {"rest", "node", "shell", "spark", "triton", "github", "segmentation", "forecasting",
-                      "algorithms", "data structures", "transformers", "statistics", "probability", "simulation"}
+                      "algorithms", "data structures", "transformers", "statistics", "probability", "simulation",
+                      "apex"}  # Oracle APEX / "Apex Legends" / team names; JD market v1.4: 24 of 36 bare hits were not Salesforce
 
 
 def _lexicon_patterns() -> List[Tuple[str, re.Pattern, bool]]:

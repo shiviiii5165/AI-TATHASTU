@@ -22,12 +22,14 @@ import path from "node:path";
 const AIT_PORT = Number(process.env.XAPP_AIT_PORT ?? 3200);
 const API_PORT = Number(process.env.XAPP_API_PORT ?? 4500);
 process.env.E2E_APP_PORT = String(AIT_PORT);
-const { E2E_ENV, E2E_PORTS } = await import("../e2e/support/env.ts");
+const { E2E_ENV, E2E_PORTS, STAGING_DB } = await import("../e2e/support/env.ts");
 const { createUser, mockResumePdf, onboarding, signIn, sql } = await import("../e2e/support/fixtures.ts");
-const { chromium, expect } = await import("@playwright/test");
+const { chromium, expect: baseExpect } = await import("@playwright/test");
+// A remote staging database adds a cross-region round trip per query: wait longer there, never locally.
+const expect = STAGING_DB ? baseExpect.configure({ timeout: 30_000 }) : baseExpect;
 
 const out = process.argv[2] ?? "xapp-result.json";
-if (!["127.0.0.1", "localhost"].includes(new URL(E2E_ENV.DATABASE_URL).hostname)) throw new Error("refusing non-local database");
+if (!STAGING_DB && !["127.0.0.1", "localhost"].includes(new URL(E2E_ENV.DATABASE_URL).hostname)) throw new Error("refusing non-local database");
 const COLLAB = path.resolve(import.meta.dirname, "../../../Collaborate");
 const AIT = `http://localhost:${AIT_PORT}`;
 const API = `http://127.0.0.1:${API_PORT}`;
@@ -104,7 +106,7 @@ try {
         .map((l) => l.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=/)?.[1]).filter((k): k is string => Boolean(k)).map((k) => [k, ""]),
     );
     const workerEnv = { ...process.env, ...blanked, DATABASE_URL: E2E_ENV.DATABASE_URL, WORKER_DATABASE_URL: E2E_ENV.DATABASE_URL, WORKER_LOCAL_STORAGE_DIR: mirror, WORKER_ID: "xapp-worker" };
-    if (!/@(127\.0\.0\.1|localhost):/.test(workerEnv.WORKER_DATABASE_URL)) throw new Error("worker database is not local");
+    if (!STAGING_DB && !/@(127\.0\.0\.1|localhost):/.test(workerEnv.WORKER_DATABASE_URL)) throw new Error("worker database is not local");
     start("worker", py, ["worker.py"], workerEnv, path.resolve("worker"));
     start("collab", process.execPath, ["--import", "tsx", "tests/xapp/serve-live-api.mts"], {
       ...process.env, PORT: String(API_PORT), NODE_ENV: "development", XAPP_ACCOUNTS: accountsFile,
@@ -124,6 +126,9 @@ try {
   const browser = await chromium.launch();
   const context = await browser.newContext({ baseURL: AIT, viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
+  const failedRequests: string[] = [];
+  page.on("requestfailed", (r) => failedRequests.push(`${r.method()} ${r.url().split("?")[0]} ${r.failure()?.errorText}`));
+  page.on("response", (r) => { if (r.status() >= 400) failedRequests.push(`${r.request().method()} ${r.url().split("?")[0]} -> ${r.status()}`); });
   const user = await createUser(`Xapp Student ${randomBytes(2).toString("hex")}`);
   const continueButton = () => page.getByRole("button", { name: "Continue", exact: true });
 
@@ -176,7 +181,8 @@ try {
       `Skills: ${resumeSkills.join(", ")}`, "Project: Resume Parser - Python, SQL, Git",
     ]);
     await page.locator('input[type="file"]').setInputFiles({ name: "xapp-cv.pdf", mimeType: "application/pdf", buffer: pdf });
-    const job = await poll(async () => (await sql.query("SELECT status FROM jobs WHERE user_id = $1 AND type = 'resume_extract' ORDER BY created_at DESC LIMIT 1", [user.id])).rows[0]?.status === "done" && "done", 120_000, "resume_extract done");
+    const job = await poll(async () => (await sql.query("SELECT status FROM jobs WHERE user_id = $1 AND type = 'resume_extract' ORDER BY created_at DESC LIMIT 1", [user.id])).rows[0]?.status === "done" && "done", 120_000, "resume_extract done")
+      .catch(async (e) => { throw new Error(`${e.message}; page says: ${(await page.locator('[role="alert"], .text-destructive').allInnerTexts()).join(" | ") || "(no error shown)"}; failed requests: ${failedRequests.join(" ; ")}`); });
     const facts = await sql.query("SELECT field_group, count(*)::int AS n FROM profile_facts WHERE user_id = $1 AND origin = 'resume' GROUP BY 1 ORDER BY 1", [user.id]);
     if (!facts.rows.length) throw new Error("worker extracted no facts");
     await page.getByRole("link", { name: "Review what we found" }).click();

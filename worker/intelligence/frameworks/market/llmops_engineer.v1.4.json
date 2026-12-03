@@ -1,0 +1,1828 @@
+{
+ "role": "llmops_engineer",
+ "roleLabel": "LLMOps Engineer",
+ "offered": true,
+ "version": "1.4",
+ "generatedAt": "2026-12-03T05:24:09+00:00",
+ "extractor": "phase1/extract.py v1.4 (dictionary + context rules; Git/REST/URL/degree-context/Apex fixes), catalogue v3",
+ "notes": [
+  "Shares overlap where a child skill implies its parent (e.g. Feature Engineering -> Data Preparation, DeepSpeed -> Distributed Training). Do not sum shares as independent.",
+  "Premium = over-represented in Tier-1 / top-pay JDs; higher India pay NOT proven.",
+  "Demand = share of the role's OWN unique full-text JDs; one JD counts once per skill.",
+  "requiredContextShare = share of the JDs mentioning a skill that state it as required (not 'plus/preferred')."
+ ],
+ "editorialNotes": null,
+ "basis": {
+  "jdsDeduped": 5,
+  "jdsProfile": 2,
+  "companies": 2
+ },
+ "dataQuality": {
+  "tier": "low",
+  "ownFullTextJds": 2,
+  "ownJdsAllText": 5,
+  "companies": 2,
+  "duplicatesRemoved": 0,
+  "sourceMix": {
+   "kaggle_naukri_2026": 0.6,
+   "hn_whoishiring": 0.2,
+   "hf_djinni_2023_2026": 0.2
+  },
+  "topSourceShare": 0.6,
+  "warnings": [
+   "kaggle_naukri_2026 supplies 60% of own JDs",
+   "Low data: own figures shown as counts; any related-role estimate is separate",
+   "Fewer than 30 own full-text JDs: no must-have / preferred bands; see the related-role estimate"
+  ],
+  "timeSpan": [
+   2025,
+   2026
+  ]
+ },
+ "coverage": {
+  ">=1": 1.0,
+  ">=3": 1.0,
+  ">=5": 1.0,
+  ">=10": 0.5,
+  "jds": 2,
+  "zero_skill": 0,
+  "zero_share": 0.0,
+  "lt3_share": 0.0,
+  "median_skills": 12.0,
+  "fail_zero": false,
+  "fail_thin": false
+ },
+ "sanityGate": {
+  "rule": {
+   "any_top20": [
+    [
+     "Large Language Models",
+     "LLMOps",
+     "MLOps"
+    ]
+   ]
+  },
+  "top10": [
+   "Embeddings",
+   "Vector Databases",
+   "Machine Learning",
+   "AI Agents",
+   "Agile",
+   "Generative AI",
+   "Fine-tuning",
+   "Large Language Models",
+   "Hugging Face Transformers",
+   "MLOps"
+  ],
+  "failures": [],
+  "passed": true,
+  "checked_as": "low-data (top 20)"
+ },
+ "skills": [
+  {
+   "skill": "Embeddings",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 2,
+   "of": 2,
+   "companies": 2,
+   "companyShare": 1.0,
+   "companyCi": [
+    1.0,
+    1.0
+   ],
+   "jdShare": 1.0,
+   "jdCi": [
+    0.3424,
+    1.0
+   ],
+   "requiredContextShare": 1.0,
+   "before": NaN,
+   "after": 1.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "concept",
+   "underReview": null
+  },
+  {
+   "skill": "Vector Databases",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 2,
+   "of": 2,
+   "companies": 2,
+   "companyShare": 1.0,
+   "companyCi": [
+    1.0,
+    1.0
+   ],
+   "jdShare": 1.0,
+   "jdCi": [
+    0.3424,
+    1.0
+   ],
+   "requiredContextShare": 0.5,
+   "before": NaN,
+   "after": 1.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "concept",
+   "underReview": null
+  },
+  {
+   "skill": "Machine Learning",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 2,
+   "of": 2,
+   "companies": 2,
+   "companyShare": 1.0,
+   "companyCi": [
+    1.0,
+    1.0
+   ],
+   "jdShare": 1.0,
+   "jdCi": [
+    0.3424,
+    1.0
+   ],
+   "requiredContextShare": 1.0,
+   "before": NaN,
+   "after": 1.0,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "concept",
+   "underReview": null
+  },
+  {
+   "skill": "AI Agents",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 1.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "concept",
+   "underReview": null
+  },
+  {
+   "skill": "Agile",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 0.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "concept",
+   "underReview": null
+  },
+  {
+   "skill": "Generative AI",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 1.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "concept",
+   "underReview": null
+  },
+  {
+   "skill": "Fine-tuning",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 1.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "capability",
+   "underReview": null
+  },
+  {
+   "skill": "Large Language Models",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 1.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "concept",
+   "underReview": null
+  },
+  {
+   "skill": "Hugging Face Transformers",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 0.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "framework",
+   "underReview": null
+  },
+  {
+   "skill": "MLOps",
+   "band": "insufficient",
+   "parent": "ML Operations",
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 0.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "concept",
+   "underReview": null
+  },
+  {
+   "skill": "Model Deployment",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 1.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "capability",
+   "underReview": null
+  },
+  {
+   "skill": "Natural Language Processing",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 1.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "concept",
+   "underReview": null
+  },
+  {
+   "skill": "LLMOps",
+   "band": "insufficient",
+   "parent": "MLOps",
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 1.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "concept",
+   "underReview": null
+  },
+  {
+   "skill": "Prompt Engineering",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 1.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "capability",
+   "underReview": null
+  },
+  {
+   "skill": "PyTorch",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 0.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "framework",
+   "underReview": null
+  },
+  {
+   "skill": "Recommender Systems",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 1.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "concept",
+   "underReview": null
+  },
+  {
+   "skill": "Python",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 0.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "language",
+   "underReview": null
+  },
+  {
+   "skill": "SQL",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 0.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "language",
+   "underReview": null
+  },
+  {
+   "skill": "Statistics",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 0.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "concept",
+   "underReview": null
+  },
+  {
+   "skill": "TensorFlow",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 0.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "framework",
+   "underReview": null
+  },
+  {
+   "skill": "scikit-learn",
+   "band": "insufficient",
+   "parent": null,
+   "jds": 1,
+   "of": 2,
+   "companies": 1,
+   "companyShare": 0.5,
+   "companyCi": [
+    0.0,
+    1.0
+   ],
+   "jdShare": 0.5,
+   "jdCi": [
+    0.0945,
+    0.9055
+   ],
+   "requiredContextShare": 0.0,
+   "before": NaN,
+   "after": 0.5,
+   "emerging": false,
+   "declining": false,
+   "premium": false,
+   "premiumOdds": null,
+   "kind": "framework",
+   "underReview": null
+  }
+ ],
+ "package": {
+  "role": {
+   "rows": 0,
+   "companies": 0,
+   "shown": false,
+   "earlyEstimate": false
+  },
+  "pooledLevels": true,
+  "byExperience": {},
+  "method": "clean India salary rows of own JDs (not 'Unpaid', >= 1 LPA, no internships); P25/P50/P75 of range midpoint"
+ },
+ "companyTypes": [],
+ "companies": [],
+ "indiaEmployers": {
+  "withAtLeast5": 0,
+  "list": []
+ },
+ "requirements": {
+  "experience": {
+   "n_with_years": 4,
+   "of": 5,
+   "median_min_years": 6.5,
+   "bands": {
+    "0-2": 0,
+    "3-5": 1,
+    "6-8": 2,
+    "9+": 1
+   }
+  },
+  "seniority": {
+   "of": 5,
+   "counts": {
+    "Senior (5+y)": 4,
+    "Unspecified": 1
+   }
+  },
+  "education": {
+   "of_full_text": 2,
+   "mentions": {
+    "PhD": 1,
+    "Master's": 0,
+    "Bachelor's": 0
+   }
+  },
+  "work_mode": {
+   "of_full_text": 2,
+   "mentions": {
+    "remote": 0,
+    "hybrid": 1,
+    "onsite": 0
+   }
+  },
+  "geography": {
+   "of": 5,
+   "counts": {
+    "India": 3,
+    "Global": 2
+   }
+  },
+  "method": "counts of own-role JDs; experience from parsed years; education and work mode from full-text keyword patterns"
+ },
+ "combos": {
+  "pairs": [],
+  "tracks": [],
+  "note": "too few full-text JDs for combinations"
+ },
+ "relatedRoleEstimate": {
+  "label": "Related-role estimate (from mlops_engineer, generative_ai_engineer, AI Engineer (generic title), ml_engineer), not LLMOps Engineer JDs",
+  "parents": [
+   "mlops_engineer",
+   "generative_ai_engineer",
+   "AI Engineer (generic title)",
+   "ml_engineer"
+  ],
+  "filter": {
+   "all_of": [
+    "Large Language Models"
+   ],
+   "any_of": [
+    "LLMOps",
+    "Model Monitoring",
+    "Observability",
+    "Model Deployment",
+    "LLM Evaluation"
+   ]
+  },
+  "jds": 1003,
+  "companies": 556,
+  "byParent": {
+   "AI Engineer (generic title)": 604,
+   "ml_engineer": 254,
+   "generative_ai_engineer": 119,
+   "mlops_engineer": 26
+  },
+  "skills": [
+   {
+    "skill": "Large Language Models",
+    "band": "core",
+    "parent": null,
+    "jds": 1003,
+    "of": 1003,
+    "companies": 556,
+    "companyShare": 1.0,
+    "companyCi": [
+     1.0,
+     1.0
+    ],
+    "jdShare": 1.0,
+    "jdCi": [
+     0.9962,
+     1.0
+    ],
+    "requiredContextShare": 0.933,
+    "before": 1.0,
+    "after": 1.0,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": null,
+    "kind": "concept",
+    "underReview": null
+   },
+   {
+    "skill": "Python",
+    "band": "core",
+    "parent": null,
+    "jds": 730,
+    "of": 1003,
+    "companies": 443,
+    "companyShare": 0.7612,
+    "companyCi": [
+     0.7283,
+     0.7945
+    ],
+    "jdShare": 0.7278,
+    "jdCi": [
+     0.6994,
+     0.7545
+    ],
+    "requiredContextShare": 0.878,
+    "before": 0.7812,
+    "after": 0.7264,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.51,
+    "kind": "language",
+    "underReview": null
+   },
+   {
+    "skill": "Machine Learning",
+    "band": "core",
+    "parent": null,
+    "jds": 638,
+    "of": 1003,
+    "companies": 401,
+    "companyShare": 0.6787,
+    "companyCi": [
+     0.6413,
+     0.7142
+    ],
+    "jdShare": 0.6361,
+    "jdCi": [
+     0.6058,
+     0.6653
+    ],
+    "requiredContextShare": 0.958,
+    "before": 0.7812,
+    "after": 0.6301,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.84,
+    "kind": "concept",
+    "underReview": null
+   },
+   {
+    "skill": "AI Agents",
+    "band": "core",
+    "parent": null,
+    "jds": 584,
+    "of": 1003,
+    "companies": 333,
+    "companyShare": 0.5531,
+    "companyCi": [
+     0.5135,
+     0.592
+    ],
+    "jdShare": 0.5823,
+    "jdCi": [
+     0.5515,
+     0.6124
+    ],
+    "requiredContextShare": 0.95,
+    "before": 0.2188,
+    "after": 0.5969,
+    "emerging": true,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.87,
+    "kind": "concept",
+    "underReview": null
+   },
+   {
+    "skill": "Observability",
+    "band": "secondary",
+    "parent": null,
+    "jds": 501,
+    "of": 1003,
+    "companies": 295,
+    "companyShare": 0.4849,
+    "companyCi": [
+     0.4434,
+     0.5251
+    ],
+    "jdShare": 0.4995,
+    "jdCi": [
+     0.4686,
+     0.5304
+    ],
+    "requiredContextShare": 0.912,
+    "before": 0.1875,
+    "after": 0.5109,
+    "emerging": true,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.97,
+    "kind": "capability",
+    "underReview": null
+   },
+   {
+    "skill": "AWS",
+    "band": "secondary",
+    "parent": null,
+    "jds": 363,
+    "of": 1003,
+    "companies": 280,
+    "companyShare": 0.4554,
+    "companyCi": [
+     0.4165,
+     0.4961
+    ],
+    "jdShare": 0.3619,
+    "jdCi": [
+     0.3328,
+     0.3921
+    ],
+    "requiredContextShare": 0.796,
+    "before": 0.6875,
+    "after": 0.3503,
+    "emerging": false,
+    "declining": true,
+    "premium": false,
+    "premiumOdds": 0.25,
+    "kind": "platform",
+    "underReview": null
+   },
+   {
+    "skill": "Model Deployment",
+    "band": "secondary",
+    "parent": null,
+    "jds": 429,
+    "of": 1003,
+    "companies": 277,
+    "companyShare": 0.4404,
+    "companyCi": [
+     0.4,
+     0.4792
+    ],
+    "jdShare": 0.4277,
+    "jdCi": [
+     0.3974,
+     0.4586
+    ],
+    "requiredContextShare": 0.888,
+    "before": 0.7188,
+    "after": 0.4166,
+    "emerging": false,
+    "declining": true,
+    "premium": false,
+    "premiumOdds": 1.04,
+    "kind": "capability",
+    "underReview": null
+   },
+   {
+    "skill": "Retrieval-Augmented Generation",
+    "band": "secondary",
+    "parent": null,
+    "jds": 383,
+    "of": 1003,
+    "companies": 251,
+    "companyShare": 0.4003,
+    "companyCi": [
+     0.3612,
+     0.4389
+    ],
+    "jdShare": 0.3819,
+    "jdCi": [
+     0.3523,
+     0.4123
+    ],
+    "requiredContextShare": 0.932,
+    "before": 0.25,
+    "after": 0.3876,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.57,
+    "kind": "capability",
+    "underReview": null
+   },
+   {
+    "skill": "Generative AI",
+    "band": "secondary",
+    "parent": null,
+    "jds": 395,
+    "of": 1003,
+    "companies": 233,
+    "companyShare": 0.3748,
+    "companyCi": [
+     0.3382,
+     0.4141
+    ],
+    "jdShare": 0.3938,
+    "jdCi": [
+     0.364,
+     0.4244
+    ],
+    "requiredContextShare": 0.949,
+    "before": 0.5625,
+    "after": 0.3855,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.95,
+    "kind": "concept",
+    "underReview": null
+   },
+   {
+    "skill": "MLOps",
+    "band": "secondary",
+    "parent": "ML Operations",
+    "jds": 307,
+    "of": 1003,
+    "companies": 214,
+    "companyShare": 0.3424,
+    "companyCi": [
+     0.3036,
+     0.3832
+    ],
+    "jdShare": 0.3061,
+    "jdCi": [
+     0.2783,
+     0.3353
+    ],
+    "requiredContextShare": 0.847,
+    "before": 0.375,
+    "after": 0.3036,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.62,
+    "kind": "concept",
+    "underReview": null
+   },
+   {
+    "skill": "CI/CD",
+    "band": "secondary",
+    "parent": null,
+    "jds": 295,
+    "of": 1003,
+    "companies": 215,
+    "companyShare": 0.3384,
+    "companyCi": [
+     0.3017,
+     0.3768
+    ],
+    "jdShare": 0.2941,
+    "jdCi": [
+     0.2667,
+     0.3231
+    ],
+    "requiredContextShare": 0.881,
+    "before": 0.25,
+    "after": 0.2953,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.3,
+    "kind": "capability",
+    "underReview": null
+   },
+   {
+    "skill": "Google Cloud",
+    "band": "secondary",
+    "parent": null,
+    "jds": 317,
+    "of": 1003,
+    "companies": 206,
+    "companyShare": 0.3274,
+    "companyCi": [
+     0.2921,
+     0.366
+    ],
+    "jdShare": 0.3161,
+    "jdCi": [
+     0.288,
+     0.3455
+    ],
+    "requiredContextShare": 0.798,
+    "before": 0.4062,
+    "after": 0.313,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.63,
+    "kind": "platform",
+    "underReview": null
+   },
+   {
+    "skill": "Azure",
+    "band": "secondary",
+    "parent": null,
+    "jds": 244,
+    "of": 1003,
+    "companies": 184,
+    "companyShare": 0.2992,
+    "companyCi": [
+     0.2623,
+     0.3391
+    ],
+    "jdShare": 0.2433,
+    "jdCi": [
+     0.2177,
+     0.2708
+    ],
+    "requiredContextShare": 0.787,
+    "before": 0.4375,
+    "after": 0.2363,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.25,
+    "kind": "platform",
+    "underReview": null
+   },
+   {
+    "skill": "Kubernetes",
+    "band": "secondary",
+    "parent": null,
+    "jds": 266,
+    "of": 1003,
+    "companies": 195,
+    "companyShare": 0.292,
+    "companyCi": [
+     0.2575,
+     0.3264
+    ],
+    "jdShare": 0.2652,
+    "jdCi": [
+     0.2388,
+     0.2934
+    ],
+    "requiredContextShare": 0.853,
+    "before": 0.375,
+    "after": 0.2632,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.48,
+    "kind": "platform",
+    "underReview": null
+   },
+   {
+    "skill": "Vector Databases",
+    "band": "secondary",
+    "parent": null,
+    "jds": 260,
+    "of": 1003,
+    "companies": 187,
+    "companyShare": 0.29,
+    "companyCi": [
+     0.2556,
+     0.3258
+    ],
+    "jdShare": 0.2592,
+    "jdCi": [
+     0.2331,
+     0.2872
+    ],
+    "requiredContextShare": 0.815,
+    "before": 0.0938,
+    "after": 0.2653,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.55,
+    "kind": "concept",
+    "underReview": null
+   },
+   {
+    "skill": "PyTorch",
+    "band": "secondary",
+    "parent": null,
+    "jds": 246,
+    "of": 1003,
+    "companies": 187,
+    "companyShare": 0.2866,
+    "companyCi": [
+     0.2506,
+     0.3209
+    ],
+    "jdShare": 0.2453,
+    "jdCi": [
+     0.2196,
+     0.2728
+    ],
+    "requiredContextShare": 0.785,
+    "before": 0.4688,
+    "after": 0.2383,
+    "emerging": false,
+    "declining": true,
+    "premium": false,
+    "premiumOdds": 0.6,
+    "kind": "framework",
+    "underReview": null
+   },
+   {
+    "skill": "Data Pipelines",
+    "band": "secondary",
+    "parent": "Data Engineering",
+    "jds": 227,
+    "of": 1003,
+    "companies": 182,
+    "companyShare": 0.2717,
+    "companyCi": [
+     0.2384,
+     0.3068
+    ],
+    "jdShare": 0.2263,
+    "jdCi": [
+     0.2015,
+     0.2532
+    ],
+    "requiredContextShare": 0.894,
+    "before": 0.2188,
+    "after": 0.2269,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.53,
+    "kind": "capability",
+    "underReview": null
+   },
+   {
+    "skill": "Fine-tuning",
+    "band": "secondary",
+    "parent": null,
+    "jds": 252,
+    "of": 1003,
+    "companies": 178,
+    "companyShare": 0.2694,
+    "companyCi": [
+     0.2336,
+     0.305
+    ],
+    "jdShare": 0.2512,
+    "jdCi": [
+     0.2254,
+     0.279
+    ],
+    "requiredContextShare": 0.909,
+    "before": 0.4688,
+    "after": 0.2435,
+    "emerging": false,
+    "declining": true,
+    "premium": false,
+    "premiumOdds": 0.69,
+    "kind": "capability",
+    "underReview": null
+   },
+   {
+    "skill": "Prompt Engineering",
+    "band": "secondary",
+    "parent": null,
+    "jds": 230,
+    "of": 1003,
+    "companies": 173,
+    "companyShare": 0.2669,
+    "companyCi": [
+     0.2319,
+     0.3023
+    ],
+    "jdShare": 0.2293,
+    "jdCi": [
+     0.2044,
+     0.2563
+    ],
+    "requiredContextShare": 0.887,
+    "before": 0.2188,
+    "after": 0.2301,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.34,
+    "kind": "capability",
+    "underReview": null
+   },
+   {
+    "skill": "Docker",
+    "band": "secondary",
+    "parent": null,
+    "jds": 217,
+    "of": 1003,
+    "companies": 164,
+    "companyShare": 0.2474,
+    "companyCi": [
+     0.2145,
+     0.2844
+    ],
+    "jdShare": 0.2164,
+    "jdCi": [
+     0.192,
+     0.2429
+    ],
+    "requiredContextShare": 0.825,
+    "before": 0.3125,
+    "after": 0.2135,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.58,
+    "kind": "tool",
+    "underReview": null
+   },
+   {
+    "skill": "SQL",
+    "band": "secondary",
+    "parent": null,
+    "jds": 201,
+    "of": 1003,
+    "companies": 162,
+    "companyShare": 0.239,
+    "companyCi": [
+     0.2045,
+     0.2741
+    ],
+    "jdShare": 0.2004,
+    "jdCi": [
+     0.1768,
+     0.2263
+    ],
+    "requiredContextShare": 0.816,
+    "before": 0.2188,
+    "after": 0.2,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.65,
+    "kind": "language",
+    "underReview": null
+   },
+   {
+    "skill": "LangChain",
+    "band": "secondary",
+    "parent": null,
+    "jds": 194,
+    "of": 1003,
+    "companies": 152,
+    "companyShare": 0.236,
+    "companyCi": [
+     0.2028,
+     0.2711
+    ],
+    "jdShare": 0.1934,
+    "jdCi": [
+     0.1702,
+     0.219
+    ],
+    "requiredContextShare": 0.814,
+    "before": 0.0938,
+    "after": 0.1959,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.26,
+    "kind": "framework",
+    "underReview": null
+   },
+   {
+    "skill": "TensorFlow",
+    "band": "secondary",
+    "parent": null,
+    "jds": 173,
+    "of": 1003,
+    "companies": 145,
+    "companyShare": 0.2203,
+    "companyCi": [
+     0.1873,
+     0.253
+    ],
+    "jdShare": 0.1725,
+    "jdCi": [
+     0.1504,
+     0.1971
+    ],
+    "requiredContextShare": 0.775,
+    "before": 0.4375,
+    "after": 0.1637,
+    "emerging": false,
+    "declining": true,
+    "premium": false,
+    "premiumOdds": 0.4,
+    "kind": "framework",
+    "underReview": null
+   },
+   {
+    "skill": "Embeddings",
+    "band": "secondary",
+    "parent": null,
+    "jds": 205,
+    "of": 1003,
+    "companies": 148,
+    "companyShare": 0.2165,
+    "companyCi": [
+     0.1848,
+     0.2493
+    ],
+    "jdShare": 0.2044,
+    "jdCi": [
+     0.1806,
+     0.2304
+    ],
+    "requiredContextShare": 0.878,
+    "before": 0.0625,
+    "after": 0.2104,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.56,
+    "kind": "concept",
+    "underReview": null
+   },
+   {
+    "skill": "Git",
+    "band": "secondary",
+    "parent": null,
+    "jds": 189,
+    "of": 1003,
+    "companies": 143,
+    "companyShare": 0.2133,
+    "companyCi": [
+     0.1814,
+     0.2464
+    ],
+    "jdShare": 0.1884,
+    "jdCi": [
+     0.1654,
+     0.2138
+    ],
+    "requiredContextShare": 0.91,
+    "before": 0.125,
+    "after": 0.1907,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.45,
+    "kind": "tool",
+    "underReview": null
+   },
+   {
+    "skill": "LLM Evaluation",
+    "band": "secondary",
+    "parent": null,
+    "jds": 227,
+    "of": 1003,
+    "companies": 143,
+    "companyShare": 0.2102,
+    "companyCi": [
+     0.1789,
+     0.2425
+    ],
+    "jdShare": 0.2263,
+    "jdCi": [
+     0.2015,
+     0.2532
+    ],
+    "requiredContextShare": 0.894,
+    "before": 0.0625,
+    "after": 0.2332,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 1.31,
+    "kind": "capability",
+    "underReview": null
+   },
+   {
+    "skill": "Model Monitoring",
+    "band": "niche",
+    "parent": null,
+    "jds": 153,
+    "of": 1003,
+    "companies": 125,
+    "companyShare": 0.1772,
+    "companyCi": [
+     0.1465,
+     0.2078
+    ],
+    "jdShare": 0.1525,
+    "jdCi": [
+     0.1316,
+     0.1761
+    ],
+    "requiredContextShare": 0.817,
+    "before": 0.125,
+    "after": 0.1544,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.49,
+    "kind": "capability",
+    "underReview": null
+   },
+   {
+    "skill": "Natural Language Processing",
+    "band": "niche",
+    "parent": null,
+    "jds": 166,
+    "of": 1003,
+    "companies": 114,
+    "companyShare": 0.1722,
+    "companyCi": [
+     0.1428,
+     0.203
+    ],
+    "jdShare": 0.1655,
+    "jdCi": [
+     0.1438,
+     0.1898
+    ],
+    "requiredContextShare": 0.898,
+    "before": 0.5625,
+    "after": 0.1513,
+    "emerging": false,
+    "declining": true,
+    "premium": false,
+    "premiumOdds": 0.95,
+    "kind": "concept",
+    "underReview": null
+   },
+   {
+    "skill": "Deep Learning",
+    "band": "niche",
+    "parent": null,
+    "jds": 148,
+    "of": 1003,
+    "companies": 116,
+    "companyShare": 0.1596,
+    "companyCi": [
+     0.1307,
+     0.1886
+    ],
+    "jdShare": 0.1476,
+    "jdCi": [
+     0.127,
+     0.1709
+    ],
+    "requiredContextShare": 0.824,
+    "before": 0.3125,
+    "after": 0.1409,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.95,
+    "kind": "concept",
+    "underReview": null
+   },
+   {
+    "skill": "Model Evaluation",
+    "band": "niche",
+    "parent": null,
+    "jds": 201,
+    "of": 1003,
+    "companies": 112,
+    "companyShare": 0.1573,
+    "companyCi": [
+     0.1297,
+     0.186
+    ],
+    "jdShare": 0.2004,
+    "jdCi": [
+     0.1768,
+     0.2263
+    ],
+    "requiredContextShare": 0.95,
+    "before": 0.1562,
+    "after": 0.2021,
+    "emerging": false,
+    "declining": false,
+    "premium": true,
+    "premiumOdds": 1.89,
+    "kind": "capability",
+    "underReview": null
+   },
+   {
+    "skill": "TypeScript",
+    "band": "niche",
+    "parent": null,
+    "jds": 149,
+    "of": 1003,
+    "companies": 108,
+    "companyShare": 0.153,
+    "companyCi": [
+     0.125,
+     0.1809
+    ],
+    "jdShare": 0.1486,
+    "jdCi": [
+     0.1279,
+     0.1719
+    ],
+    "requiredContextShare": 0.879,
+    "before": 0.0938,
+    "after": 0.1492,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.74,
+    "kind": "language",
+    "underReview": null
+   },
+   {
+    "skill": "Feature Engineering",
+    "band": "niche",
+    "parent": "Data Preparation",
+    "jds": 118,
+    "of": 1003,
+    "companies": 105,
+    "companyShare": 0.1517,
+    "companyCi": [
+     0.124,
+     0.1812
+    ],
+    "jdShare": 0.1176,
+    "jdCi": [
+     0.0992,
+     0.1391
+    ],
+    "requiredContextShare": 0.966,
+    "before": 0.2188,
+    "after": 0.114,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.47,
+    "kind": "capability",
+    "underReview": "DeBERTa validation pending (dictionary recall unverified)"
+   },
+   {
+    "skill": "Databricks",
+    "band": "niche",
+    "parent": null,
+    "jds": 103,
+    "of": 1003,
+    "companies": 87,
+    "companyShare": 0.1367,
+    "companyCi": [
+     0.1096,
+     0.1652
+    ],
+    "jdShare": 0.1027,
+    "jdCi": [
+     0.0854,
+     0.123
+    ],
+    "requiredContextShare": 0.796,
+    "before": 0.125,
+    "after": 0.1026,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.52,
+    "kind": "platform",
+    "underReview": null
+   },
+   {
+    "skill": "Data Preparation",
+    "band": "niche",
+    "parent": null,
+    "jds": 111,
+    "of": 1003,
+    "companies": 95,
+    "companyShare": 0.1359,
+    "companyCi": [
+     0.1079,
+     0.1627
+    ],
+    "jdShare": 0.1107,
+    "jdCi": [
+     0.0927,
+     0.1316
+    ],
+    "requiredContextShare": 0.937,
+    "before": 0.2188,
+    "after": 0.1067,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.62,
+    "kind": "capability",
+    "underReview": null
+   },
+   {
+    "skill": "Apache Spark",
+    "band": "niche",
+    "parent": null,
+    "jds": 101,
+    "of": 1003,
+    "companies": 90,
+    "companyShare": 0.1234,
+    "companyCi": [
+     0.0986,
+     0.1492
+    ],
+    "jdShare": 0.1007,
+    "jdCi": [
+     0.0836,
+     0.1209
+    ],
+    "requiredContextShare": 0.782,
+    "before": 0.1562,
+    "after": 0.0995,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.63,
+    "kind": "framework",
+    "underReview": null
+   },
+   {
+    "skill": "AI Safety",
+    "band": "niche",
+    "parent": null,
+    "jds": 138,
+    "of": 1003,
+    "companies": 88,
+    "companyShare": 0.1233,
+    "companyCi": [
+     0.0992,
+     0.1492
+    ],
+    "jdShare": 0.1376,
+    "jdCi": [
+     0.1176,
+     0.1603
+    ],
+    "requiredContextShare": 0.942,
+    "before": 0.0938,
+    "after": 0.1389,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 1.09,
+    "kind": "concept",
+    "underReview": null
+   },
+   {
+    "skill": "scikit-learn",
+    "band": "niche",
+    "parent": null,
+    "jds": 79,
+    "of": 1003,
+    "companies": 75,
+    "companyShare": 0.1183,
+    "companyCi": [
+     0.0925,
+     0.1456
+    ],
+    "jdShare": 0.0788,
+    "jdCi": [
+     0.0637,
+     0.0971
+    ],
+    "requiredContextShare": 0.722,
+    "before": 0.2188,
+    "after": 0.0736,
+    "emerging": false,
+    "declining": true,
+    "premium": false,
+    "premiumOdds": 0.24,
+    "kind": "framework",
+    "underReview": null
+   },
+   {
+    "skill": "Java",
+    "band": "niche",
+    "parent": null,
+    "jds": 146,
+    "of": 1003,
+    "companies": 84,
+    "companyShare": 0.114,
+    "companyCi": [
+     0.0891,
+     0.1401
+    ],
+    "jdShare": 0.1456,
+    "jdCi": [
+     0.1251,
+     0.1687
+    ],
+    "requiredContextShare": 0.87,
+    "before": 0.2812,
+    "after": 0.142,
+    "emerging": false,
+    "declining": false,
+    "premium": true,
+    "premiumOdds": 2.13,
+    "kind": "language",
+    "underReview": null
+   },
+   {
+    "skill": "Terraform",
+    "band": "niche",
+    "parent": null,
+    "jds": 93,
+    "of": 1003,
+    "companies": 83,
+    "companyShare": 0.1127,
+    "companyCi": [
+     0.0884,
+     0.1372
+    ],
+    "jdShare": 0.0927,
+    "jdCi": [
+     0.0763,
+     0.1123
+    ],
+    "requiredContextShare": 0.871,
+    "before": 0.0625,
+    "after": 0.0933,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 0.49,
+    "kind": "tool",
+    "underReview": null
+   },
+   {
+    "skill": "Statistics",
+    "band": "niche",
+    "parent": null,
+    "jds": 105,
+    "of": 1003,
+    "companies": 80,
+    "companyShare": 0.1106,
+    "companyCi": [
+     0.0871,
+     0.1343
+    ],
+    "jdShare": 0.1047,
+    "jdCi": [
+     0.0872,
+     0.1252
+    ],
+    "requiredContextShare": 0.914,
+    "before": 0.125,
+    "after": 0.1047,
+    "emerging": false,
+    "declining": false,
+    "premium": false,
+    "premiumOdds": 1.28,
+    "kind": "concept",
+    "underReview": null
+   }
+  ]
+ },
+ "published": true
+}
