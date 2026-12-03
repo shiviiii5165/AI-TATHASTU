@@ -59,11 +59,30 @@ def _kill_tree(process: "subprocess.Popen[bytes]") -> None:
         pass
 
 
-def _communicate(command: List[str], env: dict, data: bytes) -> Tuple[int, bytes]:
-    process = subprocess.Popen(
-        command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-        cwd=WORKER_DIR, env=env, start_new_session=os.name == "posix",
-    )
+STDERR_TAIL_BYTES = 800
+
+
+def _stderr_tail(path: str) -> str:
+    """The end of the child's stderr (a traceback, usually), for last_error. Never shown to users."""
+    try:
+        with open(path, "rb") as f:
+            f.seek(0, os.SEEK_END)
+            f.seek(max(0, f.tell() - STDERR_TAIL_BYTES))
+            return " ".join(f.read().decode("utf-8", "replace").split())
+    except OSError:
+        return ""
+
+
+def _communicate(command: List[str], env: dict, data: bytes, stderr_path: str | None = None) -> Tuple[int, bytes]:
+    stderr = open(stderr_path, "wb") if stderr_path else subprocess.DEVNULL
+    try:
+        process = subprocess.Popen(
+            command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=stderr,
+            cwd=WORKER_DIR, env=env, start_new_session=os.name == "posix",
+        )
+    finally:
+        if stderr_path:
+            stderr.close()
     chunks: List[bytes] = []
     too_large = threading.Event()
 
@@ -111,12 +130,15 @@ def _call(op: str, kind: str, force_ocr: bool, data: bytes) -> Any:
         env = {k: os.environ[k] for k in PASSED_ENV if k in os.environ}
         # Tesseract's working files land here, and go with it whatever happens to the child.
         env.update(PYTHONDONTWRITEBYTECODE="1", OMP_THREAD_LIMIT="1", TMPDIR=temp_dir, TEMP=temp_dir, TMP=temp_dir)
+        # Outside the child's TMPDIR use: the child can write it, but only we read it, after it exits.
+        stderr_path = os.path.join(temp_dir, "child-stderr.txt")
         try:
-            returncode, output = _communicate(command, env, data)
+            returncode, output = _communicate(command, env, data, stderr_path)
+            tail = _stderr_tail(stderr_path) if returncode != 0 else ""
         finally:
             shutil.rmtree(temp_dir, ignore_errors=True)
     if returncode != 0:
-        raise ParseFailed(f"parser exited with {returncode}")
+        raise ParseFailed(f"parser exited with {returncode}" + (f": {tail}" if tail else ""))
     try:
         answer = json.loads(output)
     except ValueError as exc:

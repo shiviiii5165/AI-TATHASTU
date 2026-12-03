@@ -28,7 +28,7 @@ class SandboxTests(unittest.TestCase):
         real = sandbox._communicate
         seen = {}
 
-        def spy(command, env, data):
+        def spy(command, env, data, stderr_path=None):
             seen.update(env)
             return real(command, env, data)
 
