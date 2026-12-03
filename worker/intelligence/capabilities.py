@@ -67,6 +67,8 @@ def _load() -> Optional[Dict[str, Any]]:
     with open(HEADS_PATH, encoding="utf-8") as fh:
         art = json.load(fh)
     rel = art.get("release", {})
+    if art.get("model", {}).get("kind") == "finetuned-classifier":
+        return _load_classifier(art)
     live = [c for c in rel.get("enabled", []) if c in art.get("heads", {})]
     if not (rel.get("gate", {}).get("passed") and live):
         log.info("capability detection off: release gate %s", "not passed" if not rel.get("gate", {}).get("passed") else "passed, nothing enabled")
@@ -83,6 +85,50 @@ def _load() -> Optional[Dict[str, Any]]:
     return {"np": np, "encoder": norm.model, "heads": heads, "release": rel.get("id")}
 
 
+def _load_classifier(art: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """v2: a fine-tuned bge-small classifier (int8 ONNX, one sigmoid per capability) in models/<dir>/."""
+    import hashlib
+
+    rel, spec = art["release"], art["model"]
+    thresholds = spec.get("thresholds") or {}
+    live = [c for c in rel.get("enabled", []) if c in spec.get("labels", []) and thresholds.get(c) is not None]
+    if not (rel.get("gate", {}).get("passed") and live):
+        log.info("capability detection off: release %s did not pass its gate", rel.get("id"))
+        return None
+    folder = os.path.join(os.path.dirname(HEADS_PATH), spec["dir"])
+    for name, meta in spec["files"].items():
+        path = os.path.join(folder, name)
+        if not os.path.exists(path) or hashlib.sha256(open(path, "rb").read()).hexdigest() != meta["sha256"]:
+            log.warning("capability detection off: %s missing or not the released file", name)
+            return None
+    import numpy as np
+    import onnxruntime as ort
+    from tokenizers import Tokenizer
+    so = ort.SessionOptions()
+    so.intra_op_num_threads = 1
+    so.inter_op_num_threads = 1
+    so.enable_cpu_mem_arena = False
+    session = ort.InferenceSession(os.path.join(folder, "model.onnx"), so, providers=["CPUExecutionProvider"])
+    tok = Tokenizer.from_file(os.path.join(folder, "tokenizer.json"))
+    tok.enable_truncation(int(spec.get("max_length", 64)))
+    tok.enable_padding()
+    labels = list(spec["labels"])
+    log.info("capability detection on: %s (release %s)", ", ".join(live), rel.get("id"))
+    return {"np": np, "classifier": (session, tok, labels), "live": {c: float(thresholds[c]) for c in live}, "release": rel.get("id")}
+
+
+def _classify(st: Dict[str, Any], sents: List[str]):
+    np = st["np"]
+    session, tok, _labels = st["classifier"]
+    out = []
+    for i in range(0, len(sents), 16):
+        enc = tok.encode_batch(sents[i:i + 16])
+        feed = {"input_ids": np.array([e.ids for e in enc], np.int64), "attention_mask": np.array([e.attention_mask for e in enc], np.int64),
+                "token_type_ids": np.array([e.type_ids for e in enc], np.int64)}
+        out.append(1.0 / (1.0 + np.exp(-session.run(None, feed)[0])))
+    return np.concatenate(out)
+
+
 def enabled() -> bool:
     return _load() is not None
 
@@ -94,8 +140,19 @@ def detect(text: str, exclude: Optional[set] = None) -> List[Dict[str, Any]]:
     if not sents:
         return []
     np = st["np"]
-    X = st["encoder"].encode(sents, batch_size=16)
     out = []
+    if "classifier" in st:
+        P = _classify(st, sents[:200])
+        labels = st["classifier"][2]
+        for cap, thr in st["live"].items():
+            if exclude and cap in exclude:
+                continue
+            col = P[:, labels.index(cap)]
+            i = int(col.argmax())
+            if col[i] >= thr:
+                out.append({"capability": cap, "score": round(float(col[i]), 3), "sentence": sents[i], "release": st["release"]})
+        return sorted(out, key=lambda r: -r["score"])
+    X = st["encoder"].encode(sents, batch_size=16)
     for cap, (w, b, thr) in st["heads"].items():
         if exclude and cap in exclude:
             continue

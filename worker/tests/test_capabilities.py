@@ -51,6 +51,19 @@ class CapabilityTests(unittest.TestCase):
             self.assertEqual(cap.detect("Build and maintain nightly data pipelines.", exclude={"Data Pipelines"}), [])
             self.assertEqual(cap.detect("Develop the mobile app screens with the design team."), [])
 
+    def test_finetuned_release_off_when_gate_failed(self):
+        art = {"release": {"id": "cap2", "gate": {"passed": False}, "enabled": []},
+               "model": {"kind": "finetuned-classifier", "dir": "capability", "labels": ["CI/CD"], "files": {}, "thresholds": {}}}
+        with self._with(art):
+            self.assertFalse(cap.enabled())
+
+    def test_finetuned_release_off_when_files_missing(self):
+        art = {"release": {"id": "cap2", "gate": {"passed": True}, "enabled": ["CI/CD"]},
+               "model": {"kind": "finetuned-classifier", "dir": "no-such-dir", "labels": ["CI/CD"],
+                         "files": {"model.onnx": {"sha256": "0", "bytes": 1}}, "thresholds": {"CI/CD": 0.9}}}
+        with self._with(art):
+            self.assertFalse(cap.enabled())
+
     def test_kill_switch(self):
         with self._with(_manifest(True, ["Data Pipelines"])), mock.patch.dict(os.environ, {"WORKER_CAPABILITIES": "0"}):
             self.assertFalse(cap.enabled())

@@ -154,3 +154,13 @@ Pipeline: `JDS SKILLS/phase1/model_release/release_capability.py` (run with the 
 The worker (`intelligence/capabilities.py`, used by `career_engine.infer_capabilities`) adds a capability as an inferred pointer, never as a score. It does this only if the manifest's gate passed. Kill switch: `WORKER_CAPABILITIES=0`.
 
 First release `cap-20261203-173349`: 9 heads, gate not passed (F1 -0.09 points, CI [-0.22, 0.03]), so it ships switched off. Nothing changes for students until a release passes; the input still needed is human labels from the Annotation Studio.
+
+### Update: GPU fine-tuned model (capability v2), same day
+- Ceiling check: a perfect capability model gains only +2.97 overall F1 points on the India JDs, so the +5 bar on all skills could never be met. The gate now applies the same bars (+5 points, 95% CI > 0, precision drop <= 2) to the 10 target skills, and the overall F1 must not drop (`gate_scoped` in `release_capability.py`).
+- `JDS SKILLS/phase1/model_release/train_capability_gpu.py` fine-tunes bge-small end to end on an RTX 4050. Training takes about 1.5 minutes; the whole run takes about 45 minutes with cached data mining.
+  - Training data: 6,720 positive sentences from 60,000 market JDs. Each is a sentence that names a capability, with the name removed. 943 sentences that also appear in evaluation JDs were removed.
+  - Export: int8 ONNX, 32 MB.
+- Result (2 runs): no capability reached 75% precision on the selection JDs, so the gate did not pass and the model is off.
+  - The reader misses only about 30 capability mentions in 213 selection JDs, and the model ranks most of them below generic work sentences.
+  - The first run learned the masking itself, for example "Create and manage scripts and workflow" -> CI/CD 0.94. Adding random word drops to the negatives did not fix it.
+- Next real input: human labels of implied capabilities (Annotation Studio). Rerun either pipeline once those labels exist.
