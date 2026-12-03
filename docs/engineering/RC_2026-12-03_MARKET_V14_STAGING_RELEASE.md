@@ -164,3 +164,13 @@ First release `cap-20261203-173349`: 9 heads, gate not passed (F1 -0.09 points, 
   - The reader misses only about 30 capability mentions in 213 selection JDs, and the model ranks most of them below generic work sentences.
   - The first run learned the masking itself, for example "Create and manage scripts and workflow" -> CI/CD 0.94. Adding random word drops to the negatives did not fix it.
 - Next real input: human labels of implied capabilities (Annotation Studio). Rerun either pipeline once those labels exist.
+
+## 9. Market v1.5 (skill reader v1.5), 2026-12-03
+- Reader v1.5 (`JDS SKILLS/phase1/extract.py`) was built on the practice JDs only, using `phase1/reader_dev.py`: F1 0.9076 -> 0.9240.
+- Measured once on the frozen India JDs: F1 0.8849 -> 0.8914 (+0.65 points, 95% CI [+0.28, +1.11]); precision 0.9168 -> 0.9252.
+- Biggest fix: long one-line JDs were classed "negative" whenever "not required" appeared anywhere in them. Context is now read from the clause around each mention.
+- Profiles: 44 rebuilt from the same JD pools (`phase1/pipeline_v15.py`). Validation: 0 errors, denominators identical. 878 of 7,631 values changed.
+  - Up: OOP (capital "OOP" was never matched before), Transformer architectures, Simulation.
+  - Down: Excel (the verb "excel"), Control Systems ("version control systems"), Machine Learning (the job title alone).
+  - Comparison: `phase1/out/v1.5/compare/`.
+- Rollback: `git rm worker/intelligence/frameworks/market/*.v1.5.json`, regenerate `market_index.json`, then commit. v1.4 is served again.
