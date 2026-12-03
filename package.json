@@ -75,6 +75,7 @@
   },
   "overrides": {
     "@mapbox/node-pre-gyp": "^2.0.3",
+    "tar": "^8.1.0",
     "next-auth": {
       "nodemailer": "$nodemailer"
     }
