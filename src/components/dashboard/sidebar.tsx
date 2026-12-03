@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { signOut } from "@/auth";
 import { AppNav } from "@/components/dashboard/app-nav";
+import { AVSAR_HANDOFF_URL } from "@/lib/opportunities/avsar";
 
 /**
  * THE dashboard sidebar: the main navigation (AppNav) and the lower area (Collaborate, AVSAR, Privacy, Integrations,
@@ -26,14 +27,16 @@ export function SidebarContent() {
           <ArrowUpRight aria-hidden className="size-3.5 text-muted-foreground" />
           <span className="sr-only">(opens Collaborate)</span>
         </a>
-        {/* AVSAR: the existing in-app AVSAR section (route stays /opportunities); its cards hand off to Avsar. */}
-        <Link
-          href="/opportunities"
+        {/* AVSAR: like Collaborate, opens avsar.aitathastu.com signed in (authorised launch route, full navigation). */}
+        <a
+          href={AVSAR_HANDOFF_URL}
           className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-[#FF5A5F]/20 focus-visible:outline-none"
         >
           <Briefcase aria-hidden className="size-4 text-muted-foreground" />
-          AVSAR
-        </Link>
+          <span className="flex-1">AVSAR</span>
+          <ArrowUpRight aria-hidden className="size-3.5 text-muted-foreground" />
+          <span className="sr-only">(opens AVSAR)</span>
+        </a>
         <Link
           href="/settings/privacy"
           className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-[#FF5A5F]/20 focus-visible:outline-none"

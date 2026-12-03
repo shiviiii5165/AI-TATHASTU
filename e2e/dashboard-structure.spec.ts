@@ -18,11 +18,11 @@ async function setUp(browser: Browser, name: string, width: number) {
   return { context, page };
 }
 
-/** Lower area runs Collaborate → AVSAR → Privacy → Integrations → Sign out; AVSAR opens the in-app AVSAR section. */
+/** Lower area runs Collaborate → AVSAR → Privacy → Integrations → Sign out; AVSAR opens avsar.aitathastu.com signed in, like Collaborate. */
 async function expectLowerOrder(scope: Locator) {
-  const avsar = scope.getByRole("link", { name: "AVSAR", exact: true });
+  const avsar = scope.getByRole("link", { name: /^AVSAR/ });
   await expect(avsar).toHaveCount(1);
-  await expect(avsar).toHaveAttribute("href", "/opportunities");
+  await expect(avsar).toHaveAttribute("href", "/integrations/launch/avasar");
   const items = [
     scope.getByRole("link", { name: /^Collaborate/ }),
     avsar,

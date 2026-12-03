@@ -19,11 +19,12 @@ export function MobileNav({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   // Same labels as the sidebar.
-  const primaryTabs = [
+  // AVSAR opens avsar.aitathastu.com signed in (like Collaborate): a full navigation through the launch route.
+  const primaryTabs: { href: string; label: string; icon: typeof Home; external?: boolean }[] = [
     { href: "/dashboard", label: "Home", icon: Home },
     { href: "/skills", label: "Skills", icon: Sparkles },
     { href: "/projects", label: "Projects", icon: FolderGit2 },
-    { href: "/opportunities", label: "AVSAR", icon: Briefcase },
+    { href: "/integrations/launch/avasar", label: "AVSAR", icon: Briefcase, external: true }, // = AVSAR_HANDOFF_URL (server module)
   ];
   const isActive = (href: string) => (href === "/dashboard" ? pathname === "/dashboard" : pathname === href || pathname.startsWith(`${href}/`));
   const isMoreActive = drawerOpen || !primaryTabs.some((t) => isActive(t.href));
@@ -35,8 +36,9 @@ export function MobileNav({ children }: { children: ReactNode }) {
           {primaryTabs.map((tab) => {
             const Icon = tab.icon;
             const active = isActive(tab.href);
+            const Tag = tab.external ? "a" : Link;
             return (
-              <Link
+              <Tag
                 key={tab.href}
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
@@ -47,7 +49,7 @@ export function MobileNav({ children }: { children: ReactNode }) {
               >
                 <Icon aria-hidden className="size-4.5 stroke-[2.2]" />
                 <span className="leading-none">{tab.label}</span>
-              </Link>
+              </Tag>
             );
           })}
           <button
