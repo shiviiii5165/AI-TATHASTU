@@ -15,6 +15,15 @@ from typing import List, Optional, Tuple
 
 FUZZY_THRESHOLD = 0.90
 MAX_SPAN = 200
+# A description is several bullet lines; capped at 200 characters it kept only the first bullet.
+MAX_DESCRIPTION_SPAN = 1500
+LONG_FIELDS = {"description"}
+# Long quotes are verified piece by piece (sentences / bullets); this share of their text must be found, in order.
+MIN_PIECE_COVERAGE = 0.9
+
+
+def max_span(field: str) -> int:
+    return MAX_DESCRIPTION_SPAN if field in LONG_FIELDS else MAX_SPAN
 
 _TRANSLATE = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", "•": " ", " ": " "})
 
@@ -45,9 +54,9 @@ def normalize(text: str) -> str:
     return _normalize_with_map(text)[0]
 
 
-def find_evidence(source: str, span: str) -> Optional[Tuple[int, int, float]]:
+def find_evidence(source: str, span: str, limit: int = MAX_SPAN) -> Optional[Tuple[int, int, float]]:
     """(start, end, ratio) of `span` within `source` (original offsets), or None."""
-    if not span or len(span) > MAX_SPAN * 1.5:
+    if not span or len(span) > limit * 1.5:
         return None
     norm_src, index = _normalize_with_map(source)
     norm_span = normalize(span)
@@ -57,6 +66,8 @@ def find_evidence(source: str, span: str) -> Optional[Tuple[int, int, float]]:
     pos = norm_src.find(norm_span)
     if pos >= 0:
         return index[pos], index[pos + len(norm_span) - 1] + 1, 1.0
+    if len(norm_span) > MAX_SPAN:
+        return _find_pieces(norm_src, index, norm_span)
 
     # Fuzzy: anchor on the longest common block, then score same-length
     # windows around it (keeps this linear-ish instead of O(n*m) per window).
@@ -76,6 +87,33 @@ def find_evidence(source: str, span: str) -> Optional[Tuple[int, int, float]]:
     if best and best[2] >= FUZZY_THRESHOLD and best[1] > best[0]:
         return index[best[0]], index[best[1] - 1] + 1, best[2]
     return None
+
+
+_PIECE_SPLIT = re.compile(r"(?<=[.!?;])\s+|\s+[•●▪◦*·-]\s+")
+
+
+def _find_pieces(norm_src: str, index: List[int], norm_span: str) -> Optional[Tuple[int, int, float]]:
+    """
+    A long quote (a multi-bullet description) that isn't one exact substring: the model dropped a bullet
+    glyph or joined wrapped lines differently. Each sentence/bullet piece must be found exactly, in order,
+    within the quote's own stretch of the source; MIN_PIECE_COVERAGE of the quote's text must be accounted for.
+    """
+    pieces = [p.strip(" .;") for p in _PIECE_SPLIT.split(norm_span)]
+    pieces = [p for p in pieces if len(p) >= 12]
+    total = sum(len(p) for p in pieces)
+    if not pieces or total < 0.7 * len(norm_span):  # the pieces checked must be most of the quote
+        return None
+    first = last = None
+    cursor, found = 0, 0
+    for p in pieces:
+        pos = norm_src.find(p, cursor)
+        if pos < 0 or (first is not None and pos - cursor > 400):  # missing, or far away: not this quote
+            continue
+        first = pos if first is None else first
+        last, cursor, found = pos + len(p), pos + len(p), found + len(p)
+    if first is None or found < MIN_PIECE_COVERAGE * total:
+        return None
+    return index[first], index[last - 1] + 1, round(found / total, 3)
 
 
 _TOKEN = re.compile(r"[a-z0-9+#]+")

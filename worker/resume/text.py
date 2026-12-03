@@ -318,11 +318,63 @@ def _ocr_png(png: bytes, page: int, scale: float = 1.0) -> Tuple[List[Block], fl
     blocks = []
     for key in sorted(groups):
         g = groups[key]
-        text = "\n".join(" ".join(ws) for _, ws in sorted(g["lines"].items()))  # type: ignore[union-attr]
+        text = repair_ocr_text("\n".join(" ".join(ws) for _, ws in sorted(g["lines"].items())))  # type: ignore[union-attr]
         x0, y0, x1, y1 = (v * scale for v in g["box"])  # type: ignore[union-attr]
         blocks.append(Block(text, page, (x0, y0, x1, y1)))
     confidence = (sum(confs) / len(confs) / 100) if confs else 0.0
     return blocks, confidence
+
+
+# Tesseract's systematic confusions on resume typography, repaired line by line. Each rule only fires in a
+# context where the misread form is not valid text, so correct OCR output passes through unchanged.
+#
+# 1. List bullets (● ▪ •) come out as "e", "@", "e@", "e =", "©", "°"... at the start of a line. A line that
+#    opens with one or two such tokens and then a capital/digit is a bullet point: no sentence starts "e Built".
+OCR_BULLET = re.compile(r"^(?:[e@©°«»*o¢·•=+®]{1,2}[ \t]+){1,2}(?=[A-Z0-9(\"'“‘])")
+# 2. Inside an email address, an UPPERCASE letter touching a digit is a misread digit ("shiviiiiS165" was
+#    "shiviiii5165"): addresses are written in lower case, and these shapes are the classic digit look-alikes.
+OCR_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+")
+DIGIT_LOOKALIKES = {"S": "5", "O": "0", "I": "1", "B": "8", "Z": "2", "G": "6"}
+# 3. In sans-serif fonts capital I and lower-case l are the same glyph. After capitals, as the last letter of
+#    the word, it is an I: "Al" → "AI", "GenAl" → "GenAI", "Ul" → "UI", "APl" → "API". "Al" opening a
+#    phrase before a capitalised word, or before a hyphen, is left alone: the name ("Al Smith", "Al-Hassan").
+OCR_CAPS_L = re.compile(r"\b((?:[A-Z][a-z]+)?[A-Z]{1,4})l\b(?!-)")
+OCR_AI_PREFIX = re.compile(r"\bAl(?=[A-Z][a-z])")  # "AlBootcamp" → "AIBootcamp"
+
+
+def _repair_email(m: re.Match) -> str:
+    local, _, domain = m.group(0).partition("@")
+    chars = list(local)
+    for _ in range(len(chars)):  # until stable: "SS12" needs two passes
+        changed = False
+        for i, ch in enumerate(chars):
+            near_digit = (i > 0 and chars[i - 1].isdigit()) or (i + 1 < len(chars) and chars[i + 1].isdigit())
+            if ch in DIGIT_LOOKALIKES and near_digit:
+                chars[i], changed = DIGIT_LOOKALIKES[ch], True
+        if not changed:
+            break
+    return "".join(chars) + "@" + domain
+
+
+def _repair_caps_l(m: re.Match) -> str:
+    word = m.group(0)
+    opens_phrase = not re.search(r"[A-Za-z0-9]\s*$", m.string[: m.start()])  # line start, or after ":" "," "|" "("
+    if word == "Al" and opens_phrase and re.match(r"\s+[A-Z][a-z]", m.string[m.end():]):
+        return word  # "Al Smith", "Mentor: Al Smith": a name. "Generative Al Professional" is not.
+    return m.group(1) + "I"
+
+
+def repair_ocr_text(text: str) -> str:
+    """Fixes Tesseract's known glyph confusions (see the rules above). OCR output only: never applied to a
+    PDF's own text layer, which has no such errors."""
+    out = []
+    for line in text.split("\n"):
+        line = OCR_BULLET.sub("• ", line)
+        line = OCR_EMAIL.sub(_repair_email, line)
+        line = OCR_CAPS_L.sub(_repair_caps_l, line)
+        line = OCR_AI_PREFIX.sub("AI", line)
+        out.append(line)
+    return "\n".join(out)
 
 
 def _image(data: bytes) -> Document:

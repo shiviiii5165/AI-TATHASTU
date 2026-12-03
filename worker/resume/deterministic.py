@@ -60,6 +60,7 @@ HEADERS: Dict[str, str] = {
     "relevant experience": "experience", "industry experience": "experience", "internship experience": "experience",
     "positions of responsibility": "experience", "leadership experience": "experience", "volunteer experience": "experience",
     "volunteering": "experience", "training and internships": "experience", "industrial training": "experience",
+    # Default only: find_sections reads a Training section's content to decide (see CONTENT_DECIDED).
     "trainings": "certifications", "training": "certifications", "licenses and certifications": "certifications",
     "certifications and courses": "certifications", "courses and certifications": "certifications",
     "online courses": "certifications", "certificates and courses": "certifications",
@@ -154,8 +155,31 @@ def find_sections(text: str) -> List[Section]:
     sections = []
     for i, (group, header, _line_start, content_start) in enumerate(found):
         end = found[i + 1][2] if i + 1 < len(found) else len(text)
+        group = _resolve_by_content(group, header, text[content_start:end])
         sections.append(Section(group, header, content_start, end))
     return sections
+
+
+# Headings whose name doesn't settle what they hold: "Training" is courses on one resume and
+# training roles / internships ("Trainee, Acme · Jun 2024 - Aug 2024") on another. Their content decides.
+CONTENT_DECIDED = {"training": "certifications", "trainings": "certifications"}
+# Job titles and the words around them. Courses have issuers and dates, not titles.
+ROLE_WORDS = re.compile(
+    r"\b(?:intern|trainee|apprentice|engineer|developer|founder|co-?founder|manager|officer|president|vice president|"
+    r"advisor|adviser|analyst|consultant|coordinator|director|head|lead|associate|executive|assistant|designer|"
+    r"researcher|fellow|volunteer|representative|secretary|chair(?:person)?|captain|mentor|tutor)\b",
+    re.IGNORECASE,
+)
+
+
+def _resolve_by_content(group: str, header: str, body: str) -> str:
+    """For a CONTENT_DECIDED heading: experience when the section holds positions (a date range and a job
+    title), its default group otherwise. Every other heading keeps its group."""
+    if _header_key(header) not in CONTENT_DECIDED:
+        return group
+    ranges = len(DATE_RANGE.findall(body))
+    roles = len(ROLE_WORDS.findall(body))
+    return "experience" if ranges >= 1 and roles >= 1 else group
 
 
 def section_at(sections: List[Section], pos: int) -> Optional[Section]:
@@ -182,12 +206,24 @@ DEGREES = [
     r"M\.?\s?S\.?", r"B\.?\s?A\.?", r"M\.?\s?A\.?", r"BCA", r"MCA", r"MBA", r"Ph\.?\s?D", r"Dual Degree",
     r"Integrated M\.?\s?Tech", r"Bachelor(?:'s)? of [A-Z][A-Za-z ]+", r"Master(?:'s)? of [A-Z][A-Za-z ]+",
     r"Diploma(?: in [A-Z][A-Za-z ]+)?", r"Class (?:X|XII|10|12)(?:th)?", r"HSC", r"SSC",
+    # School-leaving qualifications as Indian (and other) resumes write them.
+    r"(?:Senior|Higher) Secondary(?: School)?(?: Certificate)?(?: Examination)?", r"Secondary(?: School)? Certificate",
+    r"Secondary(?= *[,;(|])", r"Intermediate", r"Matriculation", r"AISSCE", r"AISSE",
+    r"(?:10|12)th(?: (?:Standard|Grade|Class|Board))?", r"(?:Grade|Standard) (?:10|12|X|XII)",
 ]
 DEGREE = re.compile(r"(?<![A-Za-z])(" + "|".join(DEGREES) + r")(?![A-Za-z])")
+# A location after the institution (", Phagwara", ", New Delhi"): capitalised words, none of them a month,
+# so "Rajkiya Jila School, Arrah Jun 2022 - Apr 2024" stops at "Arrah".
+_PLACE_WORD = rf"(?!(?i:{MONTHS})\b)[A-Z][A-Za-z]+"
 INSTITUTION = re.compile(
     r"((?:[A-Z][\w&.'-]*\s+){0,6}(?:University|Institute|College|School|Academy|Vidyalaya|Polytechnic)"
-    r"(?:\s+(?:of|for)\s+(?:[A-Z][\w&.'-]*\s*){1,5})?(?:,\s*[A-Z][A-Za-z ]+)?|"
+    rf"(?:\s+(?:of|for)\s+(?:[A-Z][\w&.'-]*\s*){{1,5}})?(?:,\s*{_PLACE_WORD}(?:[ ]+{_PLACE_WORD})*)?|"
     r"(?:IIT|NIT|IIIT|BITS|IISc|IIM)\s*[A-Z][A-Za-z]*(?:\s+[A-Z][A-Za-z]+)?)"
+)
+# The field of study written right after the degree: "B.Tech, Computer Science & Engineering (AI & ML); CGPA..."
+# or "M.Sc in Physics - 2024". Runs to the next ; | or a grade or year.
+FIELD_AFTER_DEGREE = re.compile(
+    r"^\s*(?:,|-|–|—|\bin\b|:)\s*([A-Z][^;|\n]*?)\s*(?=;|\||$|,?\s*(?:CGPA|GPA|CPI|SGPA|Percentage)\b|,?\s*\(?(?:19|20)\d{2}\b)"
 )
 GRADE = re.compile(r"((?:CGPA|GPA|CPI|SGPA)\s*[:\-]?\s*\d+(?:\.\d+)?\s*(?:/\s*\d+(?:\.\d+)?)?|\d{2}(?:\.\d+)?\s*%)", re.IGNORECASE)
 def _is_name_token(token: str) -> bool:
@@ -294,11 +330,29 @@ def extract_education(text: str, sections: List[Section]) -> List[Candidate]:
                 start = base + degree.start(1)
                 out.append(Candidate("education", "degree", raw, raw, raw, start, start + len(raw), confidence=0.85, record_key=key))
                 have.add("degree")
+                study = _field_of_study(line, degree.end(1))
+                if study and "field_of_study" not in have:
+                    s0 = base + line.index(study, degree.end(1))
+                    out.append(Candidate("education", "field_of_study", study, study, study, s0, s0 + len(study),
+                                         confidence=HEURISTIC, record_key=key))
+                    have.add("field_of_study")
             for c in _dates_and_grade(line, base, key):
                 if c.field not in have:
                     out.append(c)
                     have.add(c.field)
     return out
+
+
+def _field_of_study(line: str, after: int) -> Optional[str]:
+    """What follows the degree on its line, when it names a subject: not a board, institution, date or grade."""
+    m = FIELD_AFTER_DEGREE.match(line[after:])
+    if not m:
+        return None
+    study = m.group(1).strip(" ,.-–")
+    if (len(study) < 3 or len(study.split()) > 12 or INSTITUTION.search(study) or GRADE.search(study)
+            or DATE_RANGE.search(study) or re.fullmatch(r"[A-Z]{2,6}", study)):  # "BSEB", "CBSE": a board, not a field
+        return None
+    return study
 
 
 NOTE_LINE = re.compile(r"^\s*[\w.() ]{0,30}?\b(?:dissertation|thesis|project|coursework|courses|minor|specialization)\s*:", re.IGNORECASE)
@@ -407,6 +461,67 @@ def extract_skills(text: str, sections: List[Section]) -> List[Candidate]:
             if in_skills:
                 break
     return list(found.values())
+
+
+LISTED_SKILL_CONFIDENCE = 0.9
+# "Programming: Python, C": a short category label before the list. Colon only: in "Python - Advanced,
+# SQL - Intermediate" the dash separates a skill from its level, not a label from a list.
+SKILL_LABEL = re.compile(r"\s*([A-Za-z][A-Za-z0-9 &/+.()-]{1,40}?)\s*:\s*(?=\S)")
+SKILL_SPLIT = re.compile(r"\s*[,;•·|]\s*")
+MAX_LISTED_SKILL_WORDS = 5
+
+
+def extract_listed_skills(text: str, sections: List[Section]) -> List[Candidate]:
+    """
+    Every item of a list in a Skills section, catalogued or not. Writing "Canva" or "Problem Solving" in
+    your skills list is the claim itself; the lexicon (extract_skills) only knows catalogued names, so
+    without this the rest of the list was silently dropped. Catalogued items get their canonical name.
+    Prose lines ("Experienced in building scalable systems...") are not lists and are skipped.
+    """
+    from skills_catalog import alias_key, alias_map
+
+    aliases = alias_map()
+    out: List[Candidate] = []
+    for section in (s for s in sections if s.group == "skills"):
+        pos = section.start
+        for line in section.text(text).split("\n"):
+            base, pos = pos, pos + len(line) + 1
+            body_at = len(line) - len(BULLET.sub("", line))
+            label = SKILL_LABEL.match(line, body_at)
+            if label:
+                body_at = label.end()
+            body = line[body_at:]
+            items = [i for i in SKILL_SPLIT.split(body) if i]
+            if len(items) < 2 and not label:
+                continue  # one phrase without a "Label:" is prose or a heading, not a list
+            cursor = body_at
+            for item in items:
+                item = item.strip().rstrip(".")
+                idx = line.find(item, cursor)
+                if idx < 0:
+                    continue
+                cursor = idx + len(item)
+                words = item.split()
+                if not words or len(words) > MAX_LISTED_SKILL_WORDS or len(item) > 50 or not item[0].isalnum():
+                    continue
+                value = aliases.get(alias_key(item), item)
+                out.append(Candidate("skills", "skill", value, item, item, base + idx, base + idx + len(item),
+                                     confidence=LISTED_SKILL_CONFIDENCE, record_key=str(uuid.uuid4())))
+    return out
+
+
+def _merge_skills(lexicon: List[Candidate], listed: List[Candidate]) -> List[Candidate]:
+    """One fact per skill: the lexicon's (exact, in the Skills section) wins, listed items fill the rest."""
+    from skills_catalog import alias_key
+
+    seen = {alias_key(str(c.value)) for c in lexicon}
+    out = list(lexicon)
+    for c in listed:
+        k = alias_key(str(c.value))
+        if k not in seen:
+            seen.add(k)
+            out.append(c)
+    return out
 
 
 # Rules-only entries for sections the rules can't parse field by field. Used
@@ -648,6 +763,6 @@ def run(text: str) -> Tuple[List[Candidate], List[Section]]:
         extract_name(text)
         + extract_contact(text)
         + extract_education(text, sections)
-        + extract_skills(text, sections)
+        + _merge_skills(extract_skills(text, sections), extract_listed_skills(text, sections))
     )
     return candidates, sections

@@ -111,6 +111,8 @@ def extract_facts(data: bytes, mime: str, sha256: str, consent: bool) -> Tuple[L
         else:
             facts, diag["tier"] = _section_recovery(doc, candidates, sections), "sections"
         facts = _retry_missing(doc, sections, facts, images if not usable else [], diag)
+        facts = _audit_coverage(doc, sections, facts, diag)
+        facts = llm.tidy_entries(doc.text, facts)
 
     # Rules-only entries for sections that still have nothing.
     present = {f.group for f in facts}
@@ -174,6 +176,23 @@ def _section_recovery(doc: Document, candidates: List[Candidate], sections) -> L
     facts = llm.merge(candidates, recovered)
     if plan and failures == len(plan) and len(facts) < 3:
         raise NeedsReview("LLM providers unavailable and too little found deterministically")
+    return facts
+
+
+def _audit_coverage(doc: Document, sections, facts: List[Candidate], diag: Dict[str, Any]) -> List[Candidate]:
+    """Sections whose text mostly didn't become facts are re-read once with the full schema (llm.py)."""
+    diag["audited"] = []
+    if not doc.text:
+        return facts
+    for section, cov in llm.under_covered(doc.text, sections, facts):
+        try:
+            got = llm.new_entries_only(facts, llm.recover_open(doc, section, True))
+        except (provider_router.NeedsReviewError, Exception) as exc:
+            log.warning("coverage re-read of %r failed: %s", section.header, exc)
+            continue
+        diag["audited"].append(f"{section.header}:{cov:.0%}:+{len(got)}")
+        log.info("section %r was %.0f%% covered; re-read added %d facts", section.header, cov * 100, len(got))
+        facts = llm.merge(facts, got)
     return facts
 
 
