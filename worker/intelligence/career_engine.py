@@ -522,6 +522,29 @@ def infer_skills(skills: Dict[str, Dict[str, Any]], canonical: Callable[[str], O
     return found
 
 
+def infer_capabilities(facts: List[Dict[str, Any]], skills: Dict[str, Dict[str, Any]], inferred: Dict[str, Dict[str, Any]],
+                       canonical: Callable[[str], Optional[str]]) -> None:
+    """Capabilities a project or job description describes without naming them, from the released capability model
+    (intelligence/capabilities.py). Pointers only, like infer_skills; does nothing unless a release passed its gate."""
+    from intelligence import capabilities
+    if not capabilities.enabled():
+        return
+    texts = [str(f["normalized_value"]) for f in facts if f["field_group"] in ("experience", "projects")
+             and f["field_name"] == "description" and f["origin"] != "github" and f.get("normalized_value")]
+    if not texts:
+        return
+    for hit in capabilities.detect("\n".join(texts), exclude=set(skills) | set(inferred)):
+        name = canonical(hit["capability"]) or hit["capability"]
+        if name in skills or name in inferred:
+            continue
+        inferred[name] = {
+            "name": name, "category": "other", "kind": KIND.get(name, "capability"), "status": "inferred", "evidenceState": "inferred",
+            "evidenceBasis": "inferred", "proficiency": None, "level": "Not assessed", "confidence": 0.0, "scoreParts": {}, "levelBasis": [],
+            "levelCap": None, "nextLevel": None, "codeRepositories": 0, "evidenceCount": 0, "evidence": [], "lastEvidenceAt": None,
+            "credential": None, "coursesCompleted": 0, "inferredFrom": [f"described: \"{hit['sentence'][:120]}\""],
+        }
+
+
 # ─── Role gaps ──────────────────────────────────────────────────────────────
 
 GAP_TYPE = {
@@ -1606,6 +1629,7 @@ def compute(
     context = context or {}
     skills = build_skills(facts, repos, canonical, lexicon_scan, categories, now, learning)
     inferred = infer_skills(skills, canonical)
+    infer_capabilities(facts, skills, inferred, canonical)
     # With nothing to read, every role skill would look "missing". That's not knowing, not a gap.
     has_evidence_base = bool(repos) or any(f["origin"] != "user_entered" or f["field_group"] in ("skills", "projects", "experience") for f in facts if f["field_group"] != "goals")
 

@@ -141,3 +141,16 @@ git -c http.sslBackend=openssl push https://shiviiii5165@github.com/shiviiii5165
 2. A valid Vercel token with access to the `ai-tathastu` scope, needed only for a cloud preview deployment. Production
    deploys from `main` through the Git integration and don't need it.
 3. Explicit authorisation to merge and push (section 5).
+
+## 8. Capability model: train, gate, deploy (added 2026-12-03)
+
+Pipeline: `JDS SKILLS/phase1/model_release/release_capability.py` (run with the `.venv-gpu` interpreter).
+1. Data: weak labels from `capability_v3/data/train.jsonl`, plus the latest Annotation Studio export once it has at least 16 yes and 16 no per capability. Any training sentence whose text also appears in an evaluation JD is removed.
+2. Encodes with the worker's own ONNX bge-small encoder and fits one logistic head per capability with at least 10 positives.
+3. Thresholds are chosen on selection JDs; a capability is enabled only at precision >= 0.75.
+4. Gate (fixed): India JDs, F1 >= the current production reader + 5 points, 95% CI > 0, precision drop <= 2 points.
+5. Writes `worker/intelligence/models/capability_heads.json` and a report in `phase1/reports/model_release/`. `--deploy` commits and pushes main only if the gate passed.
+
+The worker (`intelligence/capabilities.py`, used by `career_engine.infer_capabilities`) adds a capability as an inferred pointer, never as a score. It does this only if the manifest's gate passed. Kill switch: `WORKER_CAPABILITIES=0`.
+
+First release `cap-20261203-173349`: 9 heads, gate not passed (F1 -0.09 points, CI [-0.22, 0.03]), so it ships switched off. Nothing changes for students until a release passes; the input still needed is human labels from the Annotation Studio.
