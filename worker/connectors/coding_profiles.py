@@ -6,6 +6,8 @@ extracted_value of a fact with record_key 'leetcode:stats' / 'hackerrank:stats'.
 
 from __future__ import annotations
 
+import urllib.parse
+
 from typing import Any, Dict, List
 
 from connectors.common import Facts, HttpError, finish_sync, http_json, load_connection, set_status
@@ -66,6 +68,7 @@ def map_leetcode(data: Dict[str, Any], facts: Facts) -> Facts:
 
 
 def fetch_hackerrank(username: str) -> Dict[str, Any]:
+    username = urllib.parse.quote(username, safe="")  # one path segment: "/", "?" and "#" can't reach other endpoints
     profile = http_json("GET", f"https://www.hackerrank.com/rest/contests/master/hackers/{username}/profile")
     if not (profile or {}).get("model"):
         raise NeedsReview(f"HackerRank user '{username}' not found")

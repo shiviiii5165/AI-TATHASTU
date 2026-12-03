@@ -31,7 +31,13 @@ class HttpError(Exception):
 
 
 def http_json(method: str, url: str, headers: Optional[Dict[str, str]] = None, body: Any = None, timeout: float = 30) -> Any:
-    """JSON over HTTP with a real User-Agent (Cloudflare blocks urllib's) and gzip support."""
+    """JSON over HTTP with a real User-Agent (Cloudflare blocks urllib's) and gzip support.
+
+    Every caller passes a fixed https:// API host; the scheme is checked anyway so a future caller can never
+    turn this into a file:// or plain-http fetch.
+    """
+    if not url.startswith("https://"):
+        raise ValueError("http_json only fetches https:// URLs")
     h = {"User-Agent": USER_AGENT, "Accept": "application/json", "Accept-Encoding": "gzip", **(headers or {})}
     data = None
     if body is not None:
