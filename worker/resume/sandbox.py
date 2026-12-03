@@ -130,6 +130,10 @@ def _call(op: str, kind: str, force_ocr: bool, data: bytes) -> Any:
         env = {k: os.environ[k] for k in PASSED_ENV if k in os.environ}
         # Tesseract's working files land here, and go with it whatever happens to the child.
         env.update(PYTHONDONTWRITEBYTECODE="1", OMP_THREAD_LIMIT="1", TMPDIR=temp_dir, TEMP=temp_dir, TMP=temp_dir)
+        # numpy is installed (skill normaliser) and pytesseract/PyMuPDF import it when present. Its OpenBLAS
+        # reserves a buffer per CPU thread at import; under the child's RLIMIT_AS that fails and OpenBLAS
+        # exit(1)s ("Memory allocation still failed after 10 retries"). One thread keeps it small.
+        env.update(OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
         # Outside the child's TMPDIR use: the child can write it, but only we read it, after it exits.
         stderr_path = os.path.join(temp_dir, "child-stderr.txt")
         try:

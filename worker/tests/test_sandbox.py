@@ -37,6 +37,8 @@ class SandboxTests(unittest.TestCase):
             sandbox.extract(b"plain text", "txt")
         self.assertNotIn("R2_SECRET_ACCESS_KEY", seen)
         self.assertNotIn("GROQ_KEYS", seen)
+        # Regression: without this, numpy's OpenBLAS exit(1)s under the child's memory limit.
+        self.assertEqual(seen.get("OPENBLAS_NUM_THREADS"), "1")
 
     def test_corrupt_pdf_is_a_parse_failure(self):
         with self.assertRaises(sandbox.ParseFailed):
