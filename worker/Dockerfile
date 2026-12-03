@@ -12,7 +12,8 @@ FROM python:3.12-slim-bookworm
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_NO_CACHE_DIR=1 \
-    PIP_DISABLE_PIP_VERSION_CHECK=1
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    MALLOC_ARENA_MAX=2
 
 # Tesseract (+ English data) for scanned PDFs and images. One layer, no
 # recommends, apt lists removed.
@@ -27,6 +28,11 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --only-binary=:all: -r requirements.txt
 
+# Skill-normaliser embedding model (bge-small-en-v1.5, ONNX): pinned revision, sha256-verified; its own layer so
+# code changes don't re-download it. The build fails on a hash mismatch.
+COPY scripts/fetch_bge.py scripts/fetch_bge.py
+RUN python scripts/fetch_bge.py /app/models/bge-small-en-v1.5
+
 COPY . .
 
 # Unprivileged runtime user; the worker writes nothing to disk.
@@ -35,6 +41,8 @@ USER 10001
 
 # Sanity check at build time: imports resolve and tesseract is on PATH.
 RUN python -c "import server, worker, fitz, docx, pytesseract, cryptography; import shutil; assert shutil.which('tesseract')"
+# ...and the skill normaliser loads its embedding layer through ONNX (not silently deterministic-only).
+RUN python -c "from intelligence.normalize import get_normaliser as g; n = g(); assert n.backend == 'onnx', n.backend; print(n.mode, n('postgress'), n('pytorch lightning'))"
 
 # Render injects PORT (default 10000); 8000 is the local default.
 ENV PORT=8000

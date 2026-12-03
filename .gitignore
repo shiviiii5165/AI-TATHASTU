@@ -68,3 +68,6 @@ __pycache__/
 
 # Local venv built from worker/requirements.txt (production-pinned deps)
 worker/.venv*/
+
+# Skill-normaliser embedding model (downloaded by worker/scripts/fetch_bge.py, verified by sha256)
+worker/models/

@@ -10,7 +10,12 @@ Layers, first decisive one wins; every result says how it was decided:
                  word, not a pure word-order swap, not a documented confusable                       optional
 Abstain = None: the caller keeps the mention as an unknown skill, which is how new skills are discovered.
 
-Layer 5 runs only when sentence-transformers is installed (requirements-ml.txt) and WORKER_SKILL_EMBEDDINGS is not "0".
+Layer 5 runs unless WORKER_SKILL_EMBEDDINGS is "0", with the first backend available:
+  - ONNX Runtime (production): bge-small-en-v1.5 exported to ONNX fp32 (cosine 1.000 vs the benchmarked model), in
+    WORKER_BGE_DIR or worker/models/bge-small-en-v1.5 (scripts/fetch_bge.py, run by the Dockerfile). No torch:
+    about +185 MB resident, so it fits the 512 MB worker.
+  - sentence-transformers (requirements-ml.txt), for local experiments.
+With neither, deterministic layers only.
 Benchmark (leave-one-out, JDS SKILLS/phase1/normalize_v2/bench_results.json): typo 0.835 accuracy at 0.997 precision;
 unseen alias variants 0.346 at 0.971; ambiguous tokens always abstain.
 """
@@ -39,6 +44,49 @@ CONFUSABLE = {
 _STOP = {"and", "the", "for", "with", "of", "in", "on", "to", "a", "an", "data", "using", "based", "development", "tools", "tool"}
 
 
+BGE_DIR = os.environ.get("WORKER_BGE_DIR") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "models", "bge-small-en-v1.5")
+
+
+class OnnxEncoder:
+    """bge-small via ONNX Runtime + tokenizers: CLS pooling, L2-normalised (what sentence-transformers does for bge).
+    Same encode() signature as SentenceTransformer so the normaliser and its benchmark use either."""
+
+    def __init__(self, model_dir: str):
+        import numpy as np
+        import onnxruntime as ort
+        from tokenizers import Tokenizer
+        self.np = np
+        self.tok = Tokenizer.from_file(os.path.join(model_dir, "tokenizer.json"))
+        self.tok.enable_padding()
+        self.tok.enable_truncation(max_length=64)  # skill mentions are a few words
+        so = ort.SessionOptions()
+        so.intra_op_num_threads = 1  # one small query at a time; keeps CPU and memory flat on a shared instance
+        so.enable_cpu_mem_arena = False
+        self.sess = ort.InferenceSession(os.path.join(model_dir, "model.onnx"), so, providers=["CPUExecutionProvider"])
+        self.inputs = {i.name for i in self.sess.get_inputs()}
+
+    def encode(self, texts, batch_size: int = 64, normalize_embeddings: bool = True, **_kw):
+        np = self.np
+        out = []
+        for i in range(0, len(texts), batch_size):
+            enc = self.tok.encode_batch(list(texts[i:i + batch_size]))
+            ids = np.array([e.ids for e in enc], dtype=np.int64)
+            feed = {"input_ids": ids, "attention_mask": np.array([e.attention_mask for e in enc], dtype=np.int64)}
+            if "token_type_ids" in self.inputs:
+                feed["token_type_ids"] = np.zeros_like(ids)
+            h = self.sess.run(None, feed)[0][:, 0].astype(np.float32)
+            out.append(h / np.linalg.norm(h, axis=1, keepdims=True) if normalize_embeddings else h)
+        return np.vstack(out) if out else np.zeros((0, 384), dtype=np.float32)
+
+
+def _load_encoder(device: str):
+    """ONNX if the model files are present, else sentence-transformers; raises if neither is usable."""
+    if os.path.exists(os.path.join(BGE_DIR, "model.onnx")):
+        return OnnxEncoder(BGE_DIR), "onnx"
+    from sentence_transformers import SentenceTransformer  # optional dependency (requirements-ml.txt)
+    return SentenceTransformer(MODEL, device=device), "sentence-transformers"
+
+
 def key(s: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9+#./ ]", " ", s.lower())).strip()
 
@@ -62,20 +110,22 @@ class Normaliser:
         for f in self.forms:
             self.by_first.setdefault(f[0], []).append(f)
         self.model = None
+        self.backend = "none"
         want = os.environ.get("WORKER_SKILL_EMBEDDINGS", "1") != "0" if use_embeddings is None else use_embeddings
         if want:
             try:
-                from sentence_transformers import SentenceTransformer  # optional dependency (requirements-ml.txt)
                 import numpy as np
                 self.np = np
-                self.model = SentenceTransformer(MODEL, device=device)
+                self.model, self.backend = _load_encoder(device)
                 self.canon = sorted(set(self.alias.values()))
                 sid = {s: i for i, s in enumerate(self.canon)}
-                self.mat = self.model.encode(self.forms, batch_size=256, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)
+                # batch 16: the activations of a bigger batch stay resident after start-up (512 MB worker)
+                self.mat = self.model.encode(self.forms, batch_size=16, normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False)
                 self.form_sid = np.array([sid[self.alias[f]] for f in self.forms])
             except Exception as e:  # noqa: BLE001  not installed / no model: deterministic layers only
                 log.info("skill embeddings off (%s): deterministic normalisation only", type(e).__name__)
                 self.model = None
+                self.backend = "none"
 
     @property
     def mode(self) -> str:
@@ -146,5 +196,5 @@ def get_normaliser() -> Normaliser:
             for a in aliases:
                 alias[a] = name
         _INSTANCE = Normaliser(alias)
-        log.info("skill normaliser ready (%s, %d catalogue forms)", _INSTANCE.mode, len(_INSTANCE.forms))
+        log.info("skill normaliser ready (%s via %s, %d catalogue forms)", _INSTANCE.mode, _INSTANCE.backend, len(_INSTANCE.forms))
     return _INSTANCE

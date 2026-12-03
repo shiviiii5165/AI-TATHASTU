@@ -15,7 +15,24 @@ Nothing is pushed, merged or deployed.
 - The same rule applies to student resumes (`worker/resume/deterministic.py`): "apex" counts only in the Skills section.
 - Files: `worker/intelligence/frameworks/market/*.v1.4.json`, with `market_index.json` regenerated. The v1.3 files stay.
 
-## 2. BGE normaliser: not enabled in production
+## 2. BGE normaliser
+
+**Update (later on 2026-12-03): enabled in production through ONNX Runtime.**
+- The bge-small ONNX export (fp32) gives embeddings identical to the benchmarked model (cosine 1.000).
+- It runs without torch. Tested in the worker image at a 512 MB limit with a PDF and lookup workload: 237 MB anon,
+  242 MB peak (3 runs).
+- Benchmark through ONNX:
+  - unseen variants 42.2% at precision 0.987 (24.6% / 0.989 without)
+  - typos 93.2% at 1.000
+  - 0 of 421 discovery terms and 0 of 19 ambiguous tokens mapped
+  - start-up 2.8 s; about 5-6 ms per unmatched mention
+- The model is fetched at build time by `worker/scripts/fetch_bge.py`: pinned revision, sha256-verified. The image
+  build fails if the backend is not ONNX.
+- Kill switch: set `WORKER_SKILL_EMBEDDINGS=0` on Render.
+
+The original decision below assumed torch (500-700 MB) and is superseded.
+
+### Original decision: not enabled in production
 
 | | Standard (deterministic) | With BGE-small |
 |---|---|---|

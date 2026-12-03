@@ -1,8 +1,8 @@
-# OPTIONAL: turns on the embedding layer of skill normalisation (intelligence/normalize.py, BAAI/bge-small-en-v1.5).
-# Without these the worker uses the deterministic layers only (alias, ambiguity/short-token abstention, typo matching).
-# CPU wheels: no GPU is needed in production (about 0.5 ms per unmatched mention, about 130 MB model download once).
+# OPTIONAL, local experiments only. Production runs the same bge-small embedding layer through ONNX Runtime
+# (requirements.txt + scripts/fetch_bge.py, done by the Dockerfile): identical embeddings, no torch, fits 512 MB.
+# This file adds the sentence-transformers backend, used only when the ONNX model files are absent.
 #   pip install -r requirements.txt -r requirements-ml.txt
-# Set WORKER_SKILL_EMBEDDINGS=0 to keep it off even when installed.
+# Set WORKER_SKILL_EMBEDDINGS=0 to turn the embedding layer off with either backend.
 --extra-index-url https://download.pytorch.org/whl/cpu
 torch==2.14.1
 sentence-transformers==5.7.0
