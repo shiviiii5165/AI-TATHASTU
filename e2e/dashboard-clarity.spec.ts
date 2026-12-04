@@ -71,15 +71,16 @@ test("one start: roadmap next action, Where you stand, Skills to develop and nex
   // "Your next steps" lists what comes after it, never the same step again.
   const steps = await page.getByTestId("roadmap-next-steps").locator("ol > li").allInnerTexts();
   for (const s of steps) expect(s.split("\n")[0]).not.toBe(nextSkill);
-  // The same skill reads the same in Skill Gaps and Skills to develop.
+  // The same skill is in the same state in Skill Gaps and Skills to develop. Skill Gaps words it in its own plain
+  // sentence, so it carries the shared state label as data-state rather than as visible text.
   const role = ENGINE.intelligence.roles[0];
   for (const row of role.open.slice(0, 3)) {
     const inStd = await std.locator(`[data-skill="${row.skill}"]`).innerText().catch(() => null);
     if (!inStd) continue;
-    const gapsCard = page.getByRole("heading", { name: "Skill Gaps", level: 2 }).locator("xpath=ancestor::section[1]");
     const label = inStd.match(/(Meets expected level|More practice needed|Listed, not yet shown|Described, not yet checkable|Possibly relevant|No work examples yet|Not assessed yet)/)?.[1];
     expect(label, row.skill).toBeTruthy();
-    await expect(gapsCard.getByText(row.skill, { exact: true }).locator("xpath=ancestor::li[1]")).toContainText(label!);
+    const gapsCard = page.getByRole("heading", { name: "Skill Gaps", level: 2 }).locator("xpath=ancestor::section[1]");
+    await expect(gapsCard.locator(`[data-gap="${row.skill}"]`)).toHaveAttribute("data-state", label!);
   }
   await context.close();
 });

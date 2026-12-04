@@ -5,6 +5,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 
+import { openRows } from "@/lib/dashboard/intelligence";
 import type { IntelligenceDoc } from "@/lib/dashboard/types";
 
 // Server actions pull in the database; the components only need their signatures here.
@@ -27,22 +28,30 @@ const { GapInventory, DataCoveragePanel } = await import("../skills/gap-inventor
 const render = (el: (props: any) => unknown, props: object) => renderToStaticMarkup(createElement(el as never, props as never));
 
 describe("dashboard intelligence components on an engine v4 document", () => {
-  it("Skill Proficiency defaults to the goal's skills, marked against the expected level, with no percentages", () => {
+  it("Skill Proficiency defaults to the goal's skills, with bars only: no goal labels, level badges, footer or percentages", () => {
     const html = render(GrowthDevelopmentRow, { intelligence: intel });
     expect(html).toContain("For ML Engineer");
-    expect(html).toMatch(/goal: (Working|Proficient)|meets goal/);
+    expect(html).not.toMatch(/goal: (Working|Proficient)|meets goal/);
     expect(html).not.toMatch(/>\d{1,3}%</);
-    expect(html).toContain("required skills at goal level");
+    expect(html).not.toContain("required skills at goal level");
+    expect(html).not.toContain("Goal level");
     expect(html).not.toContain("The outlined step marks");
   });
 
-  it("Skill Proficiency and Skill Gaps are two separate cards side by side, with gaps as a short vertical list", () => {
+  it("Skill Proficiency and Skill Gaps are two equal cards; gaps shows every open skill in its own scroll, tinted by priority", () => {
     const html = render(GrowthDevelopmentRow, { intelligence: intel });
     expect(html.match(/<section /g)?.length).toBe(2);
     expect(html.indexOf("Skill Proficiency")).toBeLessThan(html.indexOf("Skill Gaps"));
-    expect(html).toContain("lg:col-span-7");
-    expect(html).not.toContain("xl:grid-cols-4");
-    expect((html.match(/data-gap=/g) ?? []).length).toBeLessThanOrEqual(5);
+    expect(html).toContain("lg:grid-cols-2");
+    expect(html).not.toContain("lg:col-span-7");
+    expect(html).toContain("lg:absolute lg:inset-0"); // side by side: gaps take Skill Proficiency's height
+    expect(html).toContain("lg:overflow-y-auto"); // ...and scroll inside it; stacked, the list shows in full
+    expect((html.match(/data-gap=/g) ?? []).length).toBe(openRows(intel.roles[0]).length);
+    expect(html).not.toMatch(/\d+ more gaps?/);
+    expect(html).not.toContain("market demand");
+    expect(html).not.toMatch(/>(High|Medium|Low)</);
+    expect(html).toMatch(/data-priority="(High|Medium)"/);
+    expect(html).toContain("gapTint");
     expect(html).not.toMatch(/Hover a status/);
   });
 

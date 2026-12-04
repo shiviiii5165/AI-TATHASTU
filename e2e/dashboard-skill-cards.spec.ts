@@ -1,6 +1,6 @@
 /**
- * Skill Proficiency and Skill Gaps on the home dashboard: two separate cards, side by side from 1024px and stacked
- * below it, with gaps as a short vertical list. Data is the real engine v4 document
+ * Skill Proficiency and Skill Gaps on the home dashboard: two separate cards, equal in width and height side by side
+ * from 1024px and stacked below it, with every gap in a list that scrolls inside its card. Data is the real engine v4 document
  * (src/components/dashboard/__fixtures__/intelligence-v4.json) with a market profile on the primary goal.
  */
 import { readFileSync } from "node:fs";
@@ -8,6 +8,7 @@ import path from "node:path";
 
 import { expect, test, type Browser } from "@playwright/test";
 
+import { openRows } from "../src/lib/dashboard/intelligence";
 import type { IntelligenceDoc } from "../src/lib/dashboard/types";
 import { createUser, signIn, sql } from "./support/fixtures";
 
@@ -36,16 +37,18 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     await expect(gaps).toBeVisible();
     const role = intel.roles[0];
 
-    await expect(gaps).toContainText(/market demand · 3,288 JDs · 1,925 companies/i);
+    await expect(gaps).not.toContainText(/market demand/i);
     await expect(gaps).not.toContainText("Hover");
+    await expect(gaps).not.toContainText(/\d+ more gaps?/);
     const tiles = gaps.locator("[data-gap]");
-    expect(await tiles.count()).toBeLessThanOrEqual(5);
+    expect(await tiles.count()).toBe(openRows(role).length);
     // Every skill counted once: the footer's parts add up to the goal's skill count.
     await expect(gaps).toContainText(`${role.skills.length} skills`);
     const parts = await gaps.locator("ul").last().locator("li").allInnerTexts();
     const sum = parts.slice(0, -1).reduce((n, t) => n + Number(t.match(/^\d+/)?.[0] ?? 0), 0);
     expect(sum).toBe(role.skills.length);
-    await expect(prof).toContainText("required skills at goal level");
+    await expect(prof).not.toContainText("required skills at goal level");
+    await expect(prof).not.toContainText(/meets goal|goal: /);
 
     const m = await page.evaluate(() => {
       const secs = ["Skill Proficiency", "Skill Gaps"].map((n) => [...document.querySelectorAll("section.rounded-2xl")].find((s) => s.querySelector("h2")?.textContent === n)!);
@@ -54,6 +57,10 @@ for (const width of [360, 390, 768, 1024, 1440]) {
         pageOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
         overflow: secs.filter((s) => s.scrollWidth > s.clientWidth + 1).length,
         tileOverflow: [...document.querySelectorAll("[data-gap]")].filter((t) => t.scrollWidth > t.clientWidth + 1).length,
+        gapListScrolls: (() => {
+          const list = document.querySelector("[data-gap]")?.parentElement;
+          return !!list && getComputedStyle(list).overflowY === "auto";
+        })(),
       };
     });
     expect(m.pageOverflow).toBeLessThanOrEqual(0);
@@ -63,7 +70,9 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     if (width >= 1024) {
       expect(Math.abs(p.y - g.y)).toBeLessThan(2); // side by side, headers aligned
       expect(g.x).toBeGreaterThan(p.x + p.width);
-      expect(p.width).toBeGreaterThan(g.width);
+      expect(Math.abs(p.width - g.width)).toBeLessThan(2); // equal width
+      expect(Math.abs(p.height - g.height)).toBeLessThan(2); // equal height; gaps scroll inside
+      expect(m.gapListScrolls).toBe(true);
     } else {
       expect(g.y).toBeGreaterThan(p.y + p.height - 2); // stacked, never merged
     }

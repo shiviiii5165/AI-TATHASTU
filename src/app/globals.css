@@ -337,6 +337,26 @@ html:has(#step-content) {
   }
 }
 
+/* Skill Proficiency: a soft light band sweeps across the filled bar, on a loop, after it has grown in. */
+@keyframes skillBarShimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Skill Gaps: the priority tint drifts slowly across its tile (background-position only). */
+@keyframes gapTint {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
 @keyframes roadmapDraw {
   from {
     stroke-dashoffset: 100;
