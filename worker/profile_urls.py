@@ -26,7 +26,12 @@ PLATFORMS = (
 # Platform-ish hosts that are never someone's personal website (repo links,
 # coding sites without a connector, research-profile indexes).
 OTHER_PLATFORM_HOSTS = (r"(?:codechef\.com|codeforces\.com|geeksforgeeks\.org|gist\.github\.com|scholar\.google\.[a-z.]+|"
-                        r"scopus\.com|researchgate\.net|semanticscholar\.org|dblp\.org|webofscience\.com|academia\.edu)")
+                        r"scopus\.com|researchgate\.net|semanticscholar\.org|dblp\.org|webofscience\.com|academia\.edu|"
+                        # Certificate and course pages: a credential link, never the student's own website.
+                        r"coursera\.org|credly\.com|udemy\.com|edx\.org|nptel\.ac\.in|swayam\.gov\.in|simplilearn\.com|"
+                        r"greatlearning\.in|mygreatlearning\.com|cloudskillsboost\.google|credential\.net|accredible\.com|"
+                        r"learn\.microsoft\.com|cipherschool\.com|forage\.com|theforage\.com|"
+                        r"hackerearth\.com|unstop\.com|devfolio\.co|holopin\.io|drive\.google\.com|docs\.google\.com)")
 
 URL_FIELDS = {"website", *(f for f, _h, _p in PLATFORMS)}
 

@@ -133,6 +133,10 @@ def _header_key(line: str) -> str:
 INLINE_HEADER = re.compile(r"^\s*([A-Za-z& ]{3,40}?)\s*[:|]\s*(\S.*)$")
 
 
+def _names_skills(content: str) -> bool:
+    return any(pattern.search(content) for _canonical, pattern, _section_only in _PATTERNS)
+
+
 def find_sections(text: str) -> List[Section]:
     """
     Headers on their own line ("Skills") or inline ("Skills: Python, SQL",
@@ -149,6 +153,10 @@ def find_sections(text: str) -> List[Section]:
         else:
             m = INLINE_HEADER.match(line)
             group = HEADERS.get(_header_key(m.group(1))) if m else None
+            if m and group and group != "skills" and found and found[-1][0] == "skills" and _names_skills(m.group(2)):
+                # "Languages: Python, Java, C++" or "Tools: Git, Docker" under Skills is a category of the skills list,
+                # not a new section (spoken languages, "English, Hindi", aren't catalogued skills, so that still splits).
+                group = None
             if m and group:
                 found.append((group, m.group(1).strip(), pos, pos + m.start(2)))
         pos += len(line) + 1
@@ -217,6 +225,8 @@ DEGREE = re.compile(r"(?<![A-Za-z])(" + "|".join(DEGREES) + r")(?![A-Za-z])")
 _PLACE_WORD = rf"(?!(?i:{MONTHS})\b)[A-Z][A-Za-z]+"
 INSTITUTION = re.compile(
     r"((?:[A-Z][\w&.'-]*\s+){0,6}(?:University|Institute|College|School|Academy|Vidyalaya|Polytechnic)"
+    # Numbered branches are part of the name: "Kendriya Vidyalaya No. 2", "Army Public School No.1", "KV-3".
+    r"(?:\s*(?:No\.?|Number|-)\s*\d{1,3}\b|\s+[IVX]{1,4}\b)?"
     rf"(?:\s+(?:of|for)\s+(?:[A-Z][\w&.'-]*\s*){{1,5}})?(?:,\s*{_PLACE_WORD}(?:[ ]+{_PLACE_WORD})*)?|"
     r"(?:IIT|NIT|IIIT|BITS|IISc|IIM)\s*[A-Z][A-Za-z]*(?:\s+[A-Z][A-Za-z]+)?)"
 )
@@ -243,6 +253,9 @@ def _norm_phone(raw: str) -> Optional[str]:
 # ─── Extractors ─────────────────────────────────────────────────────────────
 
 
+HEADER_CHARS = 400  # when no section heading is found, the first few lines
+
+
 def extract_contact(text: str) -> List[Candidate]:
     out: List[Candidate] = []
     email = EMAIL.search(text)
@@ -259,6 +272,9 @@ def extract_contact(text: str) -> List[Candidate]:
             break
 
     seen = set()
+    # A personal website is given in the header; a URL further down is a certificate, demo or project link, and PDF text
+    # appends every link annotation at the end ("Links: ..."), where it can't be told apart.
+    header_end = min((m.start() for m in re.finditer(r"(?m)^.+$", text) if header_group(m.group(0))), default=HEADER_CHARS)
     for m in URL.finditer(text):
         raw = m.group(1)
         if "@" in text[max(0, m.start() - 1) : m.start()]:
@@ -266,6 +282,8 @@ def extract_contact(text: str) -> List[Candidate]:
         field_name, norm = classify_url(raw)
         if field_name is None:
             continue  # repo or problem links belong to projects, not contact
+        if field_name == "website" and m.start() > max(header_end, 0) and m.start() > HEADER_CHARS:
+            continue
         if field_name == "website" and not re.match(r"(https?://|www\.)", raw, re.I):
             continue  # bare "node.js"-style words aren't a personal site
         if field_name in seen:
@@ -316,6 +334,10 @@ def extract_education(text: str, sections: List[Section]) -> List[Candidate]:
             if NOTE_LINE.match(line):
                 continue  # "M.Tech Dissertation: ..." describes an entry, it isn't one
             inst, degree = INSTITUTION.search(line), DEGREE.search(line)
+            if inst and degree and degree.start(1) < inst.end(1) and degree.end(1) > inst.start(1):
+                # "Gayatri Vidhya Mandir Senior Secondary School": the degree word is part of the school's name. Look for a
+                # real degree after the name; counting this one made the next line's degree open a new (shifted) entry.
+                degree = DEGREE.search(line, inst.end(1))
             if key is None or (inst and "institution" in have) or (degree and not inst and "degree" in have):
                 if not inst and not degree and key is None:
                     continue  # stray line before the first entry
@@ -469,6 +491,37 @@ LISTED_SKILL_CONFIDENCE = 0.9
 SKILL_LABEL = re.compile(r"\s*([A-Za-z][A-Za-z0-9 &/+.()-]{1,40}?)\s*:\s*(?=\S)")
 SKILL_SPLIT = re.compile(r"\s*[,;•·|]\s*")
 MAX_LISTED_SKILL_WORDS = 5
+ABBREVIATION = re.compile(r"[A-Z][A-Za-z0-9.&/+-]{0,7}")
+
+
+def _skill_items(body: str) -> List[str]:
+    """List items split at separators outside brackets. "Azure (DevOps, AI Services)" is Azure plus the items in its
+    brackets; "React (MERN Stack)" is React and MERN Stack; "Test-Driven Development (TDD)" keeps only the name, the
+    bracket being its abbreviation. Every returned item is a substring of body (evidence offsets rely on it)."""
+    parts, depth, cur = [], 0, ""
+    for ch in body:
+        depth += ch in "([{"
+        depth = max(0, depth - (ch in ")]}"))
+        if depth == 0 and ch in ",;•·|":
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    parts.append(cur)
+    out: List[str] = []
+    for part in (p.strip() for p in parts):
+        m = re.fullmatch(r"([^()]+?)\s*\(([^()]*)\)\s*\.?", part)
+        if not m:
+            if part.strip("()"):
+                out.append(part.strip().strip("()").strip())
+            continue
+        outer, inner = m.group(1).strip(), m.group(2).strip()
+        out.append(outer)
+        inner_items = [i.strip() for i in SKILL_SPLIT.split(inner) if i.strip()]
+        if len(inner_items) == 1 and ABBREVIATION.fullmatch(inner_items[0]) and inner_items[0].isupper():
+            continue  # "(TDD)", "(AWS)": the outer name's abbreviation
+        out.extend(inner_items)
+    return [i for i in out if i]
 
 
 def extract_listed_skills(text: str, sections: List[Section]) -> List[Candidate]:
@@ -491,7 +544,7 @@ def extract_listed_skills(text: str, sections: List[Section]) -> List[Candidate]
             if label:
                 body_at = label.end()
             body = line[body_at:]
-            items = [i for i in SKILL_SPLIT.split(body) if i]
+            items = _skill_items(body)
             if len(items) < 2 and not label:
                 continue  # one phrase without a "Label:" is prose or a heading, not a list
             cursor = body_at
@@ -537,6 +590,12 @@ NUMBERED = re.compile(r"^\s*(?:\[\d{1,3}\]|\(\d{1,3}\)|\d{1,2}[.)](?!\d))\s+")
 # Not ':' or ';': "Coordinator for CSE476:" and "crime scenarios;" wrap mid-sentence.
 ENDS_SENTENCE = re.compile(r"[.!?]['\"”’)]*\s*$")
 CELL_SEP = " | "  # resume/text.py writes table rows this way
+# Icon-font glyphs PDF text gives for link and contact icons ("Ultra Secure Messaging System §" where the PDF shows a
+# GitHub logo): a lone symbol, or a private-use character, at the end of a title.
+DATE_TAIL = re.compile(rf"(?:\s*\(\s*({DATE})\s*\)|\s*[,–—-]\s*({DATE}))\s*$", re.IGNORECASE)
+DATE_ONLY = re.compile(rf"\(?\s*{DATE}(?:\s*[;,/&]\s*{DATE})*\s*\)?", re.IGNORECASE)
+ISSUER_TAIL = re.compile(r"\s+[–—-]\s+([A-Z][^–—]{1,60}?)\s*$")
+ICON_TAIL = re.compile(r"(?:\s+[^\w\s()\[\]\"'.,&+#-]|\s*[-\x80-\x9f]+)+\s*$")
 WRAP_RATIO = 0.75
 
 
@@ -606,14 +665,18 @@ def _logical_lines(section_text: str, base: int, group: str = "") -> List[Tuple[
         marker = _is_marker(line)
         nxt = raw[i + 1][0] if i + 1 < len(raw) else ""
         if (group in ITEM_GROUPS and not marker and _is_marker(nxt) and len(stripped.split()) <= 4 and not ENDS_SENTENCE.search(stripped)
-                and not DATE_RANGE.search(stripped) and "|" not in stripped and not header_group(stripped)):
+                and not DATE_RANGE.search(stripped) and not DATE_ONLY.fullmatch(stripped)
+                and "|" not in stripped and not header_group(stripped)):
             continue  # a sub-heading over a list ("Communicated"), not an entry
         prev = out[-1] if out else None
         continues = (
             prev is not None and not marker and "|" not in stripped and "|" not in prev[0]
-            and not DATE_RANGE.fullmatch(stripped.strip(" ()"))
+            and not DATE_RANGE.fullmatch(stripped.strip(" ()")) and not DATE_ONLY.fullmatch(stripped)
+            # "Certificate: https://..." or "GitHub: ..." is a line of its own, never the tail of the line above.
+            and not URL.search(stripped) and not re.match(r"^[A-Z][\w ]{1,25}:\s", stripped)
             and (stripped[:1].islower()
-                 or (not ENDS_SENTENCE.search(prev[0]) and prev[4] >= WRAP_RATIO * width))
+                 # A line ending in a date ("... (Mar 2023)") is a finished item, however long.
+                 or (not ENDS_SENTENCE.search(prev[0]) and not DATE_TAIL.search(prev[0]) and prev[4] >= WRAP_RATIO * width))
         )
         if continues:
             prev[0] = prev[0].rstrip() + " " + stripped
@@ -658,14 +721,20 @@ def _row_candidates(group: str, line: str, start: int, labels: Optional[List[str
             put(mapped, i)
         elif i == 0:
             put(TITLE_FIELD[group], i)
-        elif _looks_like_date(cell):
+        elif _looks_like_date(cell) or DATE_RANGE.search(cell):
             put("dates" if group == "experience" else "date", i)
+        elif group == "experience" and i == 1 and not labels:
+            put("organization", i)  # "SDE Intern | Siemens Pvt. Ltd. | Nov 2023 – Mar 2024"
         elif group == "certifications" and i == 1:
             put("issuer", i)
         elif "description" in FIELD_GROUPS.get(group, []):
             put("description", i)
 
     out: List[Candidate] = []
+    if TITLE_FIELD[group] in fields:  # "• SDE Intern" in the first cell: the marker isn't part of the title
+        value, off = fields[TITLE_FIELD[group]]
+        lead = len(value) - len(BULLET.sub("", value))
+        fields[TITLE_FIELD[group]] = (ICON_TAIL.sub("", value[lead:]).strip(), off + lead)
     for field_name, (value, off) in fields.items():
         if field_name == "dates":
             m = DATE_RANGE.search(value)
@@ -696,13 +765,35 @@ def section_entries(text: str, sections: List[Section], groups: Tuple[str, ...] 
     for section in (s for s in sections if s.group in groups):
         logical = _logical_lines(section.text(text), section.start, section.group)
         flat = bool(logical) and logical[0][3]
+        # Templates that bullet both the entry ("• SDE Intern, Siemens" then "Nov 2023 – Mar 2024") and its points
+        # ("• Refined React components...") lose the nesting in PDF text. The entries are the bullets that carry a date
+        # range or sit right above a date-only line; when only some bullets do, those start entries and the rest are
+        # their points. (A list where every item is dated, like awards, stays one entry per item.)
+        dated = {i for i, (line, _s, _e, item) in enumerate(logical) if item and (
+            DATE_RANGE.search(line) or (i + 1 < len(logical) and DATE_RANGE.fullmatch(logical[i + 1][0].strip(" ()"))))}
+        items = [i for i, row in enumerate(logical) if row[3]]
+        nested = flat and section.group in ("experience", "projects") and dated and len(dated) < len(items)
         entries: List[List[Tuple[str, int]]] = []
         current: List[Tuple[str, int]] = []
         saw_body = False
         labels: Optional[List[str]] = None
-        for line, start, end, is_item in logical:
+        row_key: Optional[str] = None  # the entry a "Role | Company | Dates" row opened; its points follow it
+        row_body: List[Tuple[str, int]] = []
+
+        def close_row() -> None:
+            nonlocal row_key, row_body
+            if row_key and row_body and "description" in FIELD_GROUPS.get(section.group, []):
+                first_s, (last_l, last_s) = row_body[0][1], row_body[-1]
+                evidence = text[first_s:last_s + len(last_l)]
+                desc = " ".join(" ".join(BULLET.sub("", l).split()) for l, _ in row_body)
+                out.append(Candidate(section.group, "description", desc[:2000], evidence, evidence, first_s, last_s + len(last_l),
+                                     confidence=GENERIC_CONFIDENCE, record_key=row_key, validation="unresolved"))
+            row_key, row_body = None, []
+
+        for idx, (line, start, end, is_item) in enumerate(logical):
             if CELL_SEP in line:
                 # A table row is a whole entry by itself; a label row names the columns after it.
+                close_row()
                 if current:
                     entries.append(current)
                     current, saw_body = [], False
@@ -710,10 +801,21 @@ def section_entries(text: str, sections: List[Section], groups: Tuple[str, ...] 
                 if _is_label_row(cells):
                     labels = cells
                 else:
-                    out.extend(_row_candidates(section.group, line, start, labels))
+                    row = _row_candidates(section.group, line, start, labels)
+                    out.extend(row)
+                    if row and section.group in ("experience", "projects"):
+                        row_key = row[0].record_key
                 continue
+            if row_key and (is_item or not DATE_RANGE.search(line)) and not (not is_item and len(line.split()) <= 8 and idx + 1 < len(logical)
+                                                                             and CELL_SEP not in logical[idx + 1][0] and logical[idx + 1][3]):
+                # A point under the row above ("• Reduced latency by 40%"), not a new entry.
+                row_body.append((text[start:end], start))
+                continue
+            close_row()
             has_dates = bool(DATE_RANGE.search(line))
-            if flat:
+            if nested:
+                new_entry = bool(current) and idx in dated
+            elif flat:
                 # In a list of items, an unmarked line belongs to the item above it.
                 new_entry = bool(current) and is_item
             else:
@@ -724,6 +826,7 @@ def section_entries(text: str, sections: List[Section], groups: Tuple[str, ...] 
                 current, saw_body = [], False
             current.append((text[start:end], start))
             saw_body = saw_body or (is_item and not flat) or len(line.split()) > 14
+        close_row()
         if current:
             entries.append(current)
 
@@ -733,10 +836,40 @@ def section_entries(text: str, sections: List[Section], groups: Tuple[str, ...] 
             title_line, title_start = lines[0]
             lead = len(title_line) - len(NUMBERED.sub("", BULLET.sub("", title_line), count=1).lstrip())
             raw_title = title_line[lead:].rstrip()  # may span wrapped lines; the value is unwrapped
+            raw_title = ICON_TAIL.sub("", raw_title)
             title = " ".join(raw_title.split())
             t_off = title_start + lead
+            dated_tail = DATE_TAIL.search(raw_title) if "date" in FIELD_GROUPS.get(group, []) else None
+            if dated_tail:
+                # "Python (Basic) – HackerRank (Mar 2023)" / "Best Paper Award, 2024": the date is not part of the name.
+                g = 1 if dated_tail.group(1) else 2
+                dv = dated_tail.group(g)
+                d_off = t_off + dated_tail.start(g)
+                out.append(Candidate(group, "date", dv, dv, dv, d_off, d_off + len(dv), confidence=GENERIC_CONFIDENCE,
+                                     record_key=key, validation="unresolved"))
+                raw_title = raw_title[:dated_tail.start()].rstrip(" ,–—-")
+                title = " ".join(raw_title.split())
+                lines = [(l, s0) for l, s0 in lines if not re.fullmatch(rf"\s*{DATE}\s*", l, re.IGNORECASE)]  # no second date
+            issuer = ISSUER_TAIL.search(raw_title) if group == "certifications" else None
+            if issuer and len(issuer.group(1).split()) <= 6:
+                # "MERN Stack Training – CipherSchool": the name, then who issued it.
+                iv = issuer.group(1).strip()
+                i_off = t_off + issuer.start(1)
+                out.append(Candidate(group, "issuer", iv, iv, iv, i_off, i_off + len(iv), confidence=GENERIC_CONFIDENCE,
+                                     record_key=key, validation="unresolved"))
+                raw_title = raw_title[:issuer.start()].rstrip()
+                title = " ".join(raw_title.split())
             out.append(Candidate(group, TITLE_FIELD[group], title[:200], raw_title, raw_title, t_off, t_off + len(raw_title),
                                  confidence=GENERIC_CONFIDENCE, record_key=key, validation="unresolved"))
+            if "date" in FIELD_GROUPS.get(group, []):
+                # A date on its own line under the item ("Feb 2026"), as dated-list templates print it.
+                for l, s0 in lines[1:]:
+                    d = re.fullmatch(rf"\s*({DATE}(?:\s*[;,/&]\s*{DATE})*)\s*", l, re.IGNORECASE)
+                    if d:
+                        out.append(Candidate(group, "date", d.group(1), d.group(1), d.group(1), s0 + d.start(1), s0 + d.end(1),
+                                             confidence=GENERIC_CONFIDENCE, record_key=key, validation="unresolved"))
+                        lines = [x for x in lines if x[1] != s0]
+                        break
             # A line that is only a date range belongs to the dates, not the description.
             body = [(l, s0) for l, s0 in lines[1:] if not DATE_RANGE.fullmatch(l.strip(" ()"))]
             if body and group in ("experience", "projects", "achievements"):

@@ -198,6 +198,10 @@ def _tables(page) -> List[tuple]:
         rows = [r for r in rows if any(r)]
         if len(rows) < 2 or max(sum(1 for c in r if c) for r in rows) < 2:
             continue  # a box around a paragraph, not a table
+        if sum(1 for r in rows if sum(1 for c in r if c) >= 2) < 0.6 * len(rows):
+            # Rules drawn under section headings enclose a "table" whose rows are mostly one-cell bullet points, with a
+            # date beside the odd title. That is a section of text: reading it as cells cut entries apart.
+            continue
         text = "\n".join(TABLE_CELL_SEP.join(c.replace("|", "/") for c in r if c) for r in rows)
         out.append((*table.bbox, text, -1, 0))
     return out
@@ -397,6 +401,9 @@ def _image(data: bytes) -> Document:
 # ─── DOCX / TXT ─────────────────────────────────────────────────────────────
 
 
+_W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
 def _docx(data: bytes) -> Document:
     import docx
     from docx.table import Table
@@ -417,8 +424,14 @@ def _docx(data: bytes) -> Document:
     for child in document.element.body.iterchildren():
         tag = child.tag.rsplit("}", 1)[-1]
         if tag == "p":
-            text = _clean(Paragraph(child, document).text)
+            para = Paragraph(child, document)
+            text = _clean(para.text)
             if text:
+                # Word keeps a bullet as list formatting, not text. Without the marker a list of certificates or points
+                # read as one wrapped paragraph; with it, it reads as the page shows it.
+                listed = child.find(".//" + _W + "numPr") is not None or (para.style is not None and str(para.style.name or "").startswith("List"))
+                if listed and not re.match(r"^\s*[-•▪◦*●○·➢►\d]", text):
+                    text = "• " + text
                 blocks.append(Block(text, None, None))
         elif tag == "tbl":
             for row in Table(child, document).rows:
