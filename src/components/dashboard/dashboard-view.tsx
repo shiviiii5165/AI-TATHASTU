@@ -7,7 +7,7 @@ import { DashboardHero } from "@/components/dashboard/mockup-sections/dashboard-
 import { MetricCards } from "@/components/dashboard/mockup-sections/metric-cards";
 import { CareerRoadmap } from "@/components/dashboard/mockup-sections/career-roadmap";
 import { JourneyTimeline } from "@/components/dashboard/mockup-sections/journey-timeline";
-import { EvidenceAchievementRow } from "@/components/dashboard/mockup-sections/evidence-achievement-row";
+import { EvidenceAchievementRow, type GithubAccount } from "@/components/dashboard/mockup-sections/evidence-achievement-row";
 import { GrowthDevelopmentRow, LearningPaths } from "@/components/dashboard/mockup-sections/growth-development-row";
 import { EcosystemOpportunitiesRow } from "@/components/dashboard/mockup-sections/ecosystem-opportunities-row";
 import { ProjectIntentCard } from "@/components/dashboard/mockup-sections/project-intent-card";
@@ -58,6 +58,8 @@ interface DashboardViewProps {
   roadmapSubmissions?: MilestoneSubmission[];
   /** A one-time notice shown above everything else (the updated AI-consent request). */
   notice?: React.ReactNode;
+  /** The connected GitHub account (null when not connected), for the Recent work card. */
+  githubAccount?: GithubAccount | null;
   children?: React.ReactNode;
 }
 
@@ -81,6 +83,7 @@ export function DashboardView({
   internships,
   roadmapSubmissions,
   notice,
+  githubAccount,
   children,
 }: DashboardViewProps) {
   const [yoraOpen, setYoraOpen] = useState(false);
@@ -133,6 +136,7 @@ export function DashboardView({
       {/* H. Evidence and achievements. */}
       <EvidenceAchievementRow
         projects={recentProjects}
+        githubAccount={githubAccount}
         githubActivity={githubActivity}
         publications={recentPublications}
         achievements={recentAchievements}
@@ -144,7 +148,7 @@ export function DashboardView({
         internships={internships}
       />
 
-      {/* Your widgets: readiness, GitHub activity, profile completeness and the like, which the user can pin or hide. */}
+      {/* Your widgets (faculty and alumni only): matches and previews, which the user can pin or hide. */}
       {children && (
         <section aria-labelledby="your-widgets-title" className="mt-8 space-y-4">
           <div className="flex items-center gap-2 border-b border-border pb-3">
@@ -155,7 +159,7 @@ export function DashboardView({
               <h2 id="your-widgets-title" className="font-sans text-sm font-bold text-foreground">
                 Your widgets
               </h2>
-              <p className="text-xs text-muted-foreground">Readiness, activity and profile details. Pin or hide them to suit you.</p>
+              <p className="text-xs text-muted-foreground">Matches, requests and updates. Pin or hide them to suit you.</p>
             </div>
           </div>
 

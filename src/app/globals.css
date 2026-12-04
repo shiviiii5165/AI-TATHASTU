@@ -357,6 +357,30 @@ html:has(#step-content) {
   }
 }
 
+/* Recent Projects: repositories rise in one after another; the header wash drifts gently. */
+@keyframes recentIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes recentGlow {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-10px, 8px) scale(1.08);
+    opacity: 1;
+  }
+}
+
 @keyframes roadmapDraw {
   from {
     stroke-dashoffset: 100;

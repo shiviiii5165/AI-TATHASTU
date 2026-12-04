@@ -68,8 +68,8 @@ describe("consents", () => {
 
 describe("widget preferences", () => {
   it("are written and read per user", async () => {
-    await setWidgetPref(ALICE, { widgetId: "skill_gaps", pinned: true });
-    expect((await getWidgetPrefs(ALICE)).map((p) => p.widgetId)).toEqual(["skill_gaps"]);
+    await setWidgetPref(ALICE, { widgetId: "mentee_requests", pinned: true });
+    expect((await getWidgetPrefs(ALICE)).map((p) => p.widgetId)).toEqual(["mentee_requests"]);
     expect(await getWidgetPrefs(BOB)).toEqual([]);
     expect(await db.select().from(widgetPrefs).where(eq(widgetPrefs.userId, BOB))).toEqual([]);
   });

@@ -151,64 +151,17 @@ test("Phase 1–3 journey: onboarding to a personalized dashboard", async ({ pag
       await expect(page.getByText("Built around ML Engineer · Internships & Jobs first")).toBeVisible();
     }).toPass({ timeout: 30_000 });
 
-    // This fixture is an engine v1 document: no score is shown from it (dashboard-home-intelligence.spec.ts covers v3).
-    const eris = widget(page, "Where you stand");
-    await expect(eris).toContainText("earlier version of the engine");
-    await expect(eris.getByTestId("eris-value")).toHaveCount(0);
-    await expect(eris).toContainText("Last assessed");
-    await expect(eris).not.toContainText("%");
-
-    const github = widget(page, "Recent GitHub work");
-    await expect(github).toContainText("2 repositories");
-    // Newest push first; links go to the repository on GitHub, with its owner.
-    const repos = github.getByRole("link", { name: /opens GitHub/ });
+    // Recent Projects carries the GitHub work: newest push first, links to the repository on GitHub, with its owner.
+    const recent = page.getByTestId("recent-work-card");
+    const repos = recent.getByRole("link", { name: /opens GitHub/ });
     await expect(repos).toHaveText([/^asha\/resume-parser/, /^asha\/mnist-from-scratch/]);
     await expect(repos.first()).toHaveAttribute("href", "https://github.com/asha/resume-parser");
 
-    const gaps = widget(page, "Skills to develop");
-    await expect(gaps).toContainText("For ML Engineer:");
-    await expect(gaps).toContainText("Start here");
-    // v4: each skill is an expandable row (the first starts open) with a "Learning options for …" link inside.
-    for (const skill of ["Kubernetes", "Docker"]) {
-      const row = gaps.locator(`li[data-skill="${skill}"]`);
-      await expect(row).toBeVisible();
-      if (!(await row.locator("details").evaluate((d) => (d as HTMLDetailsElement).open))) await row.locator("summary").click();
-      await expect(row.getByRole("link", { name: `Learning options for ${skill}` })).toHaveAttribute("href", `/learn?skill=${skill}`);
-    }
-
-    // Widgets with data come first. The Avasar jobs placeholder and the profile-complete widget aren't shown.
-    const order = await page
-      .getByRole("article")
-      .filter({ has: page.getByRole("button", { name: /^Hide / }) }) // widgets, not other cards on the page
-      .getByRole("heading", { level: 2 })
-      .allTextContents();
-    expect(order[0]).toBe("Where you stand");
-    expect(order).not.toContain("Jobs that fit you");
-    expect(order).not.toContain("Finish your profile");
-  });
-
-  await test.step("dismissing a widget hides it, and it stays hidden", async () => {
-    const hideBtn = widget(page, "Skills to develop").getByRole("button", { name: "Hide Skills to develop" });
-    await expect(hideBtn).toBeVisible({ timeout: 15_000 });
-    await hideBtn.click();
-    await expect(async () => {
-      if ((await widget(page, "Skills to develop").count()) > 0) {
-        await hideBtn.click({ timeout: 1000 }).catch(() => {});
-      }
-      expect(await widget(page, "Skills to develop").count()).toBe(0);
-    }).toPass({ timeout: 15_000 });
-    await expect(page.getByRole("button", { name: "1 hidden widget" })).toBeVisible();
-    await expect
-      .poll(() => countRows("SELECT count(*) AS n FROM widget_prefs WHERE user_id = $1 AND widget_id = 'skill_gaps' AND dismissed", [user.id]))
-      .toBe(1);
-
-    await page.reload();
-    await expect(widget(page, "Where you stand")).toBeVisible();
-    await expect(widget(page, "Skills to develop")).toHaveCount(0);
+    // Students have no widget section: the dashboard's own sections cover standing, gaps and GitHub work.
+    await expect(page.getByRole("heading", { name: "Your widgets" })).toHaveCount(0);
+    await expect(page.getByRole("button", { name: /^Hide / })).toHaveCount(0);
   });
 });
-
-const widget = (page: Page, label: string) => page.getByRole("article", { name: label, exact: true });
 
 function mockFacts() {
   const job = randomUUID();

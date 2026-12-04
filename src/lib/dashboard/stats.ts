@@ -26,12 +26,16 @@ export interface RecentProjectItem {
   id: string;
   title: string;
   description: string | null;
-  tags: string[];
   stars: number;
   forks: number;
   /** github_scores.impact_score; null until the repo has been scored. */
   impact: number | null;
   url: string | null;
+  /** Top languages by bytes, largest first. */
+  languages: string[];
+  topics: string[];
+  /** Last push GitHub reported; null if never pushed. */
+  updatedAt: string | null;
 }
 
 export interface GitHubActivityData {
@@ -105,8 +109,6 @@ export interface LiveDashboardStats {
   researchOpportunities: ResearchFeed;
   internships: InternshipFeed;
   quickActions: QuickActionItem[];
-  /** The user's repositories, newest push first (shared with the GitHub widget). */
-  repositories: (typeof codeRepositories.$inferSelect)[];
 }
 
 import { isCodingActivityRecord } from "@/lib/profile/coding-activity";
@@ -183,15 +185,17 @@ export async function getLiveDashboardData(viewer: Viewer, degree?: string | nul
     if (s.repoName) scoreMap.set(s.repoName.toLowerCase(), s.impactScore);
   }
 
-  // Most-starred first, then most recently pushed (reposRows is already in push order).
-  const byStars = [...reposRows].sort((a, b) => b.stars - a.stars);
-  const recentProjects: RecentProjectItem[] = byStars.slice(0, 3).map((r) => {
-    const tags = [...Object.keys(r.languages ?? {}).slice(0, 2), ...(r.topics ?? []).slice(0, 2)];
+  // Most recently pushed first (reposRows is already in push order, never-pushed last).
+  const recentProjects: RecentProjectItem[] = reposRows.slice(0, 3).map((r) => {
+    const languages = Object.entries(r.languages ?? {}).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([l]) => l);
+    const topics = (r.topics ?? []).slice(0, 2);
     return {
       id: r.id,
       title: r.repoName,
       description: r.description,
-      tags,
+      languages,
+      topics,
+      updatedAt: r.lastCommitAt ? new Date(r.lastCommitAt).toISOString() : null,
       stars: r.stars,
       forks: r.forks,
       impact: scoreMap.get(r.id) ?? scoreMap.get(r.repoName.toLowerCase()) ?? null,
@@ -318,6 +322,5 @@ export async function getLiveDashboardData(viewer: Viewer, degree?: string | nul
     researchOpportunities,
     internships,
     quickActions: quickActions.slice(0, 4),
-    repositories: reposRows,
   };
 }

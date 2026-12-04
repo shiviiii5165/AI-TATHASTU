@@ -36,13 +36,13 @@ for (const [i, s] of sessions.entries()) {
   // 2. read-your-write across instances
   const writer = ports[i % ports.length];
   const pinned = i % 2 === 0;
-  const w = await call(writer, s.cookie, "/api/widget-prefs", { method: "POST", body: JSON.stringify({ widgetId: "skill_gaps", pinned }) });
+  const w = await call(writer, s.cookie, "/api/widget-prefs", { method: "POST", body: JSON.stringify({ widgetId: "mentee_requests", pinned }) });
   if (w.status !== 200) throw new Error(`write failed on ${writer}: ${w.status} ${await w.text()}`);
   for (const p of ports.filter((x) => x !== writer)) {
     result.rywChecks++;
     const prefs = (await (await call(p, s.cookie, "/api/widget-prefs")).json()) as { prefs?: { widgetId: string; pinned: boolean }[] } | { widgetId: string; pinned: boolean }[];
     const list = Array.isArray(prefs) ? prefs : (prefs.prefs ?? []);
-    if (list.find((x) => x.widgetId === "skill_gaps")?.pinned !== pinned) result.rywStale++;
+    if (list.find((x) => x.widgetId === "mentee_requests")?.pinned !== pinned) result.rywStale++;
   }
   // 3. revocation seen by every instance
   const { rows: [{ session_version: before }] } = await db.query("SELECT session_version FROM users WHERE id = $1", [s.id]);

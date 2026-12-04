@@ -11,16 +11,18 @@ import {
   GitBranch,
   Medal,
   Plus,
+  RefreshCw,
   ShieldCheck,
   Sparkles,
   Star,
   Trophy,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from "react";
 
 import { refreshGithub } from "@/app/(dashboard)/dashboard/actions";
 import { describeDay, layoutCalendar } from "@/lib/dashboard/github-contributions";
+import { timeAgo } from "@/lib/format";
 import type {
   AchievementItem,
   GitHubActivityData,
@@ -41,8 +43,12 @@ function GithubIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
   );
 }
 
+/** The connected GitHub account: its handle (when GitHub returned one) and when it last synced. */
+export type GithubAccount = { login: string | null; lastSyncAt: string | null };
+
 interface EvidenceAchievementRowProps {
   projects?: RecentProjectItem[];
+  githubAccount?: GithubAccount | null;
   githubActivity?: GitHubActivityData | null;
   publications?: PublicationItem[];
   achievements?: AchievementItem[];
@@ -50,13 +56,14 @@ interface EvidenceAchievementRowProps {
 
 export function EvidenceAchievementRow({
   projects,
+  githubAccount,
   githubActivity,
   publications,
   achievements,
 }: EvidenceAchievementRowProps) {
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-      <RecentProjectsCard projects={projects} />
+      <RecentProjectsCard projects={projects} account={githubAccount} />
       <GitHubActivityCard activity={githubActivity} />
       <RecentPublicationsCard publications={publications} />
       <AchievementsCard achievements={achievements} />
@@ -64,12 +71,41 @@ export function EvidenceAchievementRow({
   );
 }
 
-function RecentProjectsCard({ projects = [] }: { projects?: RecentProjectItem[] }) {
-  const hasProjects = projects.length > 0;
+/** Each recent repository gets its own soft tint, so the three read as separate pieces of work at a glance. */
+const PROJECT_TINTS = [
+  { card: "from-sky-50/90 hover:border-sky-200", bar: "bg-sky-400", chip: "bg-sky-100 text-sky-700" },
+  { card: "from-violet-50/90 hover:border-violet-200", bar: "bg-violet-400", chip: "bg-violet-100 text-violet-700" },
+  { card: "from-emerald-50/90 hover:border-emerald-200", bar: "bg-emerald-400", chip: "bg-emerald-100 text-emerald-700" },
+];
+const LANG_DOT = ["bg-sky-500", "bg-teal-500", "bg-indigo-400"];
+const STALE_AFTER_MS = 7 * 24 * 3600_000;
+
+/** Only a real http(s) link is rendered; otherwise the GitHub URL from the owner/name the sync stored. */
+const repoHref = (p: RecentProjectItem) => (p.url && /^https?:\/\//.test(p.url) ? p.url : `https://github.com/${p.title}`);
+
+/** "Now" on the client only (null while server rendering), so relative times never mismatch on hydration. */
+let pageLoadedAt: number | null = null;
+const noSubscribe = () => () => {};
+function useNow(): Date | null {
+  const ms = useSyncExternalStore(noSubscribe, () => (pageLoadedAt ??= Date.now()), () => null);
+  return ms === null ? null : new Date(ms);
+}
+
+/**
+ * Recent work: the GitHub account, its sync state and the most recently pushed repositories, in one card
+ * (formerly Recent Projects plus the separate Recent GitHub work widget).
+ */
+function RecentProjectsCard({ projects = [], account }: { projects?: RecentProjectItem[]; account?: GithubAccount | null }) {
+  const now = useNow();
+  const recent = projects.slice(0, 3);
+  const stale = Boolean(now && account?.lastSyncAt && now.getTime() - new Date(account.lastSyncAt).getTime() > STALE_AFTER_MS);
 
   return (
-    <div className="flex flex-col justify-between rounded-2xl border border-[#E7EAF3] bg-white p-3.5 sm:p-5 shadow-2xs">
-      <div className="flex items-center justify-between border-b border-[#F0F2F7] pb-3">
+    <div data-testid="recent-work-card" className="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#E7EAF3] bg-white p-3.5 shadow-2xs sm:p-5">
+      {/* A faint colour wash behind the header; purely decorative. */}
+      <div aria-hidden className="pointer-events-none absolute -top-16 -right-12 size-40 rounded-full bg-gradient-to-br from-sky-200/50 via-violet-200/40 to-transparent blur-2xl motion-safe:animate-[recentGlow_9s_ease-in-out_infinite]" />
+
+      <div className="relative flex items-center justify-between border-b border-[#F0F2F7] pb-3">
         <div className="flex min-w-0 items-center gap-2">
           <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#EDF5FF] text-[#2878F0]">
             <FolderGit2 className="size-4" />
@@ -85,84 +121,151 @@ function RecentProjectsCard({ projects = [] }: { projects?: RecentProjectItem[] 
         </Link>
       </div>
 
-      {hasProjects ? (
-        <div className="my-2 space-y-3">
-          {projects.slice(0, 3).map((p) => (
-            <div
-              key={p.id}
-              className="rounded-xl border border-[#F0F3F8] bg-[#FAFBFC] p-3 transition-colors hover:border-[#8554FF]/30 hover:bg-white"
+      {/* Account and sync state. */}
+      {account && (
+        <div className="relative mt-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px]">
+          {account.login ? (
+            <a
+              href={`https://github.com/${account.login}`}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 rounded-full bg-slate-900/[0.04] px-2 py-0.5 font-semibold text-slate-800 transition-colors hover:bg-sky-50 hover:text-sky-700 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
             >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-1.5 min-w-0">
-                  <GithubIcon className="size-3.5 text-slate-700 shrink-0" />
-                  <span className="font-sans text-xs font-bold text-[#11182B] truncate" title={p.title}>
-                    {p.title}
-                  </span>
-                </div>
-                {p.impact !== null && (
-                  <span className="rounded-full bg-[#E8FAF4] px-1.5 py-0.5 text-[10px] font-bold text-[#19C58A] shrink-0">
-                    Impact {p.impact}
-                  </span>
-                )}
-              </div>
-              {p.description && <p className="mt-1 line-clamp-1 text-[11px] text-[#617493]">{p.description}</p>}
-              <div className="mt-2 flex flex-wrap gap-1">
-                {p.tags.slice(0, 3).map((t, tidx) => (
-                  <span
-                    key={tidx}
-                    className="rounded-md bg-white border border-[#E7EAF3] px-1.5 py-0.5 text-[10px] font-medium text-[#4A5568]"
-                  >
-                    {t}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-2 flex items-center justify-between text-[10px] text-[#8C9AA8]">
-                <div className="flex items-center gap-3">
-                  <span className="flex items-center gap-0.5">
-                    <Star className="h-3 w-3 text-amber-500 fill-amber-500" /> {p.stars}
-                  </span>
-                  <span className="flex items-center gap-0.5">
-                    <GitBranch className="h-3 w-3" /> {p.forks}
-                  </span>
-                </div>
-                <a
-                  href={p.url ?? `https://github.com/${p.title}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#2878F0] hover:underline"
-                >
-                  Repo →
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="my-auto py-6 px-2 text-center flex flex-col items-center">
-          <div className="size-10 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center mb-2.5">
-            <GithubIcon className="size-5" />
-          </div>
-          <p className="text-xs font-bold text-[#11182B]">No repositories synced yet</p>
-          <p className="text-[11px] text-[#617493] mt-1 max-w-[200px]">
-            Connect GitHub to see your repositories here.
-          </p>
-          <Link
-            href="/settings/integrations"
-            className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition-colors"
-          >
-            <Plus className="size-3" />
-            <span>Connect GitHub</span>
-          </Link>
+              <GithubIcon className="size-3" />@{account.login}
+            </a>
+          ) : (
+            <span className="text-[#617493]">GitHub</span>
+          )}
+          <span className="inline-flex items-center gap-1.5 text-[#617493]" suppressHydrationWarning>
+            <span aria-hidden className={`size-1.5 rounded-full ${stale ? "bg-amber-400" : "bg-emerald-400 motion-safe:animate-pulse"}`} />
+            {account.lastSyncAt ? (now ? `Synced ${timeAgo(account.lastSyncAt, now)}` : "Synced") : "First import running"}
+            {account.lastSyncAt && <RefreshGithubButton />}
+          </span>
         </div>
       )}
 
-      <div className="border-t border-[#F8FAFC] pt-2 text-[11px] text-[#617493] flex justify-between items-center">
-        <span>{hasProjects ? `${projects.length} repositories` : "GitHub sync"}</span>
-        <span className="font-medium text-[#2878F0]">
-          {hasProjects ? "From GitHub" : ""}
-        </span>
-      </div>
+      {recent.length > 0 ? (
+        <ul className="relative my-2.5 space-y-2.5" aria-label="Recent repositories">
+          {recent.map((p, i) => {
+            const tint = PROJECT_TINTS[i % PROJECT_TINTS.length];
+            const [owner, name] = p.title.includes("/") ? p.title.split("/", 2) : [null, p.title];
+            return (
+              <li
+                key={p.id}
+                style={{ animationDelay: `${i * 70}ms` }}
+                className={`group/repo relative overflow-hidden rounded-xl border border-[#EEF1F6] bg-gradient-to-r ${tint.card} to-white py-2.5 pr-3 pl-4 transition-[transform,border-color,box-shadow] duration-150 hover:-translate-y-px hover:shadow-sm motion-safe:animate-[recentIn_320ms_ease-out_both]`}
+              >
+                <span aria-hidden className={`absolute inset-y-2 left-1.5 w-[3px] rounded-full ${tint.bar} transition-transform duration-150 group-hover/repo:scale-y-110`} />
+                <div className="flex items-start justify-between gap-2">
+                  <a
+                    href={repoHref(p)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-w-0 items-center gap-1 rounded-sm text-xs font-bold text-[#11182B] hover:text-[#2878F0] focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    title={p.title}
+                  >
+                    {owner && <span className="shrink-0 font-normal text-[#617493]">{owner}/</span>}
+                    <span className="truncate">{name}</span>
+                    <ExternalLink aria-hidden className="size-3 shrink-0 opacity-0 transition-opacity group-hover/repo:opacity-100" />
+                    <span className="sr-only">(opens GitHub)</span>
+                  </a>
+                  {p.impact !== null && (
+                    <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${tint.chip}`}>Impact {p.impact}</span>
+                  )}
+                </div>
+                {p.description && <p className="mt-0.5 line-clamp-1 text-[11px] text-[#617493]">{p.description}</p>}
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-[#617493]">
+                  {p.languages.map((lang, li) => (
+                    <span key={lang} className="inline-flex items-center gap-1">
+                      <span aria-hidden className={`size-1.5 rounded-full ${LANG_DOT[li]}`} />
+                      {lang}
+                    </span>
+                  ))}
+                  {p.topics.map((t) => (
+                    <span key={t} className="rounded-md bg-white/80 px-1.5 py-px font-medium text-[#4A5568] ring-1 ring-[#E7EAF3] ring-inset">
+                      {t}
+                    </span>
+                  ))}
+                  <span className="ml-auto inline-flex items-center gap-2.5">
+                    {p.stars > 0 && (
+                      <span className="inline-flex items-center gap-0.5">
+                        <Star aria-hidden className="size-3 fill-amber-400 text-amber-400" />
+                        {p.stars}
+                        <span className="sr-only">stars</span>
+                      </span>
+                    )}
+                    {p.forks > 0 && (
+                      <span className="inline-flex items-center gap-0.5">
+                        <GitBranch aria-hidden className="size-3" />
+                        {p.forks}
+                        <span className="sr-only">forks</span>
+                      </span>
+                    )}
+                    {p.updatedAt && now && <span suppressHydrationWarning>Updated {timeAgo(p.updatedAt, now)}</span>}
+                  </span>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <div className="relative my-auto flex flex-col items-center px-2 py-6 text-center">
+          <div className="mb-2.5 flex size-10 items-center justify-center rounded-full bg-sky-50 text-sky-600">
+            <GithubIcon className="size-5" />
+          </div>
+          <p className="text-xs font-bold text-[#11182B]">
+            {!account ? "GitHub isn't connected" : account.lastSyncAt ? "No repositories yet" : "Your first import is running"}
+          </p>
+          <p className="mt-1 max-w-[220px] text-[11px] text-[#617493]">
+            {!account
+              ? "Connect it to show your repositories and use them as evidence for your skills."
+              : account.lastSyncAt
+                ? "Push a project to GitHub and it appears here after the next sync."
+                : "Repositories appear here once it finishes."}
+          </p>
+          {!account && (
+            <Link
+              href="/connections"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-slate-800"
+            >
+              <Plus className="size-3" />
+              <span>Connect GitHub</span>
+            </Link>
+          )}
+        </div>
+      )}
+
+      <p className="relative mt-auto border-t border-[#F0F2F7] pt-2 text-[10px] leading-4 text-[#617493]">
+        {recent.length > 0
+          ? "Newest push first, as GitHub reports it. Details show what a repository contains, not who wrote each part."
+          : "Synced from GitHub"}
+      </p>
     </div>
+  );
+}
+
+/** Queues a GitHub sync (the rate-limited refresh action); shows its outcome inline. */
+function RefreshGithubButton() {
+  const [state, setState] = useState<"idle" | "queued" | "error">("idle");
+  const [pending, start] = useTransition();
+  if (state === "queued") return <span role="status" className="font-semibold text-emerald-700">· Sync started</span>;
+  return (
+    <button
+      type="button"
+      disabled={pending}
+      data-testid="recent-work-refresh"
+      title={state === "error" ? "Couldn't start a sync. Try again." : "Sync GitHub now"}
+      onClick={() =>
+        start(async () => {
+          const result = await refreshGithub().catch(() => ({ ok: false as const }));
+          setState(result.ok ? "queued" : "error");
+        })
+      }
+      className="inline-flex items-center gap-1 rounded-md px-1 font-semibold text-[#2878F0] transition-colors hover:bg-sky-50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:opacity-60"
+    >
+      <RefreshCw aria-hidden className={`size-3 ${pending ? "animate-spin" : ""}`} />
+      {state === "error" ? "Retry" : "Refresh"}
+    </button>
   );
 }
 

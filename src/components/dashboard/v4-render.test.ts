@@ -20,8 +20,6 @@ const intel = JSON.parse(readFileSync(path.resolve(__dirname, "__fixtures__/inte
 const { GrowthDevelopmentRow, LearningPaths, SkillGaps, gapSummary, marketLineText } = await import("./mockup-sections/growth-development-row");
 const { CareerRoadmap } = await import("./mockup-sections/career-roadmap");
 const { ProjectIntentCard } = await import("./mockup-sections/project-intent-card");
-const { SkillGapsWidget } = await import("./widgets/skill-gaps-widget");
-const { ErisWidget } = await import("./widgets/eris-widget");
 const { GapInventory, DataCoveragePanel } = await import("../skills/gap-inventory");
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- a render helper for components with different props
@@ -85,15 +83,6 @@ describe("dashboard intelligence components on an engine v4 document", () => {
     expect(intel.recommendations.every((r) => r.resource === null || r.resource.duration === null)).toBe(true);
   });
 
-  it("Skills to develop follows the inventory order and starts where the roadmap starts", () => {
-    const html = render(SkillGapsWidget, { intelligence: intel, primaryRole: "ml_engineer" });
-    const first = intel.gapInventory!.find((r) => r.category !== "meets")!;
-    expect(html).toContain(first.skill);
-    expect(html).toContain("Start here");
-    expect(html).toContain("and your project");
-    expect(html).toContain("What would show it");
-  });
-
   it("the Skill Gaps goal picker shows a compact second goal's gaps instead of claiming it's met", () => {
     expect(intel.roles[1].compact).toBe(true);
     const html = render(SkillGaps, { intelligence: { ...intel, roles: [intel.roles[1], intel.roles[0]] } });
@@ -106,12 +95,6 @@ describe("dashboard intelligence components on an engine v4 document", () => {
     expect(html).toContain("Nothing here waits on another skill");
     if (intel.roadmap!.achievements?.length) expect(html).toContain("Already shown in your work");
     expect(html).not.toMatch(/\bXP\b|points earned|streak/i);
-  });
-
-  it("Where you stand explains why the next action comes first", () => {
-    const html = render(ErisWidget, { intelligence: intel, primaryRole: "ml_engineer" });
-    expect(html).toContain("ERIS");
-    expect(html).toMatch(/First because|data-testid="next-action"/);
   });
 
   it("the project card shows how the description was read", () => {

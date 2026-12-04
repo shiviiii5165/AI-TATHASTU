@@ -124,19 +124,6 @@ test("skills are grouped, explained, and suggestions are never assessed", async 
   await context.close();
 });
 
-test("the Skill Gaps card and the Skills to develop widget list the same skills, in the same order", async ({ browser }) => {
-  const { context, page } = await setUp(browser, "Same", 1280);
-  await page.goto("/dashboard");
-  const widget = page.getByRole("article", { name: "Skills to develop" });
-  const items = widget.getByRole("list", { name: "Skills to develop" }).locator("li[data-skill]");
-  await expect(items.first()).toBeVisible();
-  const fromWidget = await items.evaluateAll((lis) => lis.map((li) => li.getAttribute("data-skill")!));
-  const card = page.getByRole("heading", { name: "Skill Gaps", level: 2 }).locator("xpath=ancestor::section[1]");
-  for (const skill of fromWidget) await expect(card.getByText(skill, { exact: true })).toBeVisible();
-  expect(fromWidget).toEqual(["Kubernetes", "Docker"]);
-  await context.close();
-});
-
 test("the dashboard, skills and learning pages show evidence states and nothing invented", async ({ browser }) => {
   const { context, page } = await setUp(browser, "Honest", 1280);
   for (const path of ["/dashboard", "/skills", "/learning"]) {
@@ -145,8 +132,8 @@ test("the dashboard, skills and learning pages show evidence states and nothing 
     const text = await page.locator("body").innerText();
     for (const phrase of FABRICATED) expect(text, `${path} shows "${phrase}"`).not.toContain(phrase);
   }
-  await page.goto("/dashboard");
-  // v4: a skill's level ("Not assessed yet") sits in its expandable row in Skills to develop; open it to read it.
+  await page.goto("/skills");
+  // v4: a skill's level ("Not assessed yet") is shown in the Skills page's gap list; open its row if it is collapsed.
   const notAssessed = page.getByText("Not assessed").first();
   await expect(notAssessed).toBeAttached();
   if (!(await notAssessed.isVisible())) await notAssessed.locator("xpath=ancestor::details[1]/summary").click();

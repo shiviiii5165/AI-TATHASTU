@@ -124,10 +124,10 @@ export default function () {
     get("/profile", s, "page /profile");
     think();
     const pinned = Math.random() < 0.5;
-    const saved = post("/api/widget-prefs", s, { widgetId: "skill_gaps", pinned }, "api widget-prefs (write)").status === 200;
+    const saved = post("/api/widget-prefs", s, { widgetId: "mentee_requests", pinned }, "api widget-prefs (write)").status === 200;
     const prefs = safeJson(get("/api/widget-prefs", s, "api widget-prefs (read)"));
     // Read-your-write: a write reported as saved must be there, for this user.
-    const row = prefs && prefs.prefs && prefs.prefs.find((p) => p.widgetId === "skill_gaps");
+    const row = prefs && prefs.prefs && prefs.prefs.find((p) => p.widgetId === "mentee_requests");
     if (saved && prefs && (!row || row.pinned !== pinned)) staleWrites.add(1);
     think(2, 5);
     get("/skills", s, "page /skills");
@@ -166,9 +166,9 @@ export default function () {
     group("writes", () => {
       for (let i = 0; i < 5; i++) {
         const dismissed = i % 2 === 0;
-        const saved = post("/api/widget-prefs", s, { widgetId: "profile_completeness", dismissed }, "api widget-prefs (write)").status === 200;
+        const saved = post("/api/widget-prefs", s, { widgetId: "research_feed", dismissed }, "api widget-prefs (write)").status === 200;
         const prefs = safeJson(get("/api/widget-prefs", s, "api widget-prefs (read)"));
-        const row = prefs && prefs.prefs && prefs.prefs.find((p) => p.widgetId === "profile_completeness");
+        const row = prefs && prefs.prefs && prefs.prefs.find((p) => p.widgetId === "research_feed");
         if (saved && prefs && (!row || row.dismissed !== dismissed)) staleWrites.add(1);
         post("/api/analytics", s, { event: "institution_select", properties: { other: true } }, "api analytics (write)", 204);
         think(1, 2);

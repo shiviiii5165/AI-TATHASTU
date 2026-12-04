@@ -124,8 +124,8 @@ test("dashboard: people preview hands off to Collaborate; removed widgets gone; 
   await expect(page.getByRole("heading", { name: "Finish your profile" })).toHaveCount(0);
   await expect(page.getByText("Connect your Avasar account")).toHaveCount(0);
 
-  // Kept: GitHub work, research and internship previews, journey, skills, roadmap; the profile metric still reads completeness.
-  await expect(page.getByRole("heading", { name: "Recent GitHub work" })).toBeVisible();
+  // Kept: GitHub work (in Recent Projects), research and internship previews, journey, skills, roadmap; the profile metric still reads completeness.
+  await expect(page.getByTestId("recent-work-card").getByRole("heading", { name: "Recent Projects" })).toBeVisible();
   // Research and internships are one AVSAR section; the old standalone cards are gone.
   await expect(page.getByTestId("avsar-dashboard")).toHaveCount(1);
   await expect(page.getByRole("heading", { name: "Discover Opportunities for Your Timeline." })).toBeVisible();

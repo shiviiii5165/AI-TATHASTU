@@ -1,6 +1,6 @@
 /**
  * Dashboard clarity pass: every section is still present, the two approved sections (Your Journey, Skills
- * Intelligence) are pixel-identical to their baseline, and every "start here" signal names the same skill.
+ * Intelligence) are pixel-identical to their baseline, and the page renders cleanly at every width.
  * Uses real engine output (e2e/fixtures/engine-profile.json).
  *
  * Baseline for the frozen sections: run once on the approved build with --update-snapshots.
@@ -39,52 +39,21 @@ async function setUp(browser: Browser, name: string, width = 1440) {
   return { context, page };
 }
 
-test("every dashboard section and widget is still there", async ({ browser }) => {
+test("every dashboard section is still there, and students have no widget section", async ({ browser }) => {
   const { context, page } = await setUp(browser, "Clarity sections");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  for (const id of ["journey-timeline", "skills-overview", "career-roadmap", "github-activity-card", "roadmap-next-action", "roadmap-next-steps", "roadmap-skill-progress"]) {
+  for (const id of ["journey-timeline", "skills-overview", "career-roadmap", "github-activity-card", "recent-work-card", "roadmap-next-action", "roadmap-next-steps", "roadmap-skill-progress"]) {
     await expect(page.getByTestId(id), id).toBeVisible();
   }
-  for (const heading of ["Skill Gaps", "Skill Proficiency", "Learning Paths", "Career Roadmap", "Where you stand", "Skills to develop", "Recent GitHub work", "Your widgets"]) {
+  for (const heading of ["Skill Gaps", "Skill Proficiency", "Learning Paths", "Career Roadmap", "Recent Projects"]) {
     await expect(page.getByRole("heading", { name: heading, exact: true }).first(), heading).toBeVisible();
   }
-  // Pin and hide controls on the widgets are unchanged.
-  for (const label of ["Where you stand", "Skills to develop", "Recent GitHub work"]) {
-    const card = page.getByRole("article", { name: label, exact: true });
-    await expect(card.getByRole("button", { name: `Hide ${label}` })).toBeVisible();
-    await expect(card.getByRole("button", { name: new RegExp(`^(Pin|Unpin) ${label}`) })).toBeVisible();
+  // Removed for students: the dashboard's own sections cover the same ground.
+  for (const heading of ["Your widgets", "Where you stand", "Skills to develop", "What the market asks for", "Recent GitHub work"]) {
+    await expect(page.getByRole("heading", { name: heading, exact: true }), heading).toHaveCount(0);
   }
   await context.close();
 });
-
-test("one start: roadmap next action, Where you stand, Skills to develop and next steps agree", async ({ browser }) => {
-  const { context, page } = await setUp(browser, "Clarity start");
-  const nextHref = (await page.getByTestId("next-action").getAttribute("href")) ?? "";
-  const nextSkill = decodeURIComponent(nextHref.split("skill=")[1] ?? "");
-  expect(nextSkill).not.toBe("");
-  // Roadmap's next action names the same skill.
-  await expect(page.getByTestId("roadmap-next-action")).toContainText(nextSkill);
-  // Skills to develop marks the same skill "Start here", and only that one.
-  const std = page.getByRole("article", { name: "Skills to develop", exact: true });
-  await expect(std.getByText("Start here")).toHaveCount(1);
-  await expect(std.locator(`[data-skill="${nextSkill}"]`)).toContainText("Start here");
-  // "Your next steps" lists what comes after it, never the same step again.
-  const steps = await page.getByTestId("roadmap-next-steps").locator("ol > li").allInnerTexts();
-  for (const s of steps) expect(s.split("\n")[0]).not.toBe(nextSkill);
-  // The same skill is in the same state in Skill Gaps and Skills to develop. Skill Gaps words it in its own plain
-  // sentence, so it carries the shared state label as data-state rather than as visible text.
-  const role = ENGINE.intelligence.roles[0];
-  for (const row of role.open.slice(0, 3)) {
-    const inStd = await std.locator(`[data-skill="${row.skill}"]`).innerText().catch(() => null);
-    if (!inStd) continue;
-    const label = inStd.match(/(Meets expected level|More practice needed|Listed, not yet shown|Described, not yet checkable|Possibly relevant|No work examples yet|Not assessed yet)/)?.[1];
-    expect(label, row.skill).toBeTruthy();
-    const gapsCard = page.getByRole("heading", { name: "Skill Gaps", level: 2 }).locator("xpath=ancestor::section[1]");
-    await expect(gapsCard.locator(`[data-gap="${row.skill}"]`)).toHaveAttribute("data-state", label!);
-  }
-  await context.close();
-});
-
 test("the approved Your Journey and Skills Intelligence sections are unchanged", async ({ browser }) => {
   const { context, page } = await setUp(browser, "Clarity frozen");
   for (const id of ["journey-timeline", "skills-overview"]) {
@@ -123,7 +92,7 @@ for (const scheme of ["light", "dark"] as const) {
       await page.screenshot({ path: `${dir}/${scheme}-${width}-full.png`, fullPage: true });
       for (const [name, locator] of [
         ["roadmap", page.getByTestId("career-roadmap")],
-        ["widgets", page.locator("[data-widget=eris_readiness]").locator("xpath=..")],
+        ["recent-work", page.getByTestId("recent-work-card")],
         ["gaps", page.getByRole("heading", { name: "Skill Gaps", level: 2 }).locator("xpath=ancestor::section[1]")],
         ["github", page.getByTestId("github-activity-card")],
       ] as const) {

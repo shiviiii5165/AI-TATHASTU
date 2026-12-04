@@ -9,12 +9,6 @@ import type { FieldGroupId } from "@/lib/profile/field-groups";
 import type { ProfileViewDoc, ScoredWidget } from "@/lib/dashboard/types";
 
 export type WidgetId =
-  | "eris_readiness"
-  | "job_matches"
-  | "skill_gaps"
-  | "market_gap"
-  | "github_activity"
-  | "profile_completeness"
   // Faculty
   | "student_matches"
   | "mentee_requests"
@@ -47,81 +41,9 @@ export interface WidgetDefinition {
   empty: { title: string; body: string; action?: { label: string; href: string; disabled?: boolean } };
 }
 
+// Students have no widgets: their dashboard covers standing, skills to develop and GitHub work in its own sections.
+// The worker may still score student ids (eris_readiness, skill_gaps, …); compose() ignores ids not listed here.
 export const widgets: WidgetDefinition[] = [
-  {
-    id: "eris_readiness",
-    personas: ["student"],
-    module: "eris",
-    label: "Where you stand",
-    requiredIntent: ["avasar_jobs"],
-    requiredData: ["skills", "experience"],
-    // Rendered from the engine output (lib/dashboard/eris-intelligence), which explains every no-score case itself.
-    eligibility: (view) => Boolean(view.intelligence),
-    primaryAction: { label: "Start mock interview", href: "/eris" },
-    freshnessField: null,
-    size: "wide",
-    empty: {
-      title: "No assessment yet",
-      body: "Your assessment appears once your profile has been processed with your evidence and career direction.",
-      action: { label: "Review your skills", href: "/skills" },
-    },
-  },
-  // Not on the dashboard for now (the worker still scores them; their ids stay valid):
-  //  - "job_matches" (Jobs that fit you): the Avasar integration isn't ready, so it only ever showed a disabled
-  //    "Connect Avasar" state. Opportunities are unaffected.
-  //  - "profile_completeness" (Finish your profile): it offered no action once the profile was complete. The
-  //    completeness figure still drives the "Profile complete" metric, and profile editing is unchanged.
-  {
-    id: "skill_gaps",
-    personas: ["student"],
-    module: "learn",
-    label: "Skills to develop",
-    requiredIntent: ["learn_ai_ml", "avasar_jobs"],
-    requiredData: ["skills"],
-    // The engine's open competencies for the selected direction; the body explains when there are none.
-    eligibility: (view) => Boolean(view.intelligence),
-    primaryAction: { label: "Start learning", href: "/learn" },
-    freshnessField: null,
-    size: "regular",
-    empty: {
-      title: "No gaps found",
-      body: "Either your skills already cover your target role, or there isn't enough confirmed data to tell yet.",
-    },
-  },
-  {
-    id: "market_gap",
-    personas: ["student"],
-    module: "learn",
-    label: "What the market asks for",
-    requiredIntent: ["learn_ai_ml", "avasar_jobs"],
-    requiredData: ["skills"],
-    // Shown when the primary direction has a published market profile (built from deduplicated JDs).
-    eligibility: (view) => Boolean(view.goals.primaryRole && view.marketGap?.[view.goals.primaryRole]),
-    primaryAction: { label: "Start learning", href: "/learn" },
-    freshnessField: null,
-    size: "regular",
-    empty: {
-      title: "No market profile yet",
-      body: "We publish a market profile for a direction once enough job descriptions have been analysed for it.",
-    },
-  },
-  {
-    id: "github_activity",
-    personas: ["student", "faculty", "alumni"],
-    module: "profile",
-    label: "Recent GitHub work",
-    requiredIntent: ["build_projects", "avasar_jobs"],
-    requiredData: [],
-    eligibility: (_view, scored) => scored !== undefined,
-    primaryAction: { label: "View projects", href: "/projects" },
-    freshnessField: "github",
-    size: "regular",
-    empty: {
-      title: "Connect GitHub to see your projects",
-      body: "We'll pull your repositories and languages as evidence for your skills.",
-      action: { label: "Go to connections", href: "/connections" },
-    },
-  },
   // ─── Faculty / mentor (previews until Collaborate and Meet supply data) ───
   {
     id: "student_matches",
