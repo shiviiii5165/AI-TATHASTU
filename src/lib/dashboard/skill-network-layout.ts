@@ -9,7 +9,8 @@
 export type LayoutInput = { id: string; name: string; group: string; evidenceCount: number; suggested: boolean };
 export type LayoutEdge = { source: string; target: string };
 export type PlacedNode = { id: string; x: number; y: number; r: number; label: string; labelW: number; lines: string[] };
-export type NetworkLayout = { width: number; height: number; nodes: Map<string, PlacedNode>; groups: { key: string; x: number; y: number }[] };
+/** `scale`: how much the settled cluster was enlarged to fill its box (1 = natural size); labels scale with it. */
+export type NetworkLayout = { width: number; height: number; nodes: Map<string, PlacedNode>; groups: { key: string; x: number; y: number }[]; scale: number };
 
 export const LABEL_PX = 11;
 const CHAR_W = 6.6; // average glyph width at 11px semibold in the app's sans
@@ -122,7 +123,7 @@ function attempt(input: LayoutInput[], edges: LayoutEdge[], width: number, heigh
       n.y = Math.min(height - n.r - EDGE_MARGIN, Math.max(n.r + EDGE_MARGIN, n.y));
     }
   }
-  return { width, height, nodes: byId, groups: [] };
+  return { width, height, nodes: byId, groups: [], scale: 1 };
 }
 
 /** Lays the network out at the given pixel width, growing the height until no circles touch or are clipped. */
@@ -136,16 +137,55 @@ export function layoutSkillNetwork(input: LayoutInput[], edges: LayoutEdge[], wi
     height = Math.round(height * 1.12);
     layout = attempt(input, edges, w, height);
   }
-  return cropToContent(layout);
+  return fitToBox(layout);
 }
 
-/** Trims empty space above and below the drawing (positions shift, nothing else changes). */
-function cropToContent(layout: NetworkLayout, margin = 18): NetworkLayout {
+/** Never enlarge the cluster more than this, so a handful of skills doesn't turn into giant circles. */
+const MAX_SCALE = 1.6;
+/** Never spread circles sideways more than this, so few skills don't end up stranded at the edges. */
+const MAX_STRETCH = 1.5;
+
+/**
+ * Makes the settled cluster fill its box, centred, whatever the number of skills or the box's width:
+ *  1. Scales the whole cluster uniformly (positions, radii and, through `scale`, the labels) until it fits a target
+ *     height that grows with the width, capped at MAX_SCALE. Uniform scaling keeps every gap proportional, so circles
+ *     that didn't touch still don't. It never shrinks (scale >= 1): many skills keep their natural size and the box
+ *     grows taller instead.
+ *  2. Spreads positions sideways (radii unchanged) to use the remaining width. This only moves circles further
+ *     apart, so it can't create an overlap.
+ *  3. Centres the result and sets the height to the content, with a margin.
+ * Exported for tests.
+ */
+export function fitToBox(layout: NetworkLayout, margin = 18): NetworkLayout {
   const list = [...layout.nodes.values()];
   if (!list.length) return layout;
-  const top = Math.min(...list.map((n) => n.y - n.r));
-  const bottom = Math.max(...list.map((n) => n.y + n.r));
-  const height = Math.max(240, Math.ceil(bottom - top + 2 * margin));
-  const shift = margin - top + (height - (bottom - top + 2 * margin)) / 2;
-  return { width: layout.width, height, nodes: new Map(list.map((n) => [n.id, { ...n, y: n.y + shift }])), groups: layout.groups };
+  const w = layout.width;
+  const bbox = (ns: PlacedNode[]) => ({
+    left: Math.min(...ns.map((n) => n.x - n.r)),
+    right: Math.max(...ns.map((n) => n.x + n.r)),
+    top: Math.min(...ns.map((n) => n.y - n.r)),
+    bottom: Math.max(...ns.map((n) => n.y + n.r)),
+  });
+  const b = bbox(list);
+  const bw = b.right - b.left, bh = b.bottom - b.top;
+  const availW = w - 2 * margin;
+  // A pleasant height for this width; the cluster may be taller (many skills), never squeezed below its natural size.
+  const targetH = Math.max(bh, Math.min(w * 0.62, 620));
+  const scale = Math.max(1, Math.min(MAX_SCALE, availW / bw, targetH / bh));
+  const cx = (b.left + b.right) / 2, cy = (b.top + b.bottom) / 2;
+  let placed = list.map((n) => ({ ...n, x: (n.x - cx) * scale, y: (n.y - cy) * scale, r: n.r * scale }));
+  // Sideways spread: the centres' extent grows until the outermost circles reach the available width.
+  const sb = bbox(placed);
+  const centresLeft = Math.min(...placed.map((n) => n.x)), centresRight = Math.max(...placed.map((n) => n.x));
+  const centresW = centresRight - centresLeft;
+  if (centresW > 0) {
+    const roomForCentres = availW - ((sb.right - sb.left) - centresW); // width minus the radii hanging off each side
+    const stretch = Math.max(1, Math.min(MAX_STRETCH, roomForCentres / centresW));
+    placed = placed.map((n) => ({ ...n, x: n.x * stretch }));
+  }
+  const f = bbox(placed);
+  const height = Math.max(240, Math.ceil(f.bottom - f.top + 2 * margin));
+  const dx = w / 2 - (f.left + f.right) / 2;
+  const dy = margin - f.top + (height - (f.bottom - f.top + 2 * margin)) / 2;
+  return { width: w, height, nodes: new Map(placed.map((n) => [n.id, { ...n, x: n.x + dx, y: n.y + dy }])), groups: layout.groups, scale };
 }

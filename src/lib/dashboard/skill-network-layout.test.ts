@@ -22,6 +22,29 @@ describe("skill network layout", () => {
     });
   }
 
+  it("fills its box and centres the cluster, for any number of skills and any width", () => {
+    for (const count of [1, 4, 9, 16]) {
+      for (const width of [360, 600, 840, 1000]) {
+        const nodes = input(count);
+        const layout = layoutSkillNetwork(nodes, ring(nodes.map((n) => n.id)), width);
+        const list = [...layout.nodes.values()];
+        const left = Math.min(...list.map((n) => n.x - n.r)), right = Math.max(...list.map((n) => n.x + n.r));
+        const top = Math.min(...list.map((n) => n.y - n.r)), bottom = Math.max(...list.map((n) => n.y + n.r));
+        const at = `${count} skills at ${width}px`;
+        expect(overlaps(layout), at).toEqual([]);
+        expect(outOfBounds(layout), at).toEqual([]);
+        // Centred both ways (within a pixel).
+        expect(Math.abs((left + right) / 2 - width / 2), at).toBeLessThan(1);
+        expect(Math.abs((top + bottom) / 2 - layout.height / 2), at).toBeLessThan(1);
+        // Never shrunk below natural size; enlarged only within the cap.
+        expect(layout.scale, at).toBeGreaterThanOrEqual(1);
+        expect(layout.scale, at).toBeLessThanOrEqual(1.6);
+        // With several skills, the drawing uses most of the width (one skill can't, and stays a single circle).
+        if (count >= 9) expect(right - left, at).toBeGreaterThan((width - 36) * 0.8);
+      }
+    }
+  });
+
   it("is deterministic: the same graph gives the same picture", () => {
     const a = layoutSkillNetwork(input(12), [], 600);
     const b = layoutSkillNetwork(input(12), [], 600);

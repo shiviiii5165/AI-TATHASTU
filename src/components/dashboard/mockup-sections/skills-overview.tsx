@@ -235,6 +235,7 @@ export function SkillsOverview({ skillGraph, maxNodes = MAX_NODES, fullView = fa
                         y={p.y}
                         r={p.r}
                         lines={p.lines}
+                        scale={layout.scale}
                         colour={colours.get(n.id)!}
                         uid={uid}
                         statusLabel={labels[n.status]}
@@ -306,6 +307,8 @@ type CircleProps = {
   y: number;
   r: number;
   lines: string[];
+  /** The layout's fit-to-box enlargement: label sizes follow the circles. */
+  scale: number;
   colour: SkillColour;
   uid: string;
   statusLabel: string;
@@ -317,14 +320,16 @@ type CircleProps = {
   ref: (el: SVGGElement | null) => void;
 };
 
-function SkillCircle({ node, x, y, r, lines, colour, uid, statusLabel, glowDelay, active, dimmed, onSelect, onHover, ref }: CircleProps) {
+function SkillCircle({ node, x, y, r, lines, scale, colour, uid, statusLabel, glowDelay, active, dimmed, onSelect, onHover, ref }: CircleProps) {
   const suggested = node.status === "inferred";
   const claimed = node.status === "claimed";
   const showCount = node.evidenceCount > 0;
-  // Name lines (and the evidence count beneath them) centred as one block.
-  const lineH = LABEL_PX + 1.5;
-  const block = lines.length * lineH + (showCount ? 11 : 0);
-  const firstY = y - block / 2 + LABEL_PX - 1;
+  // Name lines (and the evidence count beneath them) centred as one block, all sized with the circle.
+  const labelPx = LABEL_PX * scale;
+  const countPx = 9.5 * scale;
+  const lineH = labelPx + 1.5 * scale;
+  const block = lines.length * lineH + (showCount ? 11 * scale : 0);
+  const firstY = y - block / 2 + labelPx - scale;
   const onKeyDown = (e: KeyboardEvent<SVGGElement>) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -374,7 +379,7 @@ function SkillCircle({ node, x, y, r, lines, colour, uid, statusLabel, glowDelay
       <text
         x={x}
         textAnchor="middle"
-        fontSize={LABEL_PX}
+        fontSize={labelPx}
         fontWeight={700}
         fill={suggested ? colour.deep : "#ffffff"}
         className="pointer-events-none select-none"
@@ -387,7 +392,7 @@ function SkillCircle({ node, x, y, r, lines, colour, uid, statusLabel, glowDelay
         ))}
       </text>
       {showCount && (
-        <text x={x} y={firstY + lines.length * lineH + 0.5} textAnchor="middle" fontSize={9.5} fontWeight={600} fill="#ffffff" fillOpacity={0.88} className="pointer-events-none select-none tabular-nums">
+        <text x={x} y={firstY + lines.length * lineH + 0.5 * scale} textAnchor="middle" fontSize={countPx} fontWeight={600} fill="#ffffff" fillOpacity={0.88} className="pointer-events-none select-none tabular-nums">
           {node.evidenceCount} evidence
         </text>
       )}

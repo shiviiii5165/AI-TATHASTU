@@ -118,7 +118,10 @@ test("a skill's evidence stays open while the mouse is over the graph or panel, 
   await card.getByRole("button", { name: /^LangChain:/ }).click();
   const detail = card.getByRole("region", { name: "LangChain evidence" });
   await expect(detail).toBeVisible();
-  // Moving from the circle down into the panel keeps it open.
+  // Scrolling down to the panel and moving onto it keeps it open (the pointer never leaves the graph-and-panel area).
+  await page.mouse.wheel(0, 0); // pointer stays over the clicked circle
+  await detail.scrollIntoViewIfNeeded();
+  await expect(detail).toBeVisible();
   const box = (await detail.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 8 });
   await expect(detail).toBeVisible();
