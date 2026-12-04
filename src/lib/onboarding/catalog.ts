@@ -15,11 +15,11 @@ const toRole = ({ id, label, blurb, keywords }: CareerRole): CareerRole => ({ id
 type RegistryRole = CareerRole & { status: string; jds?: number; popularRank?: number };
 const ROLES = registry.roles as RegistryRole[];
 
-/** The 20 pathways with a full worker framework, in registry order. */
+/** Every role with a worker framework (all 43 offered roles since framework 2026.12-market.5), in registry order. */
 export const FRAMEWORK_CAREER_ROLES: readonly CareerRole[] = ROLES.filter((r) => r.status === "current").map(toRole);
 
 /**
- * Every offered direction: the 20 framework pathways plus the "listed" CSE roles (no framework yet), in the registry's
+ * Every offered direction: every "current" role (framework derived from job-market data) plus any "listed" role still without one, in the registry's
  * curated `popularRank` order (1 first). `jds` (market JD counts) stays on the registry as evidence only; the curated
  * rank is used until real user-selection analytics exist. Unranked roles go last, in registry order.
  */

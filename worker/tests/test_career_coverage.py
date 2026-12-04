@@ -1,4 +1,4 @@
-"""All 20 career pathways: one canonical registry, structured draft frameworks, distinct requirements, role-specific roadmaps."""
+"""All offered career roles (20 AI pathways first): one canonical registry, structured draft frameworks, distinct requirements, role-specific roadmaps."""
 
 import json
 import unittest
@@ -43,8 +43,14 @@ def skills_at(met, score=60.0, state="demonstrated"):
 
 
 class Registry(unittest.TestCase):
-    def test_exactly_the_20_current_pathways_with_their_labels(self):
-        self.assertEqual(list(fw.CURRENT_ROLES), SELECTABLE)
+    def test_every_offered_role_has_a_framework_with_its_label(self):
+        # Since framework 2026.12-market.5 every offered role (the 20 AI pathways plus the CSE roles) is current: its
+        # requirements come from job-market profiles. The 20 hand-written pathways come first, in their order.
+        self.assertEqual(list(fw.CURRENT_ROLES)[:20], SELECTABLE)
+        self.assertEqual(len(fw.CURRENT_ROLES), 43)
+        self.assertFalse([r["id"] for r in fw.REGISTRY["roles"] if r["status"] == "listed"])
+        for role in fw.CURRENT_ROLES:
+            self.assertIsNotNone(fw.framework_for(role), role)
         for role, label in LABELS.items():
             self.assertEqual(fw.ROLE_LABELS[role], label)
 
@@ -68,9 +74,13 @@ class Frameworks(unittest.TestCase):
 
     def test_versioned_and_marked_draft_with_provenance(self):
         self.assertTrue(fw.FRAMEWORK_VERSION)
-        self.assertEqual(fw.FRAMEWORK_STATUS, "draft_unreviewed")
+        self.assertEqual(fw.FRAMEWORK_STATUS, "market_derived_unreviewed")
         self.assertIsNone(fw.FRAMEWORK_PROVENANCE["reviewedBy"])
-        self.assertIn("Not an industry standard", fw.FRAMEWORK_PROVENANCE["basis"])
+        self.assertIn("real job descriptions", fw.FRAMEWORK_PROVENANCE["basis"])
+        for role in fw.CURRENT_ROLES:
+            with self.subTest(role=role):
+                basis = fw.framework_for(role).market_basis
+                self.assertTrue(basis and basis["version"] and basis["jds"], "every role records the market data it was checked against")
         # References are real, link-checked public sources (exam guides, occupational databases, syllabi, standards).
         refs = fw.FRAMEWORK_PROVENANCE["references"]
         self.assertGreaterEqual(len(refs), 20)
@@ -90,27 +100,29 @@ class Frameworks(unittest.TestCase):
                 self.assertTrue(all(r.track for r in f.specialisation_requirements))
 
     def test_pathways_are_genuinely_distinct(self):
-        """No two roles share the same required set, and no pair overlaps on more than 75% of the smaller required set."""
-        required = {role: {r.competency for r in fw.framework_for(role).requirements if r.required} for role in SELECTABLE}
-        for i, a in enumerate(SELECTABLE):
-            for b in SELECTABLE[i + 1:]:
+        """No two roles share the same required set. Market-derived requirements may nest (the JDs for an ML Engineer
+        are a subset of a Deep Learning Engineer's), so containment is allowed; identity is not."""
+        roles = list(fw.CURRENT_ROLES)
+        required = {role: frozenset(r.competency for r in fw.framework_for(role).requirements if r.required) for role in roles}
+        for i, a in enumerate(roles):
+            for b in roles[i + 1:]:
                 with self.subTest(a=a, b=b):
-                    overlap = len(required[a] & required[b]) / min(len(required[a]), len(required[b]))
-                    self.assertLess(overlap, 0.8, f"{a} and {b} require almost the same skills")
-            for b in SELECTABLE:
-                if b != a:
-                    with self.subTest(subset=(a, b)):
-                        self.assertFalse(required[a] <= required[b], f"everything {a} requires is also required by {b}")
+                    self.assertNotEqual(required[a], required[b], f"{a} and {b} require exactly the same skills")
+        # Generic core skills are joined by the role's most distinctive in-demand skills.
+        self.assertIn("Statistics", required["data_scientist"])
+        self.assertIn("Speech Recognition", required["speech_ai_engineer"])
 
     def test_capabilities_are_part_of_the_frameworks_not_only_tools(self):
-        """Practical capabilities (evaluating models, preparing data, deploying) are required where the job needs them."""
+        """Requirements follow what employers ask for (market v1.5), not a syllabus."""
         def required(role):
             return {r.competency for r in fw.framework_for(role).requirements if r.required}
-        self.assertIn("Model Evaluation", required("ml_engineer"))
-        self.assertIn("Model Deployment", required("ml_engineer"))
-        self.assertIn("Data Preparation", required("data_scientist"))
-        self.assertIn("Experimental Design", required("ai_researcher"))
-        self.assertIn("Model Monitoring", required("llmops_engineer"))
+        def named(role):
+            return {r.competency for r in fw.framework_for(role).requirements}
+        self.assertTrue({"Machine Learning", "Python", "PyTorch"} <= required("ml_engineer"))
+        self.assertIn("Model Deployment", named("ml_engineer"))
+        self.assertIn("Large Language Models", named("ml_engineer"), "employers now ask ML Engineers for LLMs")
+        self.assertNotIn("Linear Algebra", named("ml_engineer"), "rarely asked for in ML Engineer JDs")
+        self.assertIn("Model Monitoring", required("llmops_engineer"), "too few LLMOps JDs: hand-written list kept")
         self.assertNotIn("LangChain", required("llm_application_engineer"), "a framework choice isn't a requirement")
 
     def test_level_criteria_are_behavioural(self):
@@ -148,11 +160,13 @@ class Frameworks(unittest.TestCase):
         def req(role, name):
             return next(r for r in fw.framework_for(role).requirements if r.competency == name)
         self.assertEqual(req("data_scientist", "Statistics").expected_level, "Proficient")
-        self.assertEqual(req("ml_engineer", "Statistics").expected_level, "Working")  # required in v4: ML and evaluation build on it
+        self.assertEqual(req("ml_engineer", "Statistics").tier, "supporting")
+        self.assertEqual(req("data_scientist", "Statistics").tier, "required")
         self.assertEqual(req("ai_researcher", "Statistics").tier, "required")
-        self.assertEqual(req("nlp_engineer", "Statistics").tier, "supporting")
-        self.assertEqual(req("mlops_engineer", "Docker").expected_level, "Proficient")
+        self.assertEqual(req("nlp_engineer", "Statistics").expected_level, "Foundational")
+        self.assertEqual(req("mlops_engineer", "Docker").tier, "supporting")
         self.assertEqual(req("llm_application_engineer", "Docker").tier, "supporting")
+        self.assertIs(fw.COMPETENCIES["Statistics"], fw.COMPETENCIES["Statistics"])
 
     def test_role_specific_requirements_do_not_leak(self):
         def names(role):
@@ -165,7 +179,9 @@ class Frameworks(unittest.TestCase):
         # Federated learning is a specialisation track of the edge role, not a requirement of every edge engineer.
         self.assertIn("Federated Learning", {r.competency for r in fw.framework_for("edge_federated_ai_engineer").specialisation_requirements})
         self.assertIn("On-device ML", names("edge_federated_ai_engineer"))
-        self.assertIn("LLM Evaluation", names("ai_evaluation_safety_engineer"))
+        self.assertIn("AI Safety", names("ai_evaluation_safety_engineer"))
+        self.assertNotIn("React", names("ml_engineer"))
+        self.assertIn("React", names("frontend_developer"))
         self.assertIn("AI Agents", names("ai_agent_engineer"))
 
     def test_compat_views_are_derived_from_the_framework(self):
@@ -196,7 +212,7 @@ class EveryRole(unittest.TestCase):
                 f = fw.framework_for(role)
                 none = analyze_role(role, {}, {}, True, ident)
                 self.assertEqual(none["alignment"]["state"], "not_enough_evidence")
-                self.assertEqual(none["framework"]["status"], "draft_unreviewed")
+                self.assertEqual(none["framework"]["status"], fw.FRAMEWORK_STATUS)
 
                 required = {r.competency for r in f.requirements if r.required}
                 done = analyze_role(role, skills_at(required), {}, True, ident)

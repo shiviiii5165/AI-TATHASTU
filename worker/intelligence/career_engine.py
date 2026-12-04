@@ -916,6 +916,7 @@ def analyze_role(role: str, skills: Dict[str, Dict[str, Any]], inferred: Dict[st
             "completionCriteria": fw.completion_criteria, "summary": fw.summary, "distinguishingFocus": fw.distinguishing_focus,
             "practicalCapabilities": list(fw.practical_capabilities), "projectContext": fw.project_context,
             "references": [{"title": r["title"], "publisher": r["publisher"], "kind": r["kind"], "url": r["url"], "checkedAt": r["checkedAt"]} for r in references_for(role)],
+            "marketBasis": dict(fw.market_basis) if fw.market_basis else None,
         },
         "coverage": round(met / total, 3) if total else 0.0,
         "assessed": has_evidence_base,
@@ -1199,7 +1200,8 @@ def recommend(inventory: List[Dict[str, Any]], skills: Dict[str, Dict[str, Any]]
             "inventoryRank": row.get("inventoryRank"),
             "why": _why(row, role_label) + (" You've completed the course; now show the skill in practice." if status == "completed" else ""),
             "currentEvidence": row["evidence"],
-            "roles": list(roles[:1]),
+            # Only a requirement of the role names it; a prerequisite or project-only skill is not a role gap.
+            "roles": list(roles[:1]) if row.get("roleTier") else [],
             "prerequisites": [{"skill": p, "met": skills.get(p, {}).get("proficiency") is not None} for p in PREREQUISITES.get(row["skill"], [])],
             "resource": resource,
             "alternative": pick["alternative"],

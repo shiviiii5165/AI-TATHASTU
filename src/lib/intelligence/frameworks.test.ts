@@ -14,18 +14,20 @@ const fw = await import("./frameworks");
 describe("framework registry", () => {
   it("has a usable profile for every current role: several domains, required competencies, sources", () => {
     const roles = fw.roleSummaries();
-    expect(roles).toHaveLength(20);
+    expect(roles).toHaveLength(43);
     for (const r of roles) {
-      expect(r.domains, r.id).toBeGreaterThanOrEqual(3);
+      // Since 2026.12-market.5 requirements come from job-market profiles; hand-written AI pathways also cite references.
+      const market = (fw.FRAMEWORK.roles as Record<string, { marketBasis?: { jds?: number } }>)[r.id]?.marketBasis;
+      expect(r.domains, r.id).toBeGreaterThanOrEqual(2);
       expect(r.required, r.id).toBeGreaterThan(0);
-      expect(r.references, r.id).toBeGreaterThan(0);
+      expect(r.references > 0 || (market?.jds ?? 0) > 0, r.id).toBe(true);
       const p = fw.roleProfile(r.id)!;
       expect(p.byDomain.flatMap((d) => d.rows).every((row) => row.careerLevels?.junior === row.expectedLevel), r.id).toBe(true);
     }
   });
 
   it("refuses unknown or retired roles", () => {
-    expect(fw.roleProfile("ai_engineer")).toBeNull();
+    expect(fw.roleProfile("ai_product_founder")).toBeNull();
     expect(fw.roleProfile("nope")).toBeNull();
   });
 

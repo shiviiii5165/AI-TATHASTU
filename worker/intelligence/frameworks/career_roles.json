@@ -1,51 +1,407 @@
 {
- "registryVersion": "2026-11-30.2",
- "note": "The one list of career role ids and labels. Read by src/lib/onboarding/catalog.ts (web) and worker/intelligence/frameworks.py (worker). Ids are stable storage keys: never rename one; retire it instead. status: current = offered with a full framework; listed = offered CSE role without a framework yet (engine reports it as unsupported); retired = stored only. jds = job descriptions in the market dataset (evidence/analytics only). popularRank = curated onboarding display order (1 first), used until real selection analytics exist.",
- "roles": [
-  { "id": "ml_engineer", "status": "current", "label": "ML Engineer", "blurb": "Builds, trains and ships machine learning models into products", "keywords": "machine learning ml models training deployment scikit-learn", "jds": 3271, "popularRank": 5 },
-  { "id": "data_scientist", "status": "current", "label": "Data Scientist", "blurb": "Analyses data, runs experiments and builds predictive models", "keywords": "analytics statistics sql pandas insights", "jds": 10190, "popularRank": 7 },
-  { "id": "deep_learning_engineer", "status": "current", "label": "Deep Learning Engineer", "blurb": "Designs and trains neural networks with PyTorch or TensorFlow", "keywords": "neural networks pytorch tensorflow cuda", "jds": 115, "popularRank": 21 },
-  { "id": "generative_ai_engineer", "status": "current", "label": "Generative AI Engineer", "blurb": "Works with generative models, RAG, generation pipelines and model integration", "keywords": "genai rag diffusion embeddings generation", "jds": 740, "popularRank": 3 },
-  { "id": "llm_application_engineer", "status": "current", "label": "LLM Application Engineer", "blurb": "Builds LLM-powered apps: APIs, tools and orchestration", "keywords": "llm apps rag chatbots langchain api prompt tools", "jds": 20, "popularRank": 29 },
-  { "id": "llm_model_engineer", "status": "current", "label": "LLM Model Engineer", "blurb": "Trains, fine-tunes, optimises and serves language models", "keywords": "fine-tuning pretraining lora quantization inference", "jds": 80, "popularRank": 22 },
-  { "id": "mlops_engineer", "status": "current", "label": "MLOps Engineer", "blurb": "Deploys, monitors and runs ML pipelines reliably", "keywords": "deployment monitoring docker kubernetes ci/cd mlflow", "jds": 358, "popularRank": 14 },
-  { "id": "llmops_engineer", "status": "current", "label": "LLMOps Engineer", "blurb": "Deploys LLMs and owns evaluation, observability and reliability", "keywords": "llm deployment evaluation observability tracing", "jds": 5, "popularRank": 34 },
-  { "id": "ai_agent_engineer", "status": "current", "label": "AI Agent Engineer", "blurb": "Builds agent workflows: tool use, planning and orchestration", "keywords": "agents agentic tools planning multi-agent langgraph", "jds": 646, "popularRank": 4 },
-  { "id": "nlp_engineer", "status": "current", "label": "Natural Language Processing (NLP) Engineer", "blurb": "Builds systems that understand and generate text", "keywords": "nlp language text transformers hugging face", "jds": 283, "popularRank": 19 },
-  { "id": "computer_vision_engineer", "status": "current", "label": "Computer Vision Engineer", "blurb": "Builds models for images and video", "keywords": "cv vision images video opencv detection", "jds": 443, "popularRank": 18 },
-  { "id": "multimodal_ai_engineer", "status": "current", "label": "Multimodal AI Engineer", "blurb": "Builds models that combine text, images, audio and video", "keywords": "multimodal vision-language vlm clip", "jds": 86, "popularRank": 28 },
-  { "id": "speech_ai_engineer", "status": "current", "label": "Speech AI Engineer", "blurb": "Builds speech recognition, synthesis and voice systems", "keywords": "speech asr tts voice audio whisper", "jds": 76, "popularRank": 32 },
-  { "id": "rl_engineer", "status": "current", "label": "Reinforcement Learning Engineer", "blurb": "Trains agents that learn from rewards and environments", "keywords": "rl reinforcement rewards policy gym", "jds": 46, "popularRank": 31 },
-  { "id": "robotics_ai_engineer", "status": "current", "label": "Robotics Engineer", "blurb": "Brings AI to robots: perception, control and ROS", "keywords": "robotics ros control perception embedded", "jds": 226, "popularRank": 20 },
-  { "id": "graph_ai_engineer", "status": "current", "label": "Graph AI Engineer", "blurb": "Builds graph neural networks and knowledge-graph systems", "keywords": "graph gnn knowledge graph networkx", "jds": 23, "popularRank": 35 },
-  { "id": "ai_infrastructure_engineer", "status": "current", "label": "AI Infrastructure Engineer", "blurb": "Runs GPU clusters, distributed training and model serving", "keywords": "infrastructure gpu distributed serving cloud kubernetes", "jds": 301, "popularRank": 15 },
-  { "id": "ai_evaluation_safety_engineer", "status": "current", "label": "AI Evaluation & Safety Engineer", "blurb": "Tests models for quality, bias, robustness and safety", "keywords": "evaluation safety alignment red teaming benchmarks", "jds": 175, "popularRank": 30 },
-  { "id": "edge_federated_ai_engineer", "status": "current", "label": "Edge & Federated AI Engineer", "blurb": "Runs AI on devices and trains models privately across them", "keywords": "edge on-device tinyml federated privacy mobile", "jds": 43, "popularRank": 33 },
-  { "id": "ai_researcher", "status": "current", "label": "AI Research Engineer / Applied AI Scientist", "blurb": "Turns research ideas into experiments, papers and prototypes", "keywords": "research papers experiments scientist", "jds": 1300, "popularRank": 16 },
-  { "id": "software_engineer", "status": "listed", "label": "Software Engineer", "blurb": "Designs, builds and maintains software systems and products", "keywords": "swe sde developer programming dsa algorithms coding", "jds": 18830, "popularRank": 1 },
-  { "id": "qa_test_engineer", "status": "listed", "label": "QA / Test Engineer", "blurb": "Tests software with manual and automated suites to ship reliable releases", "keywords": "qa testing automation selenium playwright sdet quality", "jds": 14146, "popularRank": 36 },
-  { "id": "frontend_developer", "status": "listed", "label": "Frontend Developer", "blurb": "Builds fast, accessible web interfaces with modern JavaScript frameworks", "keywords": "frontend react angular vue javascript typescript html css ui web", "jds": 13568, "popularRank": 9 },
-  { "id": "backend_developer", "status": "listed", "label": "Backend Developer", "blurb": "Builds APIs, services and databases that power applications", "keywords": "backend api server node django spring microservices rest", "jds": 13310, "popularRank": 8 },
-  { "id": "data_engineer", "status": "listed", "label": "Data Engineer", "blurb": "Builds data pipelines, warehouses and ETL that teams rely on", "keywords": "data pipelines etl spark airflow sql warehouse kafka", "jds": 12912, "popularRank": 12 },
-  { "id": "full_stack_developer", "status": "listed", "label": "Full Stack Developer", "blurb": "Builds complete web apps across frontend, backend and database", "keywords": "full stack mern mean react node web developer", "jds": 11259, "popularRank": 6 },
-  { "id": "mobile_developer", "status": "listed", "label": "Mobile App Developer", "blurb": "Builds Android and iOS apps, native or cross-platform", "keywords": "mobile android ios kotlin swift flutter react native app", "jds": 8696, "popularRank": 13 },
-  { "id": "devops_cloud_engineer", "status": "listed", "label": "DevOps / Cloud Engineer", "blurb": "Automates builds, deployments and cloud infrastructure", "keywords": "devops cloud aws azure gcp ci/cd terraform docker kubernetes sre", "jds": 8458, "popularRank": 10 },
-  { "id": "java_developer", "status": "listed", "label": "Java Developer", "blurb": "Builds enterprise applications and services in Java and Spring", "keywords": "java spring boot hibernate j2ee microservices", "jds": 6603, "popularRank": 25 },
-  { "id": "dotnet_developer", "status": "listed", "label": ".NET Developer", "blurb": "Builds applications and APIs with C# and the .NET platform", "keywords": "dotnet .net c# asp.net core azure", "jds": 4994, "popularRank": 39 },
-  { "id": "python_developer", "status": "listed", "label": "Python Developer", "blurb": "Builds applications, APIs and automation in Python", "keywords": "python django flask fastapi scripting automation", "jds": 4835, "popularRank": 24 },
-  { "id": "engineering_manager", "status": "listed", "label": "Engineering Lead / Manager", "blurb": "Leads engineering teams, technical direction and delivery", "keywords": "tech lead engineering manager team lead leadership", "jds": 2488, "popularRank": 38 },
-  { "id": "embedded_firmware_engineer", "status": "listed", "label": "Embedded / Firmware Engineer", "blurb": "Programs microcontrollers and devices close to the hardware", "keywords": "embedded firmware c c++ microcontroller rtos iot hardware", "jds": 2100, "popularRank": 26 },
-  { "id": "platform_infrastructure_engineer", "status": "listed", "label": "Platform / Infrastructure Engineer", "blurb": "Builds the internal platforms and infrastructure developers ship on", "keywords": "platform infrastructure sre reliability linux kubernetes", "jds": 2034, "popularRank": 23 },
-  { "id": "cyber_security_engineer", "status": "listed", "label": "Cyber Security Engineer", "blurb": "Protects systems through security engineering, testing and response", "keywords": "security cybersecurity infosec pentest soc appsec network ethical hacking", "jds": 1698, "popularRank": 11 },
-  { "id": "distributed_systems_engineer", "status": "listed", "label": "Systems / Distributed Systems Engineer", "blurb": "Builds scalable, fault-tolerant distributed and low-level systems", "keywords": "distributed systems scalability c++ go rust concurrency", "jds": 1294, "popularRank": 17 },
-  { "id": "database_administrator", "status": "listed", "label": "Database Administrator", "blurb": "Runs, tunes and secures production databases", "keywords": "dba database sql oracle postgresql mysql administration", "jds": 1057, "popularRank": 40 },
-  { "id": "data_architect", "status": "listed", "label": "Data Architect", "blurb": "Designs data models, platforms and governance for organisations", "keywords": "data architecture modelling lakehouse governance", "jds": 681, "popularRank": 37 },
-  { "id": "salesforce_developer", "status": "listed", "label": "Salesforce Developer", "blurb": "Builds and customises Salesforce apps with Apex and Lightning", "keywords": "salesforce apex lightning crm admin", "jds": 657, "popularRank": 41 },
-  { "id": "servicenow_developer", "status": "listed", "label": "ServiceNow Developer", "blurb": "Builds workflows and apps on the ServiceNow platform", "keywords": "servicenow itsm workflow glide", "jds": 131, "popularRank": 42 },
-  { "id": "prompt_engineer", "status": "listed", "label": "Prompt Engineer", "blurb": "Designs and tests prompts that get reliable results from LLMs", "keywords": "prompt engineering llm chatgpt prompts", "jds": 30, "popularRank": 43 },
-  { "id": "forward_deployed_engineer", "status": "listed", "label": "Forward Deployed Engineer", "blurb": "Embeds with customers to build, integrate and ship production software", "keywords": "forward deployed fde customer integration deployment software engineering", "jds": 1007, "popularRank": 27 },
-  { "id": "ai_engineer", "status": "listed", "label": "AI Engineer", "blurb": "Builds AI features into products using models, APIs and data", "keywords": "ai engineer ai/ml engineer artificial intelligence llm api integration", "jds": 5789, "popularRank": 2 },
-  { "id": "ai_product_founder", "status": "retired", "label": "AI Product Builder", "blurb": "Build AI products", "keywords": "" },
-  { "id": "still_exploring", "status": "retired", "label": "Still exploring", "blurb": "Help me choose", "keywords": "" }
- ]
+  "registryVersion": "2026-11-30.2",
+  "note": "The one list of career role ids and labels. Read by src/lib/onboarding/catalog.ts (web) and worker/intelligence/frameworks.py (worker). Ids are stable storage keys: never rename one; retire it instead. status: current = offered with a full framework; listed = offered without a framework yet (engine reports it as unsupported); retired = stored only. jds = job descriptions in the market dataset (evidence/analytics only). popularRank = curated onboarding display order (1 first), used until real selection analytics exist.",
+  "roles": [
+    {
+      "id": "ml_engineer",
+      "status": "current",
+      "label": "ML Engineer",
+      "blurb": "Builds, trains and ships machine learning models into products",
+      "keywords": "machine learning ml models training deployment scikit-learn",
+      "jds": 3271,
+      "popularRank": 5
+    },
+    {
+      "id": "data_scientist",
+      "status": "current",
+      "label": "Data Scientist",
+      "blurb": "Analyses data, runs experiments and builds predictive models",
+      "keywords": "analytics statistics sql pandas insights",
+      "jds": 10190,
+      "popularRank": 7
+    },
+    {
+      "id": "deep_learning_engineer",
+      "status": "current",
+      "label": "Deep Learning Engineer",
+      "blurb": "Designs and trains neural networks with PyTorch or TensorFlow",
+      "keywords": "neural networks pytorch tensorflow cuda",
+      "jds": 115,
+      "popularRank": 21
+    },
+    {
+      "id": "generative_ai_engineer",
+      "status": "current",
+      "label": "Generative AI Engineer",
+      "blurb": "Works with generative models, RAG, generation pipelines and model integration",
+      "keywords": "genai rag diffusion embeddings generation",
+      "jds": 740,
+      "popularRank": 3
+    },
+    {
+      "id": "llm_application_engineer",
+      "status": "current",
+      "label": "LLM Application Engineer",
+      "blurb": "Builds LLM-powered apps: APIs, tools and orchestration",
+      "keywords": "llm apps rag chatbots langchain api prompt tools",
+      "jds": 20,
+      "popularRank": 29
+    },
+    {
+      "id": "llm_model_engineer",
+      "status": "current",
+      "label": "LLM Model Engineer",
+      "blurb": "Trains, fine-tunes, optimises and serves language models",
+      "keywords": "fine-tuning pretraining lora quantization inference",
+      "jds": 80,
+      "popularRank": 22
+    },
+    {
+      "id": "mlops_engineer",
+      "status": "current",
+      "label": "MLOps Engineer",
+      "blurb": "Deploys, monitors and runs ML pipelines reliably",
+      "keywords": "deployment monitoring docker kubernetes ci/cd mlflow",
+      "jds": 358,
+      "popularRank": 14
+    },
+    {
+      "id": "llmops_engineer",
+      "status": "current",
+      "label": "LLMOps Engineer",
+      "blurb": "Deploys LLMs and owns evaluation, observability and reliability",
+      "keywords": "llm deployment evaluation observability tracing",
+      "jds": 5,
+      "popularRank": 34
+    },
+    {
+      "id": "ai_agent_engineer",
+      "status": "current",
+      "label": "AI Agent Engineer",
+      "blurb": "Builds agent workflows: tool use, planning and orchestration",
+      "keywords": "agents agentic tools planning multi-agent langgraph",
+      "jds": 646,
+      "popularRank": 4
+    },
+    {
+      "id": "nlp_engineer",
+      "status": "current",
+      "label": "Natural Language Processing (NLP) Engineer",
+      "blurb": "Builds systems that understand and generate text",
+      "keywords": "nlp language text transformers hugging face",
+      "jds": 283,
+      "popularRank": 19
+    },
+    {
+      "id": "computer_vision_engineer",
+      "status": "current",
+      "label": "Computer Vision Engineer",
+      "blurb": "Builds models for images and video",
+      "keywords": "cv vision images video opencv detection",
+      "jds": 443,
+      "popularRank": 18
+    },
+    {
+      "id": "multimodal_ai_engineer",
+      "status": "current",
+      "label": "Multimodal AI Engineer",
+      "blurb": "Builds models that combine text, images, audio and video",
+      "keywords": "multimodal vision-language vlm clip",
+      "jds": 86,
+      "popularRank": 28
+    },
+    {
+      "id": "speech_ai_engineer",
+      "status": "current",
+      "label": "Speech AI Engineer",
+      "blurb": "Builds speech recognition, synthesis and voice systems",
+      "keywords": "speech asr tts voice audio whisper",
+      "jds": 76,
+      "popularRank": 32
+    },
+    {
+      "id": "rl_engineer",
+      "status": "current",
+      "label": "Reinforcement Learning Engineer",
+      "blurb": "Trains agents that learn from rewards and environments",
+      "keywords": "rl reinforcement rewards policy gym",
+      "jds": 46,
+      "popularRank": 31
+    },
+    {
+      "id": "robotics_ai_engineer",
+      "status": "current",
+      "label": "Robotics Engineer",
+      "blurb": "Brings AI to robots: perception, control and ROS",
+      "keywords": "robotics ros control perception embedded",
+      "jds": 226,
+      "popularRank": 20
+    },
+    {
+      "id": "graph_ai_engineer",
+      "status": "current",
+      "label": "Graph AI Engineer",
+      "blurb": "Builds graph neural networks and knowledge-graph systems",
+      "keywords": "graph gnn knowledge graph networkx",
+      "jds": 23,
+      "popularRank": 35
+    },
+    {
+      "id": "ai_infrastructure_engineer",
+      "status": "current",
+      "label": "AI Infrastructure Engineer",
+      "blurb": "Runs GPU clusters, distributed training and model serving",
+      "keywords": "infrastructure gpu distributed serving cloud kubernetes",
+      "jds": 301,
+      "popularRank": 15
+    },
+    {
+      "id": "ai_evaluation_safety_engineer",
+      "status": "current",
+      "label": "AI Evaluation & Safety Engineer",
+      "blurb": "Tests models for quality, bias, robustness and safety",
+      "keywords": "evaluation safety alignment red teaming benchmarks",
+      "jds": 175,
+      "popularRank": 30
+    },
+    {
+      "id": "edge_federated_ai_engineer",
+      "status": "current",
+      "label": "Edge & Federated AI Engineer",
+      "blurb": "Runs AI on devices and trains models privately across them",
+      "keywords": "edge on-device tinyml federated privacy mobile",
+      "jds": 43,
+      "popularRank": 33
+    },
+    {
+      "id": "ai_researcher",
+      "status": "current",
+      "label": "AI Research Engineer / Applied AI Scientist",
+      "blurb": "Turns research ideas into experiments, papers and prototypes",
+      "keywords": "research papers experiments scientist",
+      "jds": 1300,
+      "popularRank": 16
+    },
+    {
+      "id": "software_engineer",
+      "status": "current",
+      "label": "Software Engineer",
+      "blurb": "Designs, builds and maintains software systems and products",
+      "keywords": "swe sde developer programming dsa algorithms coding",
+      "jds": 18830,
+      "popularRank": 1
+    },
+    {
+      "id": "qa_test_engineer",
+      "status": "current",
+      "label": "QA / Test Engineer",
+      "blurb": "Tests software with manual and automated suites to ship reliable releases",
+      "keywords": "qa testing automation selenium playwright sdet quality",
+      "jds": 14146,
+      "popularRank": 36
+    },
+    {
+      "id": "frontend_developer",
+      "status": "current",
+      "label": "Frontend Developer",
+      "blurb": "Builds fast, accessible web interfaces with modern JavaScript frameworks",
+      "keywords": "frontend react angular vue javascript typescript html css ui web",
+      "jds": 13568,
+      "popularRank": 9
+    },
+    {
+      "id": "backend_developer",
+      "status": "current",
+      "label": "Backend Developer",
+      "blurb": "Builds APIs, services and databases that power applications",
+      "keywords": "backend api server node django spring microservices rest",
+      "jds": 13310,
+      "popularRank": 8
+    },
+    {
+      "id": "data_engineer",
+      "status": "current",
+      "label": "Data Engineer",
+      "blurb": "Builds data pipelines, warehouses and ETL that teams rely on",
+      "keywords": "data pipelines etl spark airflow sql warehouse kafka",
+      "jds": 12912,
+      "popularRank": 12
+    },
+    {
+      "id": "full_stack_developer",
+      "status": "current",
+      "label": "Full Stack Developer",
+      "blurb": "Builds complete web apps across frontend, backend and database",
+      "keywords": "full stack mern mean react node web developer",
+      "jds": 11259,
+      "popularRank": 6
+    },
+    {
+      "id": "mobile_developer",
+      "status": "current",
+      "label": "Mobile App Developer",
+      "blurb": "Builds Android and iOS apps, native or cross-platform",
+      "keywords": "mobile android ios kotlin swift flutter react native app",
+      "jds": 8696,
+      "popularRank": 13
+    },
+    {
+      "id": "devops_cloud_engineer",
+      "status": "current",
+      "label": "DevOps / Cloud Engineer",
+      "blurb": "Automates builds, deployments and cloud infrastructure",
+      "keywords": "devops cloud aws azure gcp ci/cd terraform docker kubernetes sre",
+      "jds": 8458,
+      "popularRank": 10
+    },
+    {
+      "id": "java_developer",
+      "status": "current",
+      "label": "Java Developer",
+      "blurb": "Builds enterprise applications and services in Java and Spring",
+      "keywords": "java spring boot hibernate j2ee microservices",
+      "jds": 6603,
+      "popularRank": 25
+    },
+    {
+      "id": "dotnet_developer",
+      "status": "current",
+      "label": ".NET Developer",
+      "blurb": "Builds applications and APIs with C# and the .NET platform",
+      "keywords": "dotnet .net c# asp.net core azure",
+      "jds": 4994,
+      "popularRank": 39
+    },
+    {
+      "id": "python_developer",
+      "status": "current",
+      "label": "Python Developer",
+      "blurb": "Builds applications, APIs and automation in Python",
+      "keywords": "python django flask fastapi scripting automation",
+      "jds": 4835,
+      "popularRank": 24
+    },
+    {
+      "id": "engineering_manager",
+      "status": "current",
+      "label": "Engineering Lead / Manager",
+      "blurb": "Leads engineering teams, technical direction and delivery",
+      "keywords": "tech lead engineering manager team lead leadership",
+      "jds": 2488,
+      "popularRank": 38
+    },
+    {
+      "id": "embedded_firmware_engineer",
+      "status": "current",
+      "label": "Embedded / Firmware Engineer",
+      "blurb": "Programs microcontrollers and devices close to the hardware",
+      "keywords": "embedded firmware c c++ microcontroller rtos iot hardware",
+      "jds": 2100,
+      "popularRank": 26
+    },
+    {
+      "id": "platform_infrastructure_engineer",
+      "status": "current",
+      "label": "Platform / Infrastructure Engineer",
+      "blurb": "Builds the internal platforms and infrastructure developers ship on",
+      "keywords": "platform infrastructure sre reliability linux kubernetes",
+      "jds": 2034,
+      "popularRank": 23
+    },
+    {
+      "id": "cyber_security_engineer",
+      "status": "current",
+      "label": "Cyber Security Engineer",
+      "blurb": "Protects systems through security engineering, testing and response",
+      "keywords": "security cybersecurity infosec pentest soc appsec network ethical hacking",
+      "jds": 1698,
+      "popularRank": 11
+    },
+    {
+      "id": "distributed_systems_engineer",
+      "status": "current",
+      "label": "Systems / Distributed Systems Engineer",
+      "blurb": "Builds scalable, fault-tolerant distributed and low-level systems",
+      "keywords": "distributed systems scalability c++ go rust concurrency",
+      "jds": 1294,
+      "popularRank": 17
+    },
+    {
+      "id": "database_administrator",
+      "status": "current",
+      "label": "Database Administrator",
+      "blurb": "Runs, tunes and secures production databases",
+      "keywords": "dba database sql oracle postgresql mysql administration",
+      "jds": 1057,
+      "popularRank": 40
+    },
+    {
+      "id": "data_architect",
+      "status": "current",
+      "label": "Data Architect",
+      "blurb": "Designs data models, platforms and governance for organisations",
+      "keywords": "data architecture modelling lakehouse governance",
+      "jds": 681,
+      "popularRank": 37
+    },
+    {
+      "id": "salesforce_developer",
+      "status": "current",
+      "label": "Salesforce Developer",
+      "blurb": "Builds and customises Salesforce apps with Apex and Lightning",
+      "keywords": "salesforce apex lightning crm admin",
+      "jds": 657,
+      "popularRank": 41
+    },
+    {
+      "id": "servicenow_developer",
+      "status": "current",
+      "label": "ServiceNow Developer",
+      "blurb": "Builds workflows and apps on the ServiceNow platform",
+      "keywords": "servicenow itsm workflow glide",
+      "jds": 131,
+      "popularRank": 42
+    },
+    {
+      "id": "prompt_engineer",
+      "status": "current",
+      "label": "Prompt Engineer",
+      "blurb": "Designs and tests prompts that get reliable results from LLMs",
+      "keywords": "prompt engineering llm chatgpt prompts",
+      "jds": 30,
+      "popularRank": 43
+    },
+    {
+      "id": "forward_deployed_engineer",
+      "status": "current",
+      "label": "Forward Deployed Engineer",
+      "blurb": "Embeds with customers to build, integrate and ship production software",
+      "keywords": "forward deployed fde customer integration deployment software engineering",
+      "jds": 1007,
+      "popularRank": 27
+    },
+    {
+      "id": "ai_engineer",
+      "status": "current",
+      "label": "AI Engineer",
+      "blurb": "Builds AI features into products using models, APIs and data",
+      "keywords": "ai engineer ai/ml engineer artificial intelligence llm api integration",
+      "jds": 5789,
+      "popularRank": 2
+    },
+    {
+      "id": "ai_product_founder",
+      "status": "retired",
+      "label": "AI Product Builder",
+      "blurb": "Build AI products",
+      "keywords": ""
+    },
+    {
+      "id": "still_exploring",
+      "status": "retired",
+      "label": "Still exploring",
+      "blurb": "Help me choose",
+      "keywords": ""
+    }
+  ]
 }

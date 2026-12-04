@@ -331,7 +331,12 @@ function SkillGapsCard({ intelligence, role, roleIndex, onRole }: { intelligence
       ) : (
         <>
           <RolePicker roles={intelligence.roles} index={roleIndex} onChange={onRole} />
-          <p className="mb-2 text-[11px] text-muted-foreground">Requirements your work doesn&apos;t show at the expected level yet, highest priority first. Hover a status for what it means.</p>
+          <p className="mb-2 text-[11px] text-muted-foreground">
+            Requirements your work doesn&apos;t show at the expected level yet, highest priority first. Hover a status for what it means.
+            {role.framework?.marketBasis?.used && (
+              <> Based on {role.framework.marketBasis.jds.toLocaleString("en-IN")} job descriptions from {role.framework.marketBasis.companies.toLocaleString("en-IN")} companies.</>
+            )}
+          </p>
           <ul className="grid grid-cols-1 gap-x-4 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-4">
             {open.slice(0, 8).map((row) => (
               <GapRow key={row.skill} row={row} />

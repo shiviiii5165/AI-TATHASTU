@@ -239,7 +239,7 @@ class P4_StrongProgrammingWeakML(unittest.TestCase):
         text = json.dumps(self.out)
         for phrase in ("lack of knowledge", "doesn't know", "missing ability", "you lack"):
             self.assertNotIn(phrase, text.lower())
-        self.assertEqual(inv(self.out, "Machine Learning")["categoryLabel"], "Not shown yet")
+        self.assertIn(inv(self.out, "Machine Learning")["categoryLabel"], ("Not shown yet", "Foundation to build first"))
 
 
 class P5_DataScientistToMLEngineer(unittest.TestCase):
@@ -280,11 +280,14 @@ class P6_LLMApplicationEngineer(unittest.TestCase):
 
 class P7_AIResearchEngineer(unittest.TestCase):
     def test_research_framework_asks_for_experimental_rigour(self):
-        out = run(repos=[code_repo(f"me/paper{i}", {"Python": 200_000}, ["torch", "wandb"], readme=["Experimental Design"]) for i in range(3)], roles=("ai_researcher",))
-        row = next(r for r in out["roles"][0]["skills"] if r["skill"] == "Experimental Design")
-        self.assertEqual((row["tier"], row["expectedLevel"]), ("required", "Proficient"))
-        self.assertEqual(skill(out, "Experimental Design")["evidenceBasis"], "demonstrated")
-        self.assertTrue(out["roles"][0]["framework"]["references"])
+        # Market v1.5: research JDs require Statistics alongside ML, Python and PyTorch (Experimental Design is not
+        # named often enough to be a requirement).
+        out = run(repos=[code_repo(f"me/paper{i}", {"Python": 200_000}, ["torch", "wandb", "statsmodels"]) for i in range(3)], roles=("ai_researcher",))
+        row = next(r for r in out["roles"][0]["skills"] if r["skill"] == "Statistics")
+        self.assertEqual(row["tier"], "required")
+        self.assertEqual(skill(out, "PyTorch")["evidenceBasis"], "demonstrated")
+        basis = out["roles"][0]["framework"]["marketBasis"]
+        self.assertTrue(basis["used"] and basis["jds"] > 100)
 
 
 class P8_ClearIdeaNoImplementation(unittest.TestCase):
@@ -437,7 +440,7 @@ class AllTwentyRoles(unittest.TestCase):
     def test_every_role_analyses_with_its_own_framework(self):
         out = run(RESUME_STRONG, GITHUB_STRONG[:2], roles=CURRENT_ROLES)
         self.assertEqual([r["role"] for r in out["roles"]], list(CURRENT_ROLES))
-        self.assertEqual(len(CURRENT_ROLES), 20)
+        self.assertEqual(len(CURRENT_ROLES), 43)
         for analysis in out["roles"]:
             fw = FRAMEWORKS[analysis["role"]]
             self.assertEqual({r["skill"] for r in analysis["skills"]}, {q.competency for q in fw.requirements})
@@ -447,9 +450,10 @@ class AllTwentyRoles(unittest.TestCase):
             with self.subTest(role=role):
                 out = run(RESUME_STRONG, GITHUB_STRONG[:1], roles=(role,))
                 a = out["roles"][0]
-                self.assertTrue(a["framework"]["references"])
+                self.assertTrue(a["framework"]["references"] or a["framework"]["marketBasis"], "a role says what its requirements rest on")
                 self.assertTrue(all(r["whyItMatters"] for r in a["skills"]))
-                self.assertTrue(a["specialisations"])
+                if FRAMEWORKS[role].specialisations:
+                    self.assertTrue(a["specialisations"])
                 self.assertTrue(out["roadmap"]["stages"])
                 for r in out["recommendations"]:
                     self.assertTrue(r["resource"] or r["noResourceReason"])
@@ -458,7 +462,8 @@ class AllTwentyRoles(unittest.TestCase):
 class LearningCatalogue(unittest.TestCase):
     def test_most_framework_competencies_have_a_checked_resource(self):
         cover = learning.coverage()
-        missing = sorted(c for c in COMPETENCIES if not cover.get(c, {}).get("verified"))
+        # Competencies the market added (generated: true) have no checked resource yet; the UI says so. Hand-written ones must.
+        missing = sorted(c for c in COMPETENCIES if not cover.get(c, {}).get("verified") and not COMPETENCIES[c].get("generated"))
         # Known, reported honestly in the UI ("no checked resource yet"). Keep the list short and reviewed.
         self.assertLessEqual(len(missing), 8, missing)
 

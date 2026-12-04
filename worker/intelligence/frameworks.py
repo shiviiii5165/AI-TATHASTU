@@ -3,7 +3,10 @@
 Data lives in intelligence/frameworks/ so it can be reviewed and updated without touching engine code:
   career_roles.json      every role id the product can store (current + retired), with its label. The web app
                          reads the same file (src/lib/onboarding/catalog.ts), so there is one list.
-  role_frameworks.json   versioned competency frameworks: shared competency definitions (with prerequisites and
+  role_frameworks.json   since 2026.12-market.5, each role's required/supporting list is generated from the job-market
+                         profiles (market/<role>.v*.json) by scripts/framework_market_v5.py; re-run it after a new market
+                         version. Hand-written parts kept: levels, definitions, tracks, roles with too few JDs.
+                         Versioned competency frameworks: shared competency definitions (with prerequisites and
                          behavioural level criteria) plus, per role, which competencies are required, supporting or
                          part of a named specialisation track, the expected level, the evidence each needs and why
                          the role needs it. Public references that informed each role are listed with URLs.
@@ -73,6 +76,8 @@ class RoleFramework:
     specialisations: Tuple[Dict[str, str], ...] = ()
     references: Tuple[str, ...] = ()
     specialisation_requirements: Tuple[Requirement, ...] = ()
+    # Where the requirements came from when job-market data decided them (version, jds, companies, used, reason).
+    market_basis: Optional[Dict[str, Any]] = None
 
 
 def _load(name: str) -> Dict[str, Any]:
@@ -119,6 +124,7 @@ def _build() -> Dict[str, RoleFramework]:
             practical_capabilities=tuple(f.get("practicalCapabilities", [])),
             specialisations=tuple(f.get("specialisations", [])), references=tuple(f.get("references", [])),
             specialisation_requirements=tuple(r for r in reqs if r.tier == "specialisation"),
+            market_basis=f.get("marketBasis"),
         )
     return out
 

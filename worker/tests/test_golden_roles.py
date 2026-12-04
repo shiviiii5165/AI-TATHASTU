@@ -179,7 +179,8 @@ class OntologyAndMethod(unittest.TestCase):
         for role in CURRENT_ROLES:
             with self.subTest(role=role):
                 a = g.analysis(run(role, "advanced_practical"), role)
-                self.assertGreaterEqual(len(a["domains"]), 3)
+                # Market-derived CSE roles can be narrower (a Salesforce developer: platform plus web).
+                self.assertGreaterEqual(len(a["domains"]), 3 if FRAMEWORKS[role].references else 2)
                 self.assertTrue(all(r["domain"] for r in a["skills"]))
                 self.assertEqual(sum(d["total"] for d in a["domains"]), len(a["skills"]))
 

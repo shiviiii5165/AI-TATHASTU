@@ -163,6 +163,8 @@ export type RoleAnalysis = {
     practicalCapabilities?: string[];
     projectContext?: string | null;
     references?: FrameworkReference[];
+    /** Framework 2026.12-market.5+: the job-market profile the requirements were derived from. */
+    marketBasis?: { version: string; jds: number; companies: number; generatedAt?: string; used: boolean; reason?: string } | null;
   };
   alignment?: RoleAlignment;
   alignmentScore?: AlignmentScore | null;

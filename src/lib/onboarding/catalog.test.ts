@@ -7,7 +7,7 @@ import { CAREER_ROLES, CAREER_ROLE_IDS, FRAMEWORK_CAREER_ROLES, RETIRED_CAREER_R
 
 describe("career direction catalog", () => {
   it("offers the 20 framework AI roles plus the listed CSE roles, each with a description", () => {
-    expect(FRAMEWORK_CAREER_ROLES).toHaveLength(20);
+    expect(FRAMEWORK_CAREER_ROLES).toHaveLength(43);
     expect(CAREER_ROLES).toHaveLength(43);
     expect(new Set(CAREER_ROLES.map((r) => r.id)).size).toBe(43);
     expect(CAREER_ROLE_IDS).not.toContain("data_business_analyst");
@@ -39,7 +39,7 @@ describe("career direction catalog", () => {
       expect(frameworks.roles[r.id].status).toBe("current");
     }
     for (const r of RETIRED_CAREER_ROLES) expect(CAREER_ROLES.map((c) => c.id)).not.toContain(r.id);
-    expect(frameworks.status).toBe("draft_unreviewed");
+    expect(frameworks.status).toBe("market_derived_unreviewed");
   });
 
   it("searches across labels, descriptions and keywords", () => {

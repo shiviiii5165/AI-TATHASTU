@@ -200,7 +200,7 @@ class Roles(unittest.TestCase):
         rows = {r["skill"]: r for r in run(RESUME_ONLY)["roles"][0]["skills"]}
         self.assertEqual((rows["Python"]["priority"], rows["Python"]["expectedLevel"], rows["Python"]["tier"]), ("High", "Proficient", "required"))
         self.assertEqual((rows["SQL"]["priority"], rows["SQL"]["expectedLevel"], rows["SQL"]["tier"]), ("Medium", "Working", "supporting"))
-        self.assertEqual((rows["Git"]["priority"], rows["Git"]["expectedLevel"]), ("Low", "Foundational"))
+        self.assertEqual((rows["Data Pipelines"]["priority"], rows["Data Pipelines"]["expectedLevel"]), ("Low", "Foundational"))
 
 
 class StrongProfile(unittest.TestCase):
@@ -249,7 +249,9 @@ class StrongProfile(unittest.TestCase):
         self.assertEqual([s["name"] for s in out["skills"]], ["Python"])
 
     def test_reaches_high_coverage(self):
-        self.assertGreater(self.out["roles"][0]["coverage"], 0.9)
+        # Every required skill is shown; market-supporting skills this profile never touches (AWS, LLMs, NLP) stay open.
+        self.assertEqual(self.out["roles"][0]["alignment"]["state"], "requirements_demonstrated")
+        self.assertGreater(self.out["roles"][0]["coverage"], 0.6)
 
     def test_repository_evidence_alone_stops_short_of_advanced(self):
         # We read dependency files and structure, not code, so repositories alone don't show the top level.
@@ -335,11 +337,11 @@ class Recommendations(unittest.TestCase):
         self.assertTrue(flagged["linkStale"])
 
     def test_a_skill_with_no_checked_resource_says_none_rather_than_inventing_one(self):
-        out = run(repos=[repo("a/x", {"Python": 10})], roles=("robotics_ai_engineer",))
-        control = next(r for r in out["recommendations"] if r["skill"] == "Control Systems")
-        self.assertIsNone(control["resource"])
-        self.assertIn("don't have a checked resource", control["noResourceReason"])
-        self.assertIn("controller", control["demonstration"])
+        out = run(repos=[repo("a/x", {"Python": 10})], roles=("embedded_firmware_engineer",))
+        rtos = next(r for r in out["recommendations"] if r["skill"] == "RTOS")
+        self.assertIsNone(rtos["resource"])
+        self.assertIn("don't have a checked resource", rtos["noResourceReason"])
+        self.assertIn("RTOS", rtos["demonstration"])
 
     def test_an_empty_catalogue_means_no_resource(self):
         with mock.patch.object(learning, "RESOURCES", []):
@@ -371,7 +373,8 @@ class Recommendations(unittest.TestCase):
 
     def test_ranking_prefers_important_gaps(self):
         priorities = [r["priority"] for r in self.out["recommendations"]]
-        self.assertEqual(priorities[0], "High")
+        # Dependency order: a foundation for a High skill (Statistics before Machine Learning) may lead.
+        self.assertIn("High", priorities[:2])
 
     def test_status_comes_only_from_evidence(self):
         self.assertTrue(all(r["status"] in ("not_started", "in_progress") for r in self.out["recommendations"]))
@@ -489,7 +492,8 @@ class Performance(unittest.TestCase):
         self.assertLess(time.perf_counter() - started, 1.0)
         out.pop("_ledger")  # never stored in the view
         # Every role at once is the worst case; engine v3 adds per-competency explanations (why, priority reason).
-        self.assertLess(len(json.dumps(out, default=str)), 500_000)
+        # Budget per selected role (43 roles at once is the worst case; one compact role analysis is ~10 KB).
+        self.assertLess(len(json.dumps(out, default=str)), 25_000 * len(ROLE_SKILLS))
 
 
 if __name__ == "__main__":

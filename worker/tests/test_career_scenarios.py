@@ -100,9 +100,9 @@ class C_ResumeWithProjects(unittest.TestCase):
         self.assertNotEqual(self.out["roles"][0]["alignment"]["state"], "requirements_demonstrated")
 
     def test_supporting_competencies_accept_described_work(self):
-        out = run(project("p1", "A", ["Git"]) + project("p2", "B", ["Git"]))
-        self.assertEqual(row(out, "Git")["state"], "met")  # supporting, Foundational, described accepted
-        self.assertEqual(row(out, "Git")["tier"], "supporting")
+        out = run(project("p1", "A", ["Data Pipelines"]) + project("p2", "B", ["Data Pipelines"]))
+        self.assertEqual(row(out, "Data Pipelines")["state"], "met")  # supporting, Foundational, described accepted
+        self.assertEqual(row(out, "Data Pipelines")["tier"], "supporting")
 
 
 class D_VerifiedProjectsAndGithub(unittest.TestCase):
