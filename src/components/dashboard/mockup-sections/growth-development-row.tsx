@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowRight, BookOpen, Brain, Code2, Cpu, Database, ExternalLink, GraduationCap, Layers, Network, Shield, Sliders, Sparkles, Workflow } from "lucide-react";
+import { ArrowRight, BookOpen, ExternalLink, GraduationCap, Sliders, Target } from "lucide-react";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 
+import { SkillIcon, SkillIconTile } from "@/components/dashboard/skill-icon";
 import { roleLabel } from "@/components/dashboard/widgets/labels";
 import { EVIDENCE_BASIS, LEVEL_STEPS, basisLine, evidenceBasisOf, levelStep, openRows, primaryAnalysis } from "@/lib/dashboard/intelligence";
 import { expectsText, needsShort, stateText } from "@/lib/dashboard/plain-language";
@@ -42,19 +43,6 @@ const LEVEL_BADGE: Record<string, string> = {
   Foundational: "bg-orange-50 text-orange-700 dark:bg-orange-500/15 dark:text-orange-300",
 };
 
-/** An icon for a skill or gap from its name: a hint at the area, never a claim about the user. */
-function SkillIcon({ name, className }: { name: string; className: string }) {
-  const n = name.toLowerCase();
-  if (/llm|language model|prompt|rag|retrieval|agent|generative|evaluation/.test(n)) return <Sparkles aria-hidden className={className} />;
-  if (/sql|postgres|mongo|redis|database|vector/.test(n)) return <Database aria-hidden className={className} />;
-  if (/docker|kubernetes|ci\/cd|mlops|mlflow|deploy|terraform|aws|cloud|linux|airflow/.test(n)) return <Workflow aria-hidden className={className} />;
-  if (/cuda|gpu|tensorrt|onnx|edge|device|quantization|distributed/.test(n)) return <Cpu aria-hidden className={className} />;
-  if (/safety|privacy|security/.test(n)) return <Shield aria-hidden className={className} />;
-  if (/learning|neural|vision|speech|nlp|language|graph|deep|statistics|probability|algebra/.test(n)) return <Brain aria-hidden className={className} />;
-  if (/react|next|html|css|typescript|javascript/.test(n)) return <Layers aria-hidden className={className} />;
-  return <Code2 aria-hidden className={className} />;
-}
-
 function Card({ icon, iconClass, title, href, linkLabel, children, footer }: { icon: ReactNode; iconClass: string; title: string; href: string; linkLabel: string; children: ReactNode; footer?: ReactNode }) {
   return (
     <section className="flex h-full xl:min-h-72 flex-col rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-2xs sm:p-5">
@@ -63,7 +51,7 @@ function Card({ icon, iconClass, title, href, linkLabel, children, footer }: { i
           <div className={`flex size-7 shrink-0 items-center justify-center rounded-lg ${iconClass}`}>{icon}</div>
           <h2 className="font-sans text-sm font-bold leading-tight text-foreground">{title}</h2>
         </div>
-        <Link href={href} className="inline-flex shrink-0 items-center whitespace-nowrap gap-1 rounded-full px-2 py-0.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/10">
+        <Link href={href} className="inline-flex min-h-8 shrink-0 items-center whitespace-nowrap gap-1 rounded-full px-2.5 text-xs font-semibold text-primary transition-colors hover:bg-primary/10">
           <span>{linkLabel}</span>
           <ArrowRight aria-hidden className="size-3" />
         </Link>
@@ -91,16 +79,24 @@ function Empty({ title, body, href, action }: { title: string; body: string; hre
 const UPDATING = { title: "Being updated", body: "This is recalculated from your evidence the next time your profile is processed." };
 
 /**
- * Skill proficiency and learning paths. Skill Gaps sits with the Career Roadmap in the career-development
- * section (dashboard-view.tsx), as <SkillGaps />.
+ * Skill Proficiency (what the student has) and Skill Gaps (what the goal still needs): two separate cards side by
+ * side from lg, stacked below it. Learning Paths is its own row (<LearningPaths />).
  */
 export function GrowthDevelopmentRow({ intelligence }: { intelligence?: IntelligenceDoc }) {
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-      <SkillProficiencyCard intelligence={intelligence} />
-      <LearningPathsCard intelligence={intelligence} />
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
+      <div className="lg:col-span-7">
+        <SkillProficiencyCard intelligence={intelligence} />
+      </div>
+      <div className="lg:col-span-5">
+        <SkillGaps intelligence={intelligence} />
+      </div>
     </div>
   );
+}
+
+export function LearningPaths({ intelligence }: { intelligence?: IntelligenceDoc }) {
+  return <LearningPathsCard intelligence={intelligence} />;
 }
 
 /** Skill Gaps for the user's chosen goal(s), with its own goal picker. */
@@ -128,8 +124,8 @@ export function SkillRow({ skill, index, expectedLevel, met }: { skill: EngineSk
   const label = `${skill.name}: ${filled ? skill.level : "not assessed"}${expected ? `, expected ${expectedLevel}` : ""}. ${EVIDENCE_BASIS[basis].explain}`;
   return (
     <li className="flex items-start gap-2.5" data-skill={skill.name}>
-      <span aria-hidden className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md ${p.chip}`}>
-        <SkillIcon name={skill.name} className="size-3.5" />
+      <span className="mt-0.5">
+        <SkillIconTile name={skill.name} size="sm" />
       </span>
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2 text-xs">
@@ -194,7 +190,17 @@ function SkillProficiencyCard({ intelligence }: { intelligence?: IntelligenceDoc
   const footer = !intelligence || skills.length === 0
     ? undefined
     : showGoal
-      ? `${required.filter((r) => r.state === "met").length} of ${required.length} required skills meet the level ${roleLabel(analysis!.role)} expects. The outlined step marks that level.`
+      ? (
+          <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+            <span>
+              <span className="font-semibold text-foreground">{required.filter((r) => r.state === "met").length}/{required.length}</span> required skills at goal level
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span aria-hidden className="h-1.5 w-4 rounded-full outline outline-1 outline-offset-1 outline-foreground/40" />
+              Goal level
+            </span>
+          </span>
+        )
       : [
           basisCounts.demonstrated || basisCounts.assessed ? `${(basisCounts.demonstrated ?? 0) + (basisCounts.assessed ?? 0)} shown in code or assessed` : null,
           basisCounts.repository_mention || basisCounts.described ? `${(basisCounts.repository_mention ?? 0) + (basisCounts.described ?? 0)} named or described only` : null,
@@ -245,7 +251,7 @@ function SkillProficiencyCard({ intelligence }: { intelligence?: IntelligenceDoc
 // ─── Skill Gaps ─────────────────────────────────────────────────────────────
 
 function RolePicker({ roles, index, onChange }: { roles: RoleAnalysis[]; index: number; onChange: (i: number) => void }) {
-  if (roles.length < 2) return <p className="mb-2 truncate text-[11px] text-muted-foreground">For {roles[0] ? roleLabel(roles[0].role) : ""}</p>;
+  if (roles.length < 2) return null; // the market line names the single goal
   return (
     <label className="mb-2 block text-[11px] text-muted-foreground">
       <span className="sr-only">Career goal</span>
@@ -264,55 +270,118 @@ function RolePicker({ roles, index, onChange }: { roles: RoleAnalysis[]; index: 
   );
 }
 
+const STATE_DOT: Record<string, string> = {
+  green: "bg-emerald-500",
+  blue: "bg-blue-500",
+  orange: "bg-amber-500",
+  grey: "bg-slate-400",
+};
+
+/** One compact tile: name and priority, the engine's status with current → goal level, and the engine's own next step. */
 function GapRow({ row }: { row: RoleSkillRow }) {
-  const p = paletteFor(row.skill);
+  const state = stateText(row);
+  const levels = row.proficiency !== null && row.proficiency !== undefined ? `${row.level} → ${row.expectedLevel}` : `Goal: ${row.expectedLevel}`;
+  const next = row.action ?? needsShort(row.expectedLevel);
   return (
-    <li className="-mx-1.5 flex items-start gap-2.5 rounded-lg px-1.5 py-1.5 transition-colors duration-150 hover:bg-muted/60">
-      <span aria-hidden className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg ${p.chip}`}>
-        <SkillIcon name={row.skill} className="size-3.5" />
-      </span>
+    <li className="flex items-start gap-3 rounded-xl border border-border/70 bg-background/40 p-2.5 transition-colors duration-150 hover:border-border hover:bg-muted/40" data-gap={row.skill}>
+      <SkillIconTile name={row.skill} />
       <div className="min-w-0 flex-1">
-        <div className="flex items-start justify-between gap-2">
-          <p className="min-w-0 truncate text-xs font-semibold text-foreground" title={row.skill}>
+        <div className="flex items-center justify-between gap-2">
+          <p className="min-w-0 truncate text-[13px] font-semibold leading-5 text-foreground" title={row.skill}>
             {row.skill}
           </p>
-          <span className={`shrink-0 rounded-full px-1.5 py-px text-[10px] font-semibold ring-1 ${PRIORITY_CLASS[row.priority]}`}>{row.priority}</span>
+          <span className={`shrink-0 rounded-full px-2 py-px text-[10px] font-semibold uppercase tracking-wide ring-1 ${PRIORITY_CLASS[row.priority]}`}>{row.priority}</span>
         </div>
-        <p className="mt-0.5 text-[11px] text-muted-foreground" title={stateText(row).sentence}>
-          <span className="font-medium text-foreground/80">{stateText(row).label}</span>
-          {row.proficiency !== null ? ` · now ${row.level}` : ""}
+        <p className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-1.5 text-[11px] leading-4 text-muted-foreground">
+          <span aria-hidden className={`size-1.5 shrink-0 rounded-full ${STATE_DOT[state.tone]}`} />
+          <span className="font-medium text-foreground/85">{state.label}</span>
+          <span className="whitespace-nowrap" title={expectsText("This role", row.expectedLevel)}>
+            <span aria-hidden>· </span>
+            {levels}
+          </span>
         </p>
-        <p className="truncate text-[11px] text-muted-foreground" title={expectsText("This role", row.expectedLevel)}>
-          {needsShort(row.expectedLevel)}
-        </p>
+        <p className="mt-1 line-clamp-2 text-[11px] leading-4 text-foreground/70">{next}</p>
       </div>
     </li>
   );
 }
 
-function gapFooter(role: RoleAnalysis): string {
-  const c = role.categoryCounts;
-  if (!c) {
-    return `${role.counts.met} of ${role.skills.length} meet the expected level · ${role.counts.underdeveloped} need more practice · ${role.counts.unverified + role.counts.inferred + role.counts.missing + role.counts.not_assessed} without work examples yet`;
+/** Summary buckets. Every skill for the goal lands in exactly one, so the parts always add up to the total. */
+const BUCKETS = [
+  { key: "meets", label: (n: number) => `${n} at goal` },
+  { key: "practice", label: (n: number) => `${n} need${n === 1 ? "s" : ""} practice` },
+  { key: "proof", label: (n: number) => `${n} need${n === 1 ? "s" : ""} project proof` },
+  { key: "possibly", label: (n: number) => `${n} possibly relevant` },
+  { key: "unshown", label: (n: number) => `${n} not yet shown` },
+] as const;
+type Bucket = (typeof BUCKETS)[number]["key"];
+
+export function gapBucket(row: Pick<RoleSkillRow, "state" | "category">): Bucket {
+  switch (row.category ?? row.state) {
+    case "meets": case "met": return "meets";
+    case "needs_practice": case "underdeveloped": return "practice";
+    case "proof_needed": case "unverified": return "proof";
+    case "possibly": case "inferred": return "possibly";
+    default: return "unshown"; // foundation, not_shown, missing, not_assessed
   }
-  return [
-    `${c.meets} of ${role.skills.length} meet the expected level`,
-    c.needs_practice ? `${c.needs_practice} need more practice` : null,
-    c.proof_needed ? `${c.proof_needed} need practical proof` : null,
-    c.foundation + c.not_shown ? `${c.foundation + c.not_shown} not shown yet` : null,
-  ].filter(Boolean).join(" · ");
+}
+
+export function gapSummary(role: Pick<RoleAnalysis, "skills">): { total: number; parts: { key: Bucket; count: number; text: string }[] } {
+  const counts = Object.fromEntries(BUCKETS.map((b) => [b.key, 0])) as Record<Bucket, number>;
+  for (const row of role.skills) counts[gapBucket(row)] += 1;
+  return { total: role.skills.length, parts: BUCKETS.filter((b) => counts[b.key] > 0).map((b) => ({ key: b.key, count: counts[b.key], text: b.label(counts[b.key]) })) };
+}
+
+const BUCKET_DOT: Record<Bucket, string> = { meets: "bg-emerald-500", practice: "bg-blue-500", proof: "bg-amber-500", possibly: "bg-slate-400", unshown: "bg-rose-400" };
+
+function GapFooter({ role }: { role: RoleAnalysis }) {
+  const { total, parts } = gapSummary(role);
+  return (
+    <div>
+      <div className="mb-2 flex h-1.5 overflow-hidden rounded-full bg-muted" role="img" aria-label={`${total} skills for this goal: ${parts.map((p) => p.text).join(", ")}`}>
+        {parts.map((p) => (
+          <span key={p.key} className={BUCKET_DOT[p.key]} style={{ width: `${(p.count / total) * 100}%` }} />
+        ))}
+      </div>
+      <ul className="flex flex-wrap gap-x-3 gap-y-1">
+        {parts.map((p) => (
+          <li key={p.key} className="inline-flex items-center gap-1.5">
+            <span aria-hidden className={`size-1.5 rounded-full ${BUCKET_DOT[p.key]}`} />
+            {p.text}
+          </li>
+        ))}
+        <li className="ml-auto font-medium text-foreground/80">{total} skills</li>
+      </ul>
+    </div>
+  );
+}
+
+const PREVIEW = 5;
+
+/** "ML Engineer market demand · 3,288 JDs · 1,925 companies": the selected role's own profile, exact counts. */
+export function marketLineText(role: Pick<RoleAnalysis, "role" | "framework">, named = true): string | null {
+  const m = role.framework?.marketBasis;
+  const name = roleLabel(role.role);
+  if (!m?.used) return named ? `For ${name}` : null;
+  return `${named ? `${name} market demand` : "Market demand"} · ${m.jds.toLocaleString("en-IN")} JDs · ${m.companies.toLocaleString("en-IN")} ${m.companies === 1 ? "company" : "companies"}`;
+}
+
+/** Names the goal only when there's no goal picker above it already showing the name. */
+function MarketLine({ role, named }: { role: RoleAnalysis; named: boolean }) {
+  const text = marketLineText(role, named);
+  return text ? <p className="mb-2.5 text-[11px] font-medium leading-4 text-muted-foreground">{text}</p> : null;
 }
 
 function SkillGapsCard({ intelligence, role, roleIndex, onRole }: { intelligence?: IntelligenceDoc; role?: RoleAnalysis; roleIndex: number; onRole: (i: number) => void }) {
   const open = role ? openRows(role) : [];
   return (
     <Card
-      icon={<Network aria-hidden className="size-4" />}
-      iconClass="bg-fuchsia-50 text-fuchsia-600 dark:bg-fuchsia-500/15 dark:text-fuchsia-300"
+      icon={<Target aria-hidden className="size-4" />}
+      iconClass="bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-300"
       title="Skill Gaps"
       href="/skills#gap-inventory"
       linkLabel="View all"
-      footer={role?.assessed ? gapFooter(role) : undefined}
+      footer={role?.assessed ? <GapFooter role={role} /> : undefined}
     >
       {!intelligence ? (
         <Empty {...UPDATING} />
@@ -331,20 +400,16 @@ function SkillGapsCard({ intelligence, role, roleIndex, onRole }: { intelligence
       ) : (
         <>
           <RolePicker roles={intelligence.roles} index={roleIndex} onChange={onRole} />
-          <p className="mb-2 text-[11px] text-muted-foreground">
-            Requirements your work doesn&apos;t show at the expected level yet, highest priority first. Hover a status for what it means.
-            {role.framework?.marketBasis?.used && (
-              <> Based on {role.framework.marketBasis.jds.toLocaleString("en-IN")} job descriptions from {role.framework.marketBasis.companies.toLocaleString("en-IN")} companies.</>
-            )}
-          </p>
-          <ul className="grid grid-cols-1 gap-x-4 gap-y-0.5 sm:grid-cols-2 xl:grid-cols-4">
-            {open.slice(0, 8).map((row) => (
+          <MarketLine role={role} named={intelligence.roles.length < 2} />
+          <ul className="space-y-2">
+            {open.slice(0, PREVIEW).map((row) => (
               <GapRow key={row.skill} row={row} />
             ))}
           </ul>
-          {open.length > 8 && (
-            <Link href="/skills#gap-inventory" className="mt-1.5 text-[11px] font-semibold text-primary hover:underline">
-              See all {open.length} for this goal
+          {open.length > PREVIEW && (
+            <Link href="/skills#gap-inventory" className="mt-2 inline-flex min-h-8 items-center gap-1 self-start text-xs font-semibold text-primary hover:underline">
+              {open.length - PREVIEW} more gap{open.length - PREVIEW === 1 ? "" : "s"}
+              <ArrowRight aria-hidden className="size-3" />
             </Link>
           )}
         </>
@@ -383,7 +448,7 @@ function LearningPathsCard({ intelligence }: { intelligence?: IntelligenceDoc })
       ) : recommendations.length === 0 ? (
         <Empty title="No recommendations yet" body={intelligence.hasEvidenceBase ? "They appear when your evidence shows a gap that learning can close. Skills you've listed but not shown need proof, not another course." : "Add evidence first, so these fit you."} />
       ) : (
-        <ul className="space-y-2">
+        <ul className="grid grid-cols-1 gap-2 md:grid-cols-3">
           {recommendations.slice(0, 3).map((r, i) => {
             const p = paletteFor(r.skill);
             const levels = levelWindowText(r.resource?.levelWindow);

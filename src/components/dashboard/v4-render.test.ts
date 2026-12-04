@@ -16,7 +16,7 @@ vi.mock("@/app/(dashboard)/dashboard/intent-actions", () => ({ saveProjectIntent
 // never by hand.
 const intel = JSON.parse(readFileSync(path.resolve(__dirname, "__fixtures__/intelligence-v4.json"), "utf8")) as IntelligenceDoc;
 
-const { GrowthDevelopmentRow, SkillGaps } = await import("./mockup-sections/growth-development-row");
+const { GrowthDevelopmentRow, LearningPaths, SkillGaps, gapSummary, marketLineText } = await import("./mockup-sections/growth-development-row");
 const { CareerRoadmap } = await import("./mockup-sections/career-roadmap");
 const { ProjectIntentCard } = await import("./mockup-sections/project-intent-card");
 const { SkillGapsWidget } = await import("./widgets/skill-gaps-widget");
@@ -32,11 +32,43 @@ describe("dashboard intelligence components on an engine v4 document", () => {
     expect(html).toContain("For ML Engineer");
     expect(html).toMatch(/goal: (Working|Proficient)|meets goal/);
     expect(html).not.toMatch(/>\d{1,3}%</);
-    expect(html).toContain("required skills meet the level");
+    expect(html).toContain("required skills at goal level");
+    expect(html).not.toContain("The outlined step marks");
+  });
+
+  it("Skill Proficiency and Skill Gaps are two separate cards side by side, with gaps as a short vertical list", () => {
+    const html = render(GrowthDevelopmentRow, { intelligence: intel });
+    expect(html.match(/<section /g)?.length).toBe(2);
+    expect(html.indexOf("Skill Proficiency")).toBeLessThan(html.indexOf("Skill Gaps"));
+    expect(html).toContain("lg:col-span-7");
+    expect(html).not.toContain("xl:grid-cols-4");
+    expect((html.match(/data-gap=/g) ?? []).length).toBeLessThanOrEqual(5);
+    expect(html).not.toMatch(/Hover a status/);
+  });
+
+  it("the gap summary puts every skill in exactly one bucket and adds up to the total", () => {
+    for (const role of intel.roles) {
+      const { total, parts } = gapSummary(role);
+      expect(total).toBe(role.skills.length);
+      expect(parts.reduce((n, p) => n + p.count, 0)).toBe(total);
+    }
+    const role = intel.roles[0];
+    const possibly = role.skills.filter((r) => (r.category ?? r.state) === "possibly" || r.state === "inferred").length;
+    const part = gapSummary(role).parts.find((p) => p.key === "possibly");
+    expect(part?.count ?? 0).toBe(possibly);
+  });
+
+  it("the market line uses the selected role's exact JD and company counts", () => {
+    const role = { ...intel.roles[0], framework: { ...intel.roles[0].framework!, marketBasis: { version: "v", jds: 3288, companies: 1925, used: true } } };
+    expect(marketLineText(role)).toBe("ML Engineer market demand · 3,288 JDs · 1,925 companies");
+    const other = { ...role, role: "data_analyst", framework: { ...role.framework, marketBasis: { version: "v", jds: 1201, companies: 1, used: true } } };
+    expect(marketLineText(other)).toMatch(/· 1,201 JDs · 1 company$/);
+    expect(marketLineText({ ...role, framework: { ...role.framework, marketBasis: null } })).toBe("For ML Engineer");
+    expect(marketLineText(role, false)).toBe("Market demand · 3,288 JDs · 1,925 companies");
   });
 
   it("Learning Paths explains each resource and never invents a duration", () => {
-    const html = render(GrowthDevelopmentRow, { intelligence: intel });
+    const html = render(LearningPaths, { intelligence: intel });
     const withResource = intel.recommendations.find((r) => r.resource);
     expect(withResource).toBeTruthy();
     expect(html).toContain(withResource!.resource!.title.replace(/&/g, "&amp;"));
