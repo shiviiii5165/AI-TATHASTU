@@ -37,7 +37,7 @@ describe("Skill Proficiency level steps", () => {
 
   it("shades the bar within one colour family, light to deep across the whole track", () => {
     const html = renderToStaticMarkup(createElement(SkillRow, { skill: skill("Python", 30, "Working"), index: 0 }));
-    expect(html).toMatch(/from-(\w+)-200 via-\1-400 to-\1-700/);
+    expect(html).toMatch(/from-(\w+)-400 via-\1-600 to-\1-800/);
     expect(html).toContain("width:200%"); // half-filled bar: its gradient spans the full track, so it stops mid-shade
   });
 

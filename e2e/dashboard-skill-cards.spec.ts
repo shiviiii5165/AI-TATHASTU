@@ -42,13 +42,14 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     await expect(gaps).not.toContainText(/\d+ more gaps?/);
     const tiles = gaps.locator("[data-gap]");
     expect(await tiles.count()).toBe(openRows(role).length);
-    // Every skill counted once: the footer's parts add up to the goal's skill count.
-    await expect(gaps).toContainText(`${role.skills.length} skills`);
-    const parts = await gaps.locator("ul").last().locator("li").allInnerTexts();
-    const sum = parts.slice(0, -1).reduce((n, t) => n + Number(t.match(/^\d+/)?.[0] ?? 0), 0);
-    expect(sum).toBe(role.skills.length);
+    // No summary bar or legend under the gaps.
+    await expect(gaps).not.toContainText(/\d+ at goal|not yet shown|\d+ skills$/);
     await expect(prof).not.toContainText("required skills at goal level");
     await expect(prof).not.toContainText(/meets goal|goal: /);
+    // Proficiency shows only skills with a level: every row has a filled bar, none sits at zero.
+    const rows = prof.locator("[data-skill]");
+    expect(await rows.count()).toBeGreaterThan(0);
+    expect(await rows.count()).toBe(await prof.locator('[data-testid="skill-bar-fill"]').count());
 
     const m = await page.evaluate(() => {
       const secs = ["Skill Proficiency", "Skill Gaps"].map((n) => [...document.querySelectorAll("section.rounded-2xl")].find((s) => s.querySelector("h2")?.textContent === n)!);

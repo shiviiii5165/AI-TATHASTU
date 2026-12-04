@@ -14,9 +14,9 @@ import type { EngineSkill, IntelligenceDoc, RoleAnalysis, RoleSkillRow } from "@
  * medium, light blue for low. The gradient is twice the tile's size and drifts slowly (background-position only).
  */
 const PRIORITY_TINT = {
-  High: "border-rose-200/80 from-rose-100/90 via-rose-50/40 to-rose-100/90 dark:border-rose-400/25 dark:from-rose-500/15 dark:via-rose-500/5 dark:to-rose-500/15",
-  Medium: "border-amber-200/80 from-amber-100/90 via-yellow-50/40 to-amber-100/90 dark:border-amber-400/25 dark:from-amber-500/15 dark:via-amber-500/5 dark:to-amber-500/15",
-  Low: "border-sky-200/80 from-sky-100/90 via-sky-50/40 to-sky-100/90 dark:border-sky-400/25 dark:from-sky-500/15 dark:via-sky-500/5 dark:to-sky-500/15",
+  High: "border-rose-300 from-rose-200/90 via-rose-100/70 to-rose-200/90 dark:border-rose-400/40 dark:from-rose-500/25 dark:via-rose-500/10 dark:to-rose-500/25",
+  Medium: "border-amber-300 from-amber-200/90 via-yellow-100/70 to-amber-200/90 dark:border-amber-400/40 dark:from-amber-500/25 dark:via-amber-500/10 dark:to-amber-500/25",
+  Low: "border-sky-300 from-sky-200/90 via-sky-100/70 to-sky-200/90 dark:border-sky-400/40 dark:from-sky-500/25 dark:via-sky-500/10 dark:to-sky-500/25",
 } as const;
 
 /**
@@ -26,13 +26,13 @@ const PRIORITY_TINT = {
 // `fill`: one colour family from light to deep. The gradient spans the whole track, so a low level shows only the light
 // shades and a full bar ends on the deepest one.
 const PALETTE = [
-  { fill: "from-violet-200 via-violet-400 to-violet-700", chip: "bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300", tint: "bg-violet-50/70 dark:bg-violet-500/10" },
-  { fill: "from-blue-200 via-blue-400 to-blue-700", chip: "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300", tint: "bg-blue-50/70 dark:bg-blue-500/10" },
-  { fill: "from-indigo-200 via-indigo-400 to-indigo-700", chip: "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300", tint: "bg-indigo-50/70 dark:bg-indigo-500/10" },
-  { fill: "from-purple-200 via-purple-400 to-purple-700", chip: "bg-purple-50 text-purple-600 dark:bg-purple-500/15 dark:text-purple-300", tint: "bg-purple-50/70 dark:bg-purple-500/10" },
-  { fill: "from-orange-200 via-orange-400 to-orange-700", chip: "bg-orange-50 text-orange-600 dark:bg-orange-500/15 dark:text-orange-300", tint: "bg-orange-50/70 dark:bg-orange-500/10" },
-  { fill: "from-teal-200 via-teal-400 to-teal-700", chip: "bg-teal-50 text-teal-600 dark:bg-teal-500/15 dark:text-teal-300", tint: "bg-emerald-50/70 dark:bg-emerald-500/10" },
-  { fill: "from-pink-200 via-pink-400 to-pink-700", chip: "bg-pink-50 text-pink-600 dark:bg-pink-500/15 dark:text-pink-300", tint: "bg-pink-50/70 dark:bg-pink-500/10" },
+  { fill: "from-violet-400 via-violet-600 to-violet-800", chip: "bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-300", tint: "bg-violet-50/70 dark:bg-violet-500/10" },
+  { fill: "from-blue-400 via-blue-600 to-blue-800", chip: "bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-300", tint: "bg-blue-50/70 dark:bg-blue-500/10" },
+  { fill: "from-indigo-400 via-indigo-600 to-indigo-800", chip: "bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300", tint: "bg-indigo-50/70 dark:bg-indigo-500/10" },
+  { fill: "from-purple-400 via-purple-600 to-purple-800", chip: "bg-purple-50 text-purple-600 dark:bg-purple-500/15 dark:text-purple-300", tint: "bg-purple-50/70 dark:bg-purple-500/10" },
+  { fill: "from-orange-400 via-orange-600 to-orange-800", chip: "bg-orange-50 text-orange-600 dark:bg-orange-500/15 dark:text-orange-300", tint: "bg-orange-50/70 dark:bg-orange-500/10" },
+  { fill: "from-teal-400 via-teal-600 to-teal-800", chip: "bg-teal-50 text-teal-600 dark:bg-teal-500/15 dark:text-teal-300", tint: "bg-emerald-50/70 dark:bg-emerald-500/10" },
+  { fill: "from-pink-400 via-pink-600 to-pink-800", chip: "bg-pink-50 text-pink-600 dark:bg-pink-500/15 dark:text-pink-300", tint: "bg-pink-50/70 dark:bg-pink-500/10" },
 ] as const;
 
 export function paletteIndex(name: string): number {
@@ -176,6 +176,10 @@ function SkillProficiencyCard({ intelligence }: { intelligence?: IntelligenceDoc
   const [view, setView] = useState<"goal" | "all">("goal");
   const showGoal = view === "goal" && Boolean(analysis);
   const goalRows = analysis ? [...analysis.skills].sort((a, b) => Number(a.tier === "supporting") - Number(b.tier === "supporting") || levelStep(b.level) - levelStep(a.level)) : [];
+  // Proficiency shows only what the student has: skills with an assessed level. A goal skill with no evidence yet has
+  // nothing to draw, and it's already listed under Skill Gaps with what to do next.
+  const goalHave = goalRows.map((r) => ({ row: r, skill: skillForRow(r, skills) })).filter((x) => filledSteps(x.skill) > 0);
+  const allHave = [...skills].filter((s) => filledSteps(s) > 0).sort((a, b) => levelStep(b.level) - levelStep(a.level));
   const basisCounts = skills.reduce<Record<string, number>>((acc, s) => ((acc[evidenceBasisOf(s)] = (acc[evidenceBasisOf(s)] ?? 0) + 1), acc), {});
   // The goal view has no footer: the bars speak for themselves. "All skills" keeps its short evidence summary.
   const footer = !intelligence || skills.length === 0 || showGoal
@@ -216,11 +220,19 @@ function SkillProficiencyCard({ intelligence }: { intelligence?: IntelligenceDoc
               ))}
             </div>
           )}
-          <ul className="space-y-4">
-            {showGoal
-              ? goalRows.slice(0, 7).map((r, i) => <SkillRow key={r.skill} skill={skillForRow(r, skills)} index={i} expectedLevel={r.expectedLevel} />)
-              : skills.slice(0, 7).map((s, i) => <SkillRow key={s.name} skill={s} index={i} />)}
-          </ul>
+          {(showGoal ? goalHave.length : allHave.length) === 0 ? (
+            <Empty
+              title={showGoal ? "None of this goal's skills show in your work yet" : "No assessed skills yet"}
+              body={showGoal ? "They're listed under Skill Gaps, with what to do for each." : "Levels come from your repositories and projects."}
+            />
+          ) : (
+            // Every skill with a level; a long list scrolls inside the card.
+            <ul className="-mr-2 max-h-[40rem] space-y-4 overflow-y-auto pr-2 [scrollbar-width:thin]">
+              {showGoal
+                ? goalHave.map(({ row, skill }, i) => <SkillRow key={row.skill} skill={skill} index={i} expectedLevel={row.expectedLevel} />)
+                : allHave.map((s, i) => <SkillRow key={s.name} skill={s} index={i} />)}
+            </ul>
+          )}
         </>
       )}
     </Card>
@@ -340,30 +352,6 @@ export function gapSummary(role: Pick<RoleAnalysis, "skills">): { total: number;
   return { total: role.skills.length, parts: BUCKETS.filter((b) => counts[b.key] > 0).map((b) => ({ key: b.key, count: counts[b.key], text: b.label(counts[b.key]) })) };
 }
 
-const BUCKET_DOT: Record<Bucket, string> = { meets: "bg-emerald-500", practice: "bg-blue-500", proof: "bg-amber-500", possibly: "bg-slate-400", unshown: "bg-rose-400" };
-
-function GapFooter({ role }: { role: RoleAnalysis }) {
-  const { total, parts } = gapSummary(role);
-  return (
-    <div>
-      <div className="mb-2 flex h-1.5 overflow-hidden rounded-full bg-muted" role="img" aria-label={`${total} skills for this goal: ${parts.map((p) => p.text).join(", ")}`}>
-        {parts.map((p) => (
-          <span key={p.key} className={BUCKET_DOT[p.key]} style={{ width: `${(p.count / total) * 100}%` }} />
-        ))}
-      </div>
-      <ul className="flex flex-wrap gap-x-3 gap-y-1">
-        {parts.map((p) => (
-          <li key={p.key} className="inline-flex items-center gap-1.5">
-            <span aria-hidden className={`size-1.5 rounded-full ${BUCKET_DOT[p.key]}`} />
-            {p.text}
-          </li>
-        ))}
-        <li className="ml-auto font-medium text-foreground/80">{total} skills</li>
-      </ul>
-    </div>
-  );
-}
-
 /** "ML Engineer market demand · 3,288 JDs · 1,925 companies": the selected role's own profile, exact counts. */
 export function marketLineText(role: Pick<RoleAnalysis, "role" | "framework">, named = true): string | null {
   const m = role.framework?.marketBasis;
@@ -381,7 +369,6 @@ function SkillGapsCard({ intelligence, role, roleIndex, onRole, fitParent }: { i
       title="Skill Gaps"
       href="/skills#gap-inventory"
       linkLabel="View all"
-      footer={role?.assessed ? <GapFooter role={role} /> : undefined}
       className={fitParent ? "lg:absolute lg:inset-0 xl:min-h-0" : ""}
     >
       {!intelligence ? (
