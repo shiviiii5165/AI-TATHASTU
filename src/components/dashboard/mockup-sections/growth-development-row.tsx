@@ -314,8 +314,8 @@ function GapRow({ row, index }: { row: RoleSkillRow; index: number }) {
       <div className="min-w-0 flex-1">
         <p className="truncate text-[15px] font-semibold leading-5 text-foreground" title={row.skill}>
           {row.skill}
-          <span className="sr-only">, {row.priority.toLowerCase()} priority</span>
         </p>
+        <span className="sr-only">{row.priority} priority</span>
         <p className="mt-1 flex min-w-0 items-center gap-2 text-[13px] font-medium leading-5 text-foreground/85" title={expectsText("This role", row.expectedLevel)}>
           <span aria-hidden className={`size-2 shrink-0 rounded-full ${STATE_DOT[state.tone]}`} />
           {headline}

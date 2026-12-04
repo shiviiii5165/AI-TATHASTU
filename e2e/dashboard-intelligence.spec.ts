@@ -110,6 +110,28 @@ test("skills are clustered by category, linked only by recorded edges, and expla
   await context.close();
 });
 
+test("a skill's evidence stays open while the mouse is over the graph or panel, and closes when it leaves", async ({ browser }) => {
+  const { context, page } = await setUp(browser, "Skills hover", 1280);
+  const card = page.getByTestId("skills-overview");
+  // No count line or legend any more.
+  await expect(card).not.toContainText(/\d+ verified ·|Size reflects recorded evidence|more on Skills/);
+  await card.getByRole("button", { name: /^LangChain:/ }).click();
+  const detail = card.getByRole("region", { name: "LangChain evidence" });
+  await expect(detail).toBeVisible();
+  // Moving from the circle down into the panel keeps it open.
+  const box = (await detail.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 8 });
+  await expect(detail).toBeVisible();
+  // Leaving the area closes it, with no click.
+  await page.mouse.move(5, 5, { steps: 8 });
+  await expect(detail).toBeHidden();
+  // The close button still works (touch and keyboard users).
+  await card.getByRole("button", { name: /^LangChain:/ }).click();
+  await card.getByRole("button", { name: "Close skill details" }).click();
+  await expect(detail).toBeHidden();
+  await context.close();
+});
+
 test("the roadmap shows the goal, alignment state, next milestone, journey, skill progress and one next action", async ({ browser }) => {
   const { context, page } = await setUp(browser, "Roadmap", 1280);
   const roadmap = page.getByTestId("career-roadmap");

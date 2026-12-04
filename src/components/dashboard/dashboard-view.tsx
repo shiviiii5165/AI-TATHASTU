@@ -109,10 +109,11 @@ export function DashboardView({
       {/* E. Journey and skills. Yora is available from the hero. */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Fits its content: not stretched to the row height (which left a tall empty card). */}
-        <div className="lg:col-span-6 lg:self-start">
+        <div className="lg:col-span-5 lg:self-start">
           <JourneyTimeline milestones={journeyMilestones} />
         </div>
-        <div className="lg:col-span-6 lg:self-start">
+        {/* The wider column: the network lays out at its real width, so more room means a larger graph. */}
+        <div className="lg:col-span-7 lg:self-start">
           <SkillsOverview skillGraph={intelligence?.graph} />
         </div>
       </div>

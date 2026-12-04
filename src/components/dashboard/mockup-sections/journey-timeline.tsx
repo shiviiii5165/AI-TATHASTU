@@ -38,14 +38,14 @@ export function JourneyTimeline({ milestones = [] }: { milestones?: JourneyMiles
     <section className="relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-2xs sm:p-5" data-testid="journey-timeline">
       <div className="relative flex items-center justify-between border-b border-border pb-3">
         <div className="flex items-center gap-2">
-          <div className="flex size-7 items-center justify-center rounded-lg bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300">
+          <div className="flex size-8 items-center justify-center rounded-lg bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-300">
             <Compass aria-hidden className="size-4" />
           </div>
-          <h2 className="font-sans text-sm font-bold text-foreground">Your Journey</h2>
+          <h2 className="font-sans text-base font-bold text-foreground">Your Journey</h2>
         </div>
-        <Link href="/profile" className="group inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
+        <Link href="/profile" className="group inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
           <span>View profile</span>
-          <ArrowRight aria-hidden className="size-3" />
+          <ArrowRight aria-hidden className="size-3.5" />
         </Link>
       </div>
 
@@ -93,7 +93,7 @@ export function JourneyTimeline({ milestones = [] }: { milestones?: JourneyMiles
 function UndatedGroup({ title, items, testId }: { title: string; items: JourneyMilestone[]; testId: string }) {
   return (
     <div className="relative mt-4 border-t border-border pt-3" data-testid={testId}>
-      <p className="mb-2 text-[11px] font-semibold text-muted-foreground">{title}</p>
+      <p className="mb-2 text-xs font-semibold text-muted-foreground">{title}</p>
       <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2" aria-label={title}>
         {items.map((item, i) => {
           const k = KIND_STYLE[item.kind];
@@ -104,10 +104,10 @@ function UndatedGroup({ title, items, testId }: { title: string; items: JourneyM
                 <Icon aria-hidden className="size-3.5" />
               </span>
               <span className="min-w-0">
-                <span className="block truncate text-xs font-semibold text-foreground" title={item.title}>
+                <span className="block truncate text-sm font-semibold text-foreground" title={item.title}>
                   {item.title}
                 </span>
-                <span className="block truncate text-[10px] text-muted-foreground" title={item.detail || k.label}>
+                <span className="block truncate text-xs text-muted-foreground" title={item.detail || k.label}>
                   {item.detail || k.label}
                 </span>
               </span>
@@ -125,12 +125,12 @@ function Milestone({ item, index, next, primary }: { item: JourneyMilestone; ind
   const d = journeyDelays(index);
 
   return (
-    <li className="relative grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-2 pb-4 last:pb-0" data-kind={item.kind} data-current={item.current || undefined} data-primary={primary || undefined}>
+    <li className="relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-2.5 pb-5 last:pb-0" data-kind={item.kind} data-current={item.current || undefined} data-primary={primary || undefined}>
       {next && (
         <span
           aria-hidden
           data-testid="journey-segment"
-          className="absolute left-[1.125rem] top-8 bottom-0 w-[2px] origin-top -translate-x-1/2 rounded-full opacity-60 motion-safe:animate-[journeySegment_var(--seg-ms)_ease-in_both] motion-reduce:animate-none"
+          className="absolute left-[1.25rem] top-9 bottom-0 w-[2px] origin-top -translate-x-1/2 rounded-full opacity-60 motion-safe:animate-[journeySegment_var(--seg-ms)_ease-in_both] motion-reduce:animate-none"
           style={{ background: `linear-gradient(to bottom, ${k.hex}, ${KIND_STYLE[next.kind].hex})`, animationDelay: `${d.segment}ms`, ["--seg-ms" as string]: `${SEGMENT_MS}ms` }}
         />
       )}
@@ -138,26 +138,26 @@ function Milestone({ item, index, next, primary }: { item: JourneyMilestone; ind
         <span
           data-testid="journey-node"
           style={{ animationDelay: `${d.node}ms`, background: primary ? k.hex : k.soft, color: primary ? "#fff" : k.hex, boxShadow: primary ? `0 0 0 4px ${k.soft}` : `inset 0 0 0 1.5px ${k.hex}55` }}
-          className={`relative z-10 flex items-center justify-center rounded-full ring-2 ring-card ${primary ? "size-8" : "size-7"} motion-safe:animate-[journeyNode_360ms_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none`}
+          className={`relative z-10 flex items-center justify-center rounded-full ring-2 ring-card ${primary ? "size-9" : "size-8"} motion-safe:animate-[journeyNode_360ms_cubic-bezier(0.22,1,0.36,1)_both] motion-reduce:animate-none`}
         >
-          <Icon aria-hidden className={primary ? "size-4" : "size-3.5"} />
+          <Icon aria-hidden className={primary ? "size-[18px]" : "size-4"} />
         </span>
       </div>
 
       <div
         style={{ animationDelay: `${d.text}ms`, ...(primary ? { background: `${k.soft}66`, borderColor: `${k.hex}55` } : {}) }}
-        className={`min-w-0 motion-safe:animate-[journeyText_320ms_ease-out_both] motion-reduce:animate-none ${primary ? "rounded-xl border px-2.5 py-2" : "pt-1"}`}
+        className={`min-w-0 motion-safe:animate-[journeyText_320ms_ease-out_both] motion-reduce:animate-none ${primary ? "rounded-xl border px-3 py-2.5" : "pt-1"}`}
       >
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-          <span className={`rounded px-1.5 py-px text-[10px] font-semibold ${k.chip}`}>{k.label}</span>
-          {!primary && item.current && <span className="text-[10px] font-medium text-muted-foreground">Ongoing</span>}
-          <span className="ml-auto shrink-0 text-[11px] tabular-nums text-muted-foreground">{item.when ?? (item.current ? "Ongoing" : "")}</span>
+          <span className={`rounded px-1.5 py-px text-[11px] font-semibold ${k.chip}`}>{k.label}</span>
+          {!primary && item.current && <span className="text-xs font-medium text-muted-foreground">Ongoing</span>}
+          <span className="ml-auto shrink-0 text-xs tabular-nums text-muted-foreground">{item.when ?? (item.current ? "Ongoing" : "")}</span>
         </div>
-        <p className={`mt-0.5 truncate font-semibold text-foreground ${primary ? "text-sm" : "text-xs"}`} title={item.title}>
+        <p className={`mt-1 truncate font-semibold text-foreground ${primary ? "text-base" : "text-sm"}`} title={item.title}>
           {item.title}
         </p>
         {item.detail && (
-          <p className="truncate text-[11px] text-muted-foreground" title={item.detail}>
+          <p className="truncate text-[13px] text-muted-foreground" title={item.detail}>
             {item.detail}
           </p>
         )}

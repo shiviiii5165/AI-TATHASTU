@@ -83,8 +83,6 @@ export function SkillsOverview({ skillGraph, maxNodes = MAX_NODES, fullView = fa
     return s;
   }, [focusId, edges]);
 
-  const counts = useMemo(() => ({ verified: nodes.filter((n) => n.status === "verified").length, claimed: nodes.filter((n) => n.status === "claimed").length, inferred: nodes.filter((n) => n.status === "inferred").length }), [nodes]);
-  const more = skillGraph ? Math.max(0, skillGraph.totalSkills - nodes.length) : 0;
 
   // Laid out at the real pixel width, so labels stay 11px on every screen.
   const box = useRef<HTMLDivElement>(null);
@@ -124,14 +122,14 @@ export function SkillsOverview({ skillGraph, maxNodes = MAX_NODES, fullView = fa
     <section className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card p-4 text-card-foreground shadow-2xs sm:p-5" data-testid={fullView ? "skill-graph" : "skills-overview"}>
       <div className="relative flex flex-wrap items-center justify-between gap-x-2 gap-y-2 border-b border-border pb-3">
         <div className="flex min-w-0 items-center gap-2">
-          <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-300">
+          <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-cyan-50 text-cyan-600 dark:bg-cyan-500/15 dark:text-cyan-300">
             <Network aria-hidden className="size-4" />
           </div>
-          <h2 className="whitespace-nowrap font-sans text-sm font-bold text-foreground">{fullView ? "Skill graph" : "Skills Intelligence"}</h2>
+          <h2 className="whitespace-nowrap font-sans text-base font-bold text-foreground">{fullView ? "Skill graph" : "Skills Intelligence"}</h2>
         </div>
-        <div className="flex items-center gap-2 whitespace-nowrap">
+        <div className="flex items-center gap-2.5 whitespace-nowrap">
           {nodes.length > 0 && (
-            <div role="group" aria-label="View" className="flex rounded-lg border border-border p-0.5 text-[11px] font-semibold">
+            <div role="group" aria-label="View" className="flex rounded-lg border border-border p-0.5 text-xs font-semibold">
               {(["network", "list"] as const).map((v) => (
                 <button
                   key={v}
@@ -147,9 +145,9 @@ export function SkillsOverview({ skillGraph, maxNodes = MAX_NODES, fullView = fa
             </div>
           )}
           {!fullView && (
-            <Link href="/skills" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
+            <Link href="/skills" className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
               <span>Full graph</span>
-              <ArrowRight aria-hidden className="size-3" />
+              <ArrowRight aria-hidden className="size-3.5" />
             </Link>
           )}
         </div>
@@ -174,18 +172,13 @@ export function SkillsOverview({ skillGraph, maxNodes = MAX_NODES, fullView = fa
         <>
           {mixTotal > 0 && (
             <div className="relative mt-3">
-              <div className="flex items-baseline justify-between gap-2">
-                <p className="text-[11px] font-semibold text-foreground">Evidence behind these skills</p>
-                <p className="text-[11px] tabular-nums text-muted-foreground">
-                  {counts.verified} {fullView ? "demonstrated" : "verified"} · {counts.claimed} claimed · {counts.inferred} suggested
-                </p>
-              </div>
-              <div className="mt-1.5 flex h-1.5 w-full gap-0.5 overflow-hidden rounded-full" role="img" aria-label={`Evidence: ${mix.map((m) => `${m.count} from ${evidenceKind(m.kind).label}`).join(", ")}`}>
+              <p className="text-[13px] font-semibold text-foreground">Evidence behind these skills</p>
+              <div className="mt-1.5 flex h-2 w-full gap-0.5 overflow-hidden rounded-full" role="img" aria-label={`Evidence: ${mix.map((m) => `${m.count} from ${evidenceKind(m.kind).label}`).join(", ")}`}>
                 {mix.map((m) => (
                   <span key={m.kind} className="h-full first:rounded-l-full last:rounded-r-full opacity-80" style={{ width: `${(m.count / mixTotal) * 100}%`, background: evidenceKind(m.kind).hex }} title={`${evidenceKind(m.kind).label}: ${m.count}`} />
                 ))}
               </div>
-              <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[10px] text-muted-foreground">
+              <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
                 {mix.map((m) => (
                   <span key={m.kind} className="flex items-center gap-1">
                     <span aria-hidden className="size-1.5 rounded-full" style={{ background: evidenceKind(m.kind).hex }} />
@@ -196,6 +189,14 @@ export function SkillsOverview({ skillGraph, maxNodes = MAX_NODES, fullView = fa
             </div>
           )}
 
+          {/* The skill and its evidence panel stay open while the mouse is over this area, and close on their own
+              when it leaves. Touch and pen have no "leave", so the close button and Escape still work everywhere. */}
+          <div
+            data-testid="skill-explore"
+            onPointerLeave={(e) => {
+              if (e.pointerType === "mouse" && selectedId) setSelectedId(null);
+            }}
+          >
           {view === "network" ? (
             <div
               ref={box}
@@ -261,22 +262,6 @@ export function SkillsOverview({ skillGraph, maxNodes = MAX_NODES, fullView = fa
               <SkillDetail node={selected} accent={colours.get(selected.id)} related={related} onSelect={(id) => setSelectedId(id)} onClose={close} fullView={fullView} labels={labels} />
             ) : null}
           </div>
-
-          <div className="relative mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-border pt-2 text-[10px] text-muted-foreground">
-            <span className="flex items-center gap-1">
-              <svg aria-hidden width="12" height="12"><circle cx="6" cy="6" r="5" fill="#7c3aed" /></svg>
-              {labels.verified}
-            </span>
-            <span className="flex items-center gap-1">
-              <svg aria-hidden width="12" height="12"><circle cx="6" cy="6" r="5" fill="#7c3aed" fillOpacity="0.8" /><circle cx="6" cy="6" r="3" fill="none" stroke="#fff" strokeWidth="0.9" strokeDasharray="1.5 1.2" /></svg>
-              {fullView ? labels.claimed : "Claimed"}
-            </span>
-            <span className="flex items-center gap-1">
-              <svg aria-hidden width="12" height="12"><circle cx="6" cy="6" r="5" fill="#fff" stroke="#7c3aed" strokeWidth="1.2" strokeDasharray="2 1.5" /></svg>
-              Suggested
-            </span>
-            <span>Size reflects recorded evidence; colour tells skills apart.</span>
-            {more > 0 && <span className="ml-auto">{fullView ? `${more} more in the lists below` : `${more} more on Skills`}</span>}
           </div>
         </>
       )}
@@ -454,14 +439,14 @@ function SkillDetail({ node, accent, related, onSelect, onClose, fullView = fals
   const groups = groupEvidence(node.evidence);
   const Icon = node.status === "verified" ? BadgeCheck : node.status === "claimed" ? MessageSquareQuote : Lightbulb;
   return (
-    <div role="region" aria-label={`${node.name} evidence`} className="mt-3 rounded-xl border border-border p-3 motion-safe:animate-in motion-safe:fade-in" style={{ background: `${meta.tint}${meta.alpha}` }}>
+    <div role="region" aria-label={`${node.name} evidence`} className="mt-3 rounded-xl border border-border p-4 motion-safe:animate-in motion-safe:fade-in" style={{ background: `${meta.tint}${meta.alpha}` }}>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h3 className="flex items-center gap-1.5 truncate text-sm font-bold text-foreground">
+          <h3 className="flex items-center gap-1.5 truncate text-base font-bold text-foreground">
             <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: meta.hex }} />
             {node.name}
           </h3>
-          <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-muted-foreground">
+          <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[13px] text-muted-foreground">
             <Icon aria-hidden className="size-3" />
             {labels[node.status]} · {meta.label}
           </p>
@@ -471,11 +456,11 @@ function SkillDetail({ node, accent, related, onSelect, onClose, fullView = fals
         </button>
       </div>
 
-      <p className="mt-2 text-[11px] leading-relaxed text-foreground">{whyIdentified(node)}</p>
+      <p className="mt-2 text-[13px] leading-relaxed text-foreground">{whyIdentified(node)}</p>
 
       {node.proficiency !== null ? (
-        <div className="mt-2">
-          <div className="flex justify-between text-[10px] text-muted-foreground">
+        <div className="mt-2.5">
+          <div className="flex justify-between text-xs text-muted-foreground">
             <span>
               Proficiency: <span className="font-semibold text-foreground">{node.level}</span>
             </span>
@@ -486,18 +471,18 @@ function SkillDetail({ node, accent, related, onSelect, onClose, fullView = fals
           </div>
         </div>
       ) : (
-        <p className="mt-2 text-[10px] text-muted-foreground">No proficiency shown: there isn&apos;t enough independent evidence to score it.</p>
+        <p className="mt-2 text-xs text-muted-foreground">No proficiency shown: there isn&apos;t enough independent evidence to score it.</p>
       )}
 
       {groups.length > 0 && (
         <div className="mt-2.5 space-y-1.5">
           {groups.map((g) => (
             <div key={g.kind}>
-              <p className="flex items-center gap-1 text-[10px] font-semibold text-foreground">
+              <p className="flex items-center gap-1 text-xs font-semibold text-foreground">
                 <span aria-hidden className="size-1.5 rounded-full" style={{ background: evidenceKind(g.kind).hex }} />
                 {evidenceKind(g.kind).label}
               </p>
-              <ul className="mt-0.5 space-y-0.5 pl-2.5 text-[11px] text-muted-foreground">
+              <ul className="mt-0.5 space-y-0.5 pl-2.5 text-[13px] text-muted-foreground">
                 {g.items.map((e, i) => (
                   <li key={i} className="flex min-w-0 items-center gap-1">
                     {e.ref && /^https?:\/\//.test(e.ref) ? (
@@ -511,7 +496,7 @@ function SkillDetail({ node, accent, related, onSelect, onClose, fullView = fals
                         {e.label}
                       </span>
                     )}
-                    {e.at && <span className="shrink-0 text-[10px] tabular-nums">· {e.at.slice(0, 7)}</span>}
+                    {e.at && <span className="shrink-0 text-xs tabular-nums">· {e.at.slice(0, 7)}</span>}
                   </li>
                 ))}
               </ul>
@@ -523,7 +508,7 @@ function SkillDetail({ node, accent, related, onSelect, onClose, fullView = fals
 
       {related.length > 0 && (
         <div className="mt-2.5">
-          <p className="text-[10px] font-semibold text-foreground">Connected skills</p>
+          <p className="text-xs font-semibold text-foreground">Connected skills</p>
           <ul className="mt-1 flex flex-wrap gap-1">
             {related.map((r) => {
               const label = RELATIONSHIP_LABEL[r.edge.relationship] ?? "Related";
@@ -535,7 +520,7 @@ function SkillDetail({ node, accent, related, onSelect, onClose, fullView = fals
                       type="button"
                       title={why}
                       onClick={() => onSelect(r.id)}
-                      className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${r.edge.basis === "evidence" ? "bg-card text-foreground ring-1 ring-border hover:bg-muted" : "border border-dashed border-border text-muted-foreground hover:text-foreground"}`}
+                      className={`rounded-md px-2 py-0.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${r.edge.basis === "evidence" ? "bg-card text-foreground ring-1 ring-border hover:bg-muted" : "border border-dashed border-border text-muted-foreground hover:text-foreground"}`}
                     >
                       {r.name}
                       <span className="sr-only">: {why}</span>
