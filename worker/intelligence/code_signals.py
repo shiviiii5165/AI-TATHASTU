@@ -118,7 +118,33 @@ PACKAGE_SKILLS: Dict[str, Tuple[str, ...]] = {
 PACKAGE_PREFIXES: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
     ("google-cloud-", ("Google Cloud",)), ("azure-", ("Azure",)), ("llama-index-", ("LlamaIndex", "Large Language Models")),
     ("langchain-", ("LangChain", "Large Language Models")), ("@langchain/", ("LangChain", "Large Language Models")), ("@aws-sdk/", ("AWS",)),
+    ("@ai-sdk/", ("Large Language Models",)),
 )
+# Specific packages that would otherwise match a prefix above.
+PACKAGE_SKILLS.update({
+    # A text chunker: splitting documents for retrieval. LangChain, but no language model is called through it.
+    "langchain-text-splitters": ("LangChain",), "@langchain/textsplitters": ("LangChain",),
+    "sentence-transformers": ("Embeddings", "Natural Language Processing"),
+})
+
+# Client SDKs for a hosted service: the code calls someone else's model or cloud API (upload a file to S3, send a prompt
+# to an LLM). That shows the student can integrate the service, not that they know it in depth, so on its own this
+# evidence stops at Working (career_engine._gates). Packages for building on the platform itself (sagemaker, langchain,
+# torch) are not clients.
+CLIENT_PACKAGES = {
+    "openai", "anthropic", "google-generativeai", "google-genai", "cohere", "mistralai", "groq", "litellm", "ollama",
+    "@anthropic-ai/sdk", "@google/generative-ai", "@google/genai", "ai",
+    # File storage only: uploading to a bucket is not cloud engineering. General SDKs (boto3, other @aws-sdk clients)
+    # automate infrastructure and stay full evidence.
+    "@aws-sdk/client-s3", "@aws-sdk/s3-request-presigner", "@aws-sdk/lib-storage", "google-cloud-storage", "azure-storage-blob",
+    "@google-cloud/storage", "@azure/storage-blob",
+}
+CLIENT_PREFIXES = ("@ai-sdk/",)
+
+
+def is_client_package(package: str) -> bool:
+    p = normalise_package(package)
+    return p in CLIENT_PACKAGES or p.startswith(CLIENT_PREFIXES)
 
 # Structure flags -> skill they evidence.
 STRUCTURE_SKILLS = {"tests": "Software Testing", "ci": "CI/CD", "dockerfile": "Docker", "kubernetes": "Kubernetes", "terraform": "Terraform"}
@@ -243,14 +269,17 @@ def structure_from_listing(names: Iterable[str], workflow_files: int = 0) -> Dic
 
 
 def evidence_from_signals(signals: Optional[Dict[str, Any]]) -> List[Tuple[str, str, str]]:
-    """(skill, depth, label) for one repository. depth is "code" (dependency or structure) or "readme" (named in README)."""
+    """(skill, depth, label) for one repository. depth is "code" (dependency or structure), "client" (only a hosted
+    service's client SDK) or "readme" (named in README)."""
     if not isinstance(signals, dict):
         return []
     out: List[Tuple[str, str, str]] = []
     for filename, packages in sorted((signals.get("manifests") or {}).items()):
         for package in packages or []:
+            client = is_client_package(package)
             for skill in skills_for_package(package):
-                out.append((skill, "code", f"uses {normalise_package(package)} ({filename})"))
+                out.append((skill, "client" if client else "code",
+                            f"calls it through {normalise_package(package)} ({filename})" if client else f"uses {normalise_package(package)} ({filename})"))
     structure = signals.get("structure") or {}
     labels = {"tests": "has automated tests", "ci": "has CI workflows", "dockerfile": "has a Dockerfile", "kubernetes": "has Kubernetes manifests", "terraform": "has Terraform files"}
     for flag, skill in STRUCTURE_SKILLS.items():

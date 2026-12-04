@@ -78,6 +78,11 @@ MAX_EVIDENCE_PER_SKILL = 8
 MAX_GRAPH_NODES = 18
 UNVERIFIED_CAP = 49
 PROFICIENT_CAP = 74
+# A project or job described as doing X is also described work in these skills (each implication is the skill's main use).
+DESCRIPTION_IMPLIES: Dict[str, Tuple[str, ...]] = {
+    "Retrieval-Augmented Generation": ("Natural Language Processing", "Embeddings"),
+    "Embeddings": ("Natural Language Processing",),
+}
 TRACE_BYTES = 1500
 LEVELS = ((75, "Advanced"), (50, "Proficient"), (25, "Working"), (0, "Foundational"))
 LEVEL_NAMES = ("Foundational", "Working", "Proficient", "Advanced")
@@ -125,6 +130,7 @@ class _Tally:
     confirmed_repos: Set[str] = field(default_factory=set)  # of those, where GitHub's commit counts confirm most commits are theirs
     detected_repos: Set[str] = field(default_factory=set)   # code use seen, but in repositories we can't attribute to the student
     meta_repos: Set[str] = field(default_factory=set)
+    client_repos: Set[str] = field(default_factory=set)     # of code_repos: only a hosted service's client SDK shows it
     quality_repos: Dict[str, List[str]] = field(default_factory=dict)
     bytes: int = 0
     last_code_push: Optional[datetime] = None
@@ -209,9 +215,12 @@ def build_skills(
             name = canonical(mention)
             if not name:
                 return
-            row = found.setdefault(name, {"depth": depth, "labels": [], "size": 0})
-            if depth == "code":
+            row = found.setdefault(name, {"depth": "meta", "labels": [], "size": 0, "full": False})
+            if depth in ("code", "client"):
                 row["depth"] = "code"
+                row["full"] = row["full"] or depth == "code"
+            elif depth != "meta" and row["depth"] == "meta":
+                row["depth"] = depth
             if label not in row["labels"]:
                 row["labels"].append(label)
             row["size"] += size
@@ -239,7 +248,7 @@ def build_skills(
             if depth == "readme" and has_code and contributed and KIND.get(canonical(skill) or skill) == "capability":
                 note(skill, "code", "documented in the README of a repository with code")
             else:
-                note(skill, "code" if depth == "code" else "meta", label)
+                note(skill, depth if depth in ("code", "client") else "meta", label)
 
         for name, row in found.items():
             t = tallies.setdefault(name, _Tally(name=name, category=categories.get(name, "other")))
@@ -250,6 +259,8 @@ def build_skills(
                 depth = "detected"  # the technology is in the code, but we can't say the code is the student's
             if depth == "code":
                 t.code_repos.add(key)
+                if not row["full"]:
+                    t.client_repos.add(key)
                 if contrib == "confirmed":
                     t.confirmed_repos.add(key)
                 if quality:
@@ -291,7 +302,10 @@ def build_skills(
                     t.described.add(f"project:{record}")
                     t.add("project", origin, titles.get(("projects", record or ""), "Project"), ref, at, fact=True)
         elif group in ("experience", "projects") and name == "description":
-            for skill in lexicon_scan(str(value)):
+            named = lexicon_scan(str(value))
+            # Work that retrieves or embeds text (RAG, semantic search) is applied NLP: described, never code evidence.
+            named = list(named) + [s for n in named for s in DESCRIPTION_IMPLIES.get(n, ()) if s not in named]
+            for skill in named:
                 t = tally(skill)
                 if t and f"{group}:{record}" not in t.described and f"project:{record}" not in t.described:
                     t.described.add(f"{group}:{record}")
@@ -339,8 +353,15 @@ PRACTICE_SKILLS = {"Software Testing", "CI/CD", "Docker", "Kubernetes", "Terrafo
 
 def _gates(t: _Tally) -> Tuple[int, Optional[str], Optional[str]]:
     """(cap, why it's capped, what would lift the cap). The behavioural criteria from frameworks evidenceForLevel."""
-    code, quality, experience = len(t.code_repos), len(t.quality_repos), len(t.experience)
+    # Repositories that only call a hosted service's client SDK count towards Working, never past it.
+    built = t.code_repos - t.client_repos
+    code, experience = len(built), len(t.experience)
+    quality = len([k for k in t.quality_repos if k in built])
     stars = t.assessment or 0
+    if t.client_repos and not built and not (t.platform or t.assessment is not None):
+        return UNVERIFIED_CAP, ("Your code calls it through a client library (an SDK or API), which shows you can integrate it, not how well "
+                                "you know it, so it stops at Working."), \
+            "Build with it beyond calling the API: for example infrastructure or a pipeline on the platform, or a model you evaluate and tune."
     if t.name in PRACTICE_SKILLS and code and not (t.described or t.platform or t.assessment is not None):
         return UNVERIFIED_CAP, ("Your repositories show it set up (its files are there), but how well it's done isn't something we can read from files, "
                                 "so it stops at Working."), "Describe how you used it in a project or job, or take an assessment."

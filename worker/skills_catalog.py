@@ -71,11 +71,11 @@ CATALOG: List[Entry] = [
     # ML concepts
     ("Machine Learning", "concept", ["ml"], False),
     ("Deep Learning", "concept", ["dl"], False),
-    ("Natural Language Processing", "concept", ["nlp"], False),
+    ("Natural Language Processing", "concept", ["nlp", "NLP"], False),
     ("Computer Vision", "concept", ["cv"], False),
     ("Reinforcement Learning", "concept", ["rl"], False),
-    ("Large Language Models", "llm", ["llm", "llms"], False),
-    ("Retrieval-Augmented Generation", "llm", ["rag"], False),
+    ("Large Language Models", "llm", ["llm", "llms", "LLM", "LLMs"], False),
+    ("Retrieval-Augmented Generation", "llm", ["rag", "RAG", "retrieval augmented generation", "retrieval-augmented"], False),
     ("Prompt Engineering", "llm", [], False),
     ("Fine-tuning", "llm", ["fine tuning", "finetuning", "lora", "qlora", "peft"], False),
     ("Generative AI", "llm", ["genai", "gen ai"], False),
@@ -129,7 +129,7 @@ CATALOG: List[Entry] = [
     ("Software Testing", "backend", ["unit testing", "unit tests", "pytest", "integration testing", "integration tests", "test-driven development", "jest", "vitest"], False),
     ("Experimental Design", "concept", ["experimental design", "experiment design", "ablation study", "ablation studies", "paper reproduction", "reproduced the paper"], False),
     ("Data Visualization", "data", ["data visualization", "data visualisation"], False),
-    ("Embeddings", "llm", ["text embeddings", "sentence embeddings", "sentence-transformers", "sentence transformers", "embedding model", "embedding models"], False),
+    ("Embeddings", "llm", ["text embeddings", "sentence embeddings", "sentence-transformers", "sentence transformers", "embedding model", "embedding models", "semantic search", "vector search"], False),
     # MLOps / infra
     ("Docker", "mlops", ["dockerfile", "docker compose", "docker-compose"], False),
     ("Kubernetes", "mlops", ["k8s"], False),
